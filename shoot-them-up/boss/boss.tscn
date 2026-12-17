@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://boss/boss_ship.gd" id="1_glpsb"]
+[ext_resource type="Resource" path="res://boss/boss.tres" id="2_205ta"]
+[ext_resource type="Script" path="res://patterns/pattern_emitter.gd" id="3_3bina"]
+[ext_resource type="Script" path="res://fx/flash_on_hit.gd" id="4_naudl"]
+[ext_resource type="Script" path="res://boss/boss_part.gd" id="5_6w25r"]
+[ext_resource type="Script" path="res://patterns/bullet_pattern.gd" id="6_yerig"]
+[ext_resource type="Resource" path="res://patterns/part_aimed.tres" id="7_bfjv4"]
+
+[node name="Boss" type="Node2D" unique_id=1047657029 node_paths=PackedStringArray("body_emitter", "flash") groups=["shmup_enemy"]]
+script = ExtResource("1_glpsb")
+data = ExtResource("2_205ta")
+body_emitter = NodePath("BodyEmitter")
+flash = NodePath("Flash")
+
+[node name="Body" type="Node2D" parent="." unique_id=1087111282]
+
+[node name="Hull" type="Polygon2D" parent="Body" unique_id=1312074161]
+color = Color(0.4, 0.33, 0.5, 1)
+polygon = PackedVector2Array(34, 0, 17, 19.052559, -17, 19.052559, -34, 2.694223e-15, -17, -19.052559, 17, -19.052559)
+
+[node name="Plate" type="Polygon2D" parent="Body" unique_id=235677442]
+color = Color(0.5, 0.42, 0.6, 1)
+polygon = PackedVector2Array(24, 0, 12, 12.124355, -12, 12.124355, -24, 1.7145055e-15, -12, -12.124355, 12, -12.124355)
+
+[node name="Ring" type="Polygon2D" parent="Body" unique_id=1394070943]
+color = Color(0.2, 0.15, 0.25, 1)
+polygon = PackedVector2Array(6.7355573e-16, 11, -5.5, 9.526279, -9.526279, 5.5, -11, 1.3471115e-15, -9.526279, -5.5, -5.5, -9.526279, -2.0206672e-15, -11, 5.5, -9.526279, 9.526279, -5.5, 11, -2.694223e-15, 9.526279, 5.5, 5.5, 9.526279)
+
+[node name="Core" type="Polygon2D" parent="Body" unique_id=1812232904]
+color = Color(0.95, 0.3, 0.45, 1)
+polygon = PackedVector2Array(4.2862639e-16, 7, -3.5, 6.0621777, -6.0621777, 3.5, -7, 8.5725277e-16, -6.0621777, -3.5, -3.5, -6.0621777, -1.2858791e-15, -7, 3.5, -6.0621777, 6.0621777, -3.5, 7, -1.7145055e-15, 6.0621777, 3.5, 3.5, 6.0621777)
+
+[node name="BodyEmitter" type="Node2D" parent="." unique_id=956150102]
+position = Vector2(0, 6)
+script = ExtResource("3_3bina")
+
+[node name="Flash" type="Node" parent="." unique_id=1283597436 node_paths=PackedStringArray("target")]
+script = ExtResource("4_naudl")
+target = NodePath("../Body")
+
+[node name="PartLeft" type="Node2D" parent="." unique_id=1512118379 node_paths=PackedStringArray("emitter", "flash", "visual") groups=["shmup_enemy"]]
+position = Vector2(-44, 6)
+script = ExtResource("5_6w25r")
+hp = 50
+emitter = NodePath("Emitter")
+flash = NodePath("Flash")
+visual = NodePath("Visual")
+
+[node name="Visual" type="Polygon2D" parent="PartLeft" unique_id=1094406521]
+color = Color(0.55, 0.5, 0.65, 1)
+polygon = PackedVector2Array(-8, -10, 8, -10, -10, 6, 3, 14, -3, 14, 10, 6)
+
+[node name="Light" type="Polygon2D" parent="PartLeft/Visual" unique_id=1745345604]
+color = Color(1, 0.75, 0.3, 1)
+polygon = PackedVector2Array(2.1431319e-16, 3.5, -3.0310888, 1.75, -3.0310888, -1.75, -6.4293956e-16, -3.5, 3.0310888, -1.75, 3.0310888, 1.75)
+
+[node name="Emitter" type="Node2D" parent="PartLeft" unique_id=234944494]
+position = Vector2(0, 12)
+script = ExtResource("3_3bina")
+patterns = Array[ExtResource("6_yerig")]([ExtResource("7_bfjv4")])
+
+[node name="Flash" type="Node" parent="PartLeft" unique_id=1988834645 node_paths=PackedStringArray("target")]
+script = ExtResource("4_naudl")
+target = NodePath("../Visual")
+
+[node name="PartRight" type="Node2D" parent="." unique_id=655042554 node_paths=PackedStringArray("emitter", "flash", "visual") groups=["shmup_enemy"]]
+position = Vector2(44, 6)
+script = ExtResource("5_6w25r")
+hp = 50
+emitter = NodePath("Emitter")
+flash = NodePath("Flash")
+visual = NodePath("Visual")
+
+[node name="Visual" type="Polygon2D" parent="PartRight" unique_id=1391270837]
+color = Color(0.55, 0.5, 0.65, 1)
+polygon = PackedVector2Array(-8, -10, 8, -10, 10, 6, 3, 14, -3, 14, -10, 6)
+
+[node name="Light" type="Polygon2D" parent="PartRight/Visual" unique_id=621025119]
+color = Color(1, 0.75, 0.3, 1)
+polygon = PackedVector2Array(2.1431319e-16, 3.5, -3.0310888, 1.75, -3.0310888, -1.75, -6.4293956e-16, -3.5, 3.0310888, -1.75, 3.0310888, 1.75)
+
+[node name="Emitter" type="Node2D" parent="PartRight" unique_id=647308980]
+position = Vector2(0, 12)
+script = ExtResource("3_3bina")
+patterns = Array[ExtResource("6_yerig")]([ExtResource("7_bfjv4")])
+
+[node name="Flash" type="Node" parent="PartRight" unique_id=1103123301 node_paths=PackedStringArray("target")]
+script = ExtResource("4_naudl")
+target = NodePath("../Visual")

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RigPose" format=3]
+
+[ext_resource type="Script" path="res://rig/rig_pose.gd" id="1_bqs87"]
+
+[resource]
+script = ExtResource("1_bqs87")
+pose_name = "Braço levantado"
+angles = Dictionary[StringName, float]({
+&"Chest": -4.0,
+&"FootL": -3.0,
+&"FootR": -3.0,
+&"ForearmL": -10.0,
+&"ForearmR": -5.0,
+&"HandR": -5.0,
+&"Head": -8.0,
+&"ShinL": 3.0,
+&"ShinR": 3.0,
+&"UpperArmL": -6.0,
+&"UpperArmR": -170.0
+})

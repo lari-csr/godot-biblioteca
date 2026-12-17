@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://boss/boss_phase.gd" id="1_lincn"]
+[ext_resource type="Script" path="res://patterns/bullet_pattern.gd" id="2_kcwj8"]
+[ext_resource type="Resource" path="res://patterns/boss_aimed_fan.tres" id="3_u4w4w"]
+[ext_resource type="Resource" path="res://patterns/boss_slow_circle.tres" id="4_jdk8i"]
+[ext_resource type="Resource" path="res://patterns/boss_spiral.tres" id="5_wl4ba"]
+[ext_resource type="Resource" path="res://patterns/boss_wave.tres" id="6_cl0n6"]
+[ext_resource type="Resource" path="res://patterns/accel_circle.tres" id="7_w01m4"]
+[ext_resource type="Resource" path="res://patterns/curve_left.tres" id="8_3kg66"]
+[ext_resource type="Resource" path="res://patterns/curve_right.tres" id="9_ujpc1"]
+[ext_resource type="Script" path="res://boss/boss_data.gd" id="10_6df86"]
+
+[sub_resource type="Resource" id="Resource_clsr5"]
+script = ExtResource("1_lincn")
+name = "Abertura"
+hp = 260
+patterns = Array[ExtResource("2_kcwj8")]([ExtResource("3_u4w4w"), ExtResource("4_jdk8i")])
+sway_amplitude = 50.0
+
+[sub_resource type="Resource" id="Resource_fkh6e"]
+script = ExtResource("1_lincn")
+name = "Espiral"
+hp = 300
+patterns = Array[ExtResource("2_kcwj8")]([ExtResource("5_wl4ba"), ExtResource("6_cl0n6")])
+sway_amplitude = 20.0
+sway_speed = 0.5
+parts_rate = 1.3
+
+[sub_resource type="Resource" id="Resource_ehq2w"]
+script = ExtResource("1_lincn")
+name = "Fúria"
+hp = 340
+time_limit = 30.0
+patterns = Array[ExtResource("2_kcwj8")]([ExtResource("7_w01m4"), ExtResource("8_3kg66"), ExtResource("9_ujpc1")])
+bonus = 8000
+sway_amplitude = 70.0
+sway_speed = 1.1
+parts_rate = 1.6
+
+[resource]
+script = ExtResource("10_6df86")
+name = "Fortaleza Hexa"
+phases = Array[ExtResource("1_lincn")]([SubResource("Resource_clsr5"), SubResource("Resource_fkh6e"), SubResource("Resource_ehq2w")])

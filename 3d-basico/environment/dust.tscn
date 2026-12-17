@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="Gradient_o2c3g"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2qimh"]
+gradient = SubResource("Gradient_o2c3g")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_etl7h"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_2qimh")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_yiipd"]
+material = SubResource("StandardMaterial3D_etl7h")
+size = Vector2(0.05, 0.05)
+
+[sub_resource type="Gradient" id="Gradient_fhwa0"]
+offsets = PackedFloat32Array(0, 1, 0.5)
+colors = PackedColorArray(1, 0.95, 0.8, 0, 1, 0.95, 0.8, 0, 1, 0.95, 0.8, 0.6)
+
+[node name="Dust" type="CPUParticles3D" unique_id=733578539]
+cast_shadow = 0
+amount = 160
+lifetime = 10.0
+preprocess = 10.0
+mesh = SubResource("QuadMesh_yiipd")
+emission_shape = 3
+emission_box_extents = Vector3(14, 2.5, 14)
+direction = Vector3(1, 0.2, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.05
+initial_velocity_max = 0.2
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+color_ramp = SubResource("Gradient_fhwa0")

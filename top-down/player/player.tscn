@@ -1,0 +1,210 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_ebec5"]
+[ext_resource type="PackedScene" path="res://projectile/fireball.tscn" id="2_yllr7"]
+[ext_resource type="Script" path="res://hitbox/hitbox.gd" id="3_kb6p2"]
+[ext_resource type="Script" path="res://hitbox/hurtbox.gd" id="4_wodsf"]
+[ext_resource type="Script" path="res://health/health.gd" id="5_32hag"]
+[ext_resource type="Script" path="res://stamina/stamina.gd" id="6_tqiix"]
+[ext_resource type="Script" path="res://status_effects/status_effects.gd" id="7_e7oew"]
+[ext_resource type="Script" path="res://skills/skill_set.gd" id="8_c35mf"]
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="9_65viv"]
+[ext_resource type="Resource" path="res://skills/data/spin.tres" id="10_x7c3f"]
+[ext_resource type="Resource" path="res://skills/data/dash.tres" id="11_bjvpn"]
+[ext_resource type="Resource" path="res://skills/data/fireball.tres" id="12_s7qer"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4c7l"]
+radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_knn7v"]
+size = Vector2(16, 22)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7pqkx"]
+light_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uw77l"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rptt4"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r7pn3"]
+radius = 22.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b8hi5"]
+
+[sub_resource type="Gradient" id="Gradient_2uvqg"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.55)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1s1yo"]
+gradient = SubResource("Gradient_2uvqg")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5ejfk"]
+light_mode = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_jd2rm"]
+font_size = 8
+font_color = Color(0.8, 1, 0.85, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Player" type="CharacterBody2D" unique_id=467381415]
+collision_layer = 2
+collision_mask = 9
+motion_mode = 1
+script = ExtResource("1_ebec5")
+fireball_scene = ExtResource("2_yllr7")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1684732474]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_g4c7l")
+
+[node name="Shadow" type="Polygon2D" parent="." unique_id=1813054749]
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(6, 0, 5.196152, 1.2, 3, 2.078461, 3.6739403e-16, 2.4, -3, 2.078461, -5.196152, 1.2, -6, 2.9391524e-16, -5.196152, -1.2, -3, -2.078461, -1.1021821e-15, -2.4, 3, -2.078461, 5.196152, -1.2)
+
+[node name="Facing" type="Node2D" parent="." unique_id=1709326226]
+position = Vector2(0, -5)
+
+[node name="Arrow" type="Polygon2D" parent="Facing" unique_id=1171226684]
+color = Color(1, 0.95, 0.55, 0.9)
+polygon = PackedVector2Array(10, -3, 14, 0, 10, 3)
+
+[node name="Body" type="Node2D" parent="." unique_id=1035899646]
+
+[node name="FootL" type="Polygon2D" parent="Body" unique_id=1104897558]
+color = Color(0.3, 0.2, 0.15, 1)
+polygon = PackedVector2Array(-4, -2.5, -1, -2.5, -1, 0, -4, 0)
+
+[node name="FootR" type="Polygon2D" parent="Body" unique_id=1373074171]
+color = Color(0.3, 0.2, 0.15, 1)
+polygon = PackedVector2Array(1, -2.5, 4, -2.5, 4, 0, 1, 0)
+
+[node name="Torso" type="Polygon2D" parent="Body" unique_id=680199342]
+color = Color(0.25, 0.62, 0.42, 1)
+polygon = PackedVector2Array(-4, -11, 4, -11, 5.5, -8, 5, -2, -5, -2, -5.5, -8)
+
+[node name="Belt" type="Polygon2D" parent="Body" unique_id=617619546]
+color = Color(0.45, 0.3, 0.18, 1)
+polygon = PackedVector2Array(-5, -5, 5, -5, 5, -3.5, -5, -3.5)
+
+[node name="Head" type="Polygon2D" parent="Body" unique_id=267810840]
+color = Color(0.98, 0.82, 0.66, 1)
+polygon = PackedVector2Array(5, -14.5, 4.504844, -12.460747, 3.117449, -10.825392, 1.1126046, -9.917839, -1.1126046, -9.917839, -3.117449, -10.825392, -4.504844, -12.460747, -5, -14.5, -4.504844, -16.539253, -3.117449, -18.174608, -1.1126046, -19.08216, 1.1126046, -19.08216, 3.117449, -18.174608, 4.504844, -16.539253)
+
+[node name="Hair" type="Polygon2D" parent="Body" unique_id=2096210238]
+color = Color(0.45, 0.27, 0.15, 1)
+polygon = PackedVector2Array(-5, -14, -4.5, -17, -2, -19.2, 2, -19.2, 4.5, -17, 5, -14, 3, -16, -3, -16)
+
+[node name="Eyes" type="Node2D" parent="Body" unique_id=882607058]
+
+[node name="EyeL" type="Polygon2D" parent="Body/Eyes" unique_id=1408750136]
+color = Color(0.1, 0.1, 0.15, 1)
+polygon = PackedVector2Array(-2.5, -14.5, -1.5, -14.5, -1.5, -12.5, -2.5, -12.5)
+
+[node name="EyeR" type="Polygon2D" parent="Body/Eyes" unique_id=2059733543]
+color = Color(0.1, 0.1, 0.15, 1)
+polygon = PackedVector2Array(1.5, -14.5, 2.5, -14.5, 2.5, -12.5, 1.5, -12.5)
+
+[node name="Sword" type="Area2D" parent="." unique_id=1181616063 node_paths=PackedStringArray("origin", "attacker")]
+position = Vector2(0, -6)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_kb6p2")
+knockback = 170.0
+origin = NodePath("..")
+once_per_attack = true
+attacker = NodePath("..")
+
+[node name="Shape" type="CollisionShape2D" parent="Sword" unique_id=666684678]
+position = Vector2(11, 0)
+shape = SubResource("RectangleShape2D_knn7v")
+
+[node name="Slash" type="Polygon2D" parent="Sword" unique_id=1976424905]
+material = SubResource("CanvasItemMaterial_7pqkx")
+color = Color(1, 1, 0.85, 0.85)
+polygon = PackedVector2Array(4.6587434, -17.386665, 10.000264, -14.966453, 14.280359, -10.9577055, 17.044743, -5.7859106, 18, 0, 17.044743, 5.7859106, 14.280359, 10.9577055, 10.000264, 14.966453, 4.6587434, 17.386665, 2.5881908, 9.659258, 5.555702, 8.314696, 7.933533, 6.087614, 9.469301, 3.2143948, 10, 0, 9.469301, -3.2143948, 7.933533, -6.087614, 5.555702, -8.314696, 2.5881908, -9.659258)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=2121898259]
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("4_wodsf")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox" unique_id=1412744960]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_uw77l")
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=70028350]
+collision_layer = 0
+collision_mask = 64
+
+[node name="Shape" type="CollisionShape2D" parent="InteractArea" unique_id=29662891]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_rptt4")
+
+[node name="Health" type="Node" parent="." unique_id=572343975]
+script = ExtResource("5_32hag")
+max_health = 5
+
+[node name="Stamina" type="Node" parent="." unique_id=1568272654]
+script = ExtResource("6_tqiix")
+
+[node name="StatusEffects" type="Node2D" parent="." unique_id=1834910497 node_paths=PackedStringArray("health", "tint_target")]
+position = Vector2(0, -42)
+script = ExtResource("7_e7oew")
+health = NodePath("../Health")
+tint_target = NodePath("../Body")
+
+[node name="SkillSet" type="Node" parent="." unique_id=1867939444]
+script = ExtResource("8_c35mf")
+skills = Array[ExtResource("9_65viv")]([ExtResource("10_x7c3f"), ExtResource("11_bjvpn"), ExtResource("12_s7qer")])
+
+[node name="SpinHit" type="Area2D" parent="." unique_id=1273490969 node_paths=PackedStringArray("origin")]
+position = Vector2(0, -6)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_kb6p2")
+knockback = 220.0
+origin = NodePath("..")
+once_per_attack = true
+
+[node name="Shape" type="CollisionShape2D" parent="SpinHit" unique_id=331288546]
+shape = SubResource("CircleShape2D_r7pn3")
+
+[node name="DashHit" type="Area2D" parent="." unique_id=1179496058 node_paths=PackedStringArray("origin")]
+position = Vector2(0, -6)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_kb6p2")
+knockback = 200.0
+origin = NodePath("..")
+once_per_attack = true
+
+[node name="Shape" type="CollisionShape2D" parent="DashHit" unique_id=955128153]
+shape = SubResource("CircleShape2D_b8hi5")
+
+[node name="Light" type="PointLight2D" parent="." unique_id=880340781]
+position = Vector2(0, -6)
+color = Color(1, 0.9, 0.75, 1)
+energy = 0.9
+shadow_enabled = true
+shadow_filter = 1
+texture = SubResource("GradientTexture2D_1s1yo")
+texture_scale = 1.4
+
+[node name="StateLabel" type="Label" parent="." unique_id=198454320]
+z_index = 40
+material = SubResource("CanvasItemMaterial_5ejfk")
+offset_left = -40.0
+offset_top = -34.0
+offset_right = 40.0
+offset_bottom = -22.0
+text = "parado"
+label_settings = SubResource("LabelSettings_jd2rm")
+horizontal_alignment = 1

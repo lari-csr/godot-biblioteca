@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MemoryLevel" format=3]
+
+[ext_resource type="Script" path="res://memory/card_data.gd" id="1_yxnqn"]
+[ext_resource type="Resource" path="res://memory/cards/circulo.tres" id="2_wewuj"]
+[ext_resource type="Resource" path="res://memory/cards/triangulo.tres" id="3_owjig"]
+[ext_resource type="Resource" path="res://memory/cards/quadrado.tres" id="4_pixuk"]
+[ext_resource type="Resource" path="res://memory/cards/losango.tres" id="5_pwnyw"]
+[ext_resource type="Resource" path="res://memory/cards/pentagono.tres" id="6_6rpcd"]
+[ext_resource type="Resource" path="res://memory/cards/hexagono.tres" id="7_6yr81"]
+[ext_resource type="Resource" path="res://memory/cards/anel.tres" id="8_5xir8"]
+[ext_resource type="Resource" path="res://memory/cards/triangulo_inv.tres" id="9_l1ges"]
+[ext_resource type="Resource" path="res://memory/cards/moldura.tres" id="10_4xqjx"]
+[ext_resource type="Resource" path="res://memory/cards/octogono.tres" id="11_1vrcg"]
+[ext_resource type="Resource" path="res://memory/cards/hex_anel.tres" id="12_84ibv"]
+[ext_resource type="Resource" path="res://memory/cards/pent_anel.tres" id="13_onv3c"]
+[ext_resource type="Script" path="res://memory/memory_level.gd" id="14_gna5x"]
+
+[resource]
+script = ExtResource("14_gna5x")
+columns = 6
+rows = 4
+cards = Array[ExtResource("1_yxnqn")]([ExtResource("2_wewuj"), ExtResource("3_owjig"), ExtResource("4_pixuk"), ExtResource("5_pwnyw"), ExtResource("6_6rpcd"), ExtResource("7_6yr81"), ExtResource("8_5xir8"), ExtResource("9_l1ges"), ExtResource("10_4xqjx"), ExtResource("11_1vrcg"), ExtResource("12_84ibv"), ExtResource("13_onv3c")])
+title = "Doze pares"
+map = PackedStringArray()
+hint_text = "Lembre onde cada carta apareceu."
+three_star_moves = 22
+two_star_moves = 30

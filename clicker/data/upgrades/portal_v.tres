@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Resource" path="res://data/generators/portal.tres" id="1_pngn0"]
+[ext_resource type="Script" path="res://economy/upgrade_data.gd" id="2_1xrlb"]
+
+[resource]
+script = ExtResource("2_1xrlb")
+id = &"portal_v"
+display_name = "Portal estelar V"
+color = Color(1, 0.45, 0.75, 1)
+cost = 600000000000000.0
+effect = 1
+value = 4.0
+generator = ExtResource("1_pngn0")
+unlock = 1
+unlock_value = 100.0

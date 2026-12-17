@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_rgyib"]
+[ext_resource type="Script" path="res://weapons/gun.gd" id="2_hg6s5"]
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="3_8t03j"]
+[ext_resource type="Resource" path="res://weapons/pistol.tres" id="4_2ieo8"]
+[ext_resource type="Resource" path="res://weapons/shotgun.tres" id="5_ebec5"]
+[ext_resource type="Resource" path="res://weapons/machine_gun.tres" id="6_yllr7"]
+[ext_resource type="Resource" path="res://weapons/piercer.tres" id="7_kb6p2"]
+[ext_resource type="Script" path="res://health/health.gd" id="8_wodsf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_32hag"]
+radius = 6.0
+
+[node name="Player" type="CharacterBody2D" unique_id=449196481]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_rgyib")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=613773583]
+shape = SubResource("CircleShape2D_32hag")
+
+[node name="Shadow" type="Polygon2D" parent="." unique_id=1992981493]
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(7, 6, 6.0621777, 7.25, 3.5, 8.165064, 4.2862639e-16, 8.5, -3.5, 8.165064, -6.0621777, 7.25, -7, 6, -6.0621777, 4.75, -3.5, 3.8349364, -1.2858791e-15, 3.5, 3.5, 3.8349364, 6.0621777, 4.75)
+
+[node name="Body" type="Node2D" parent="." unique_id=156531240]
+
+[node name="Outline" type="Polygon2D" parent="Body" unique_id=1725742640]
+color = Color(0.05, 0.1, 0.12, 1)
+polygon = PackedVector2Array(8, 0, 7.391036, 3.0614674, 5.656854, 5.656854, 3.0614674, 7.391036, 4.8985874e-16, 8, -3.0614674, 7.391036, -5.656854, 5.656854, -7.391036, 3.0614674, -8, 9.797175e-16, -7.391036, -3.0614674, -5.656854, -5.656854, -3.0614674, -7.391036, -1.4695761e-15, -8, 3.0614674, -7.391036, 5.656854, -5.656854, 7.391036, -3.0614674)
+
+[node name="Suit" type="Polygon2D" parent="Body" unique_id=2013264154]
+color = Color(0.3, 0.75, 0.85, 1)
+polygon = PackedVector2Array(7, 0, 6.467157, 2.6787841, 4.9497476, 4.9497476, 2.6787841, 6.467157, 4.2862639e-16, 7, -2.6787841, 6.467157, -4.9497476, 4.9497476, -6.467157, 2.6787841, -7, 8.5725277e-16, -6.467157, -2.6787841, -4.9497476, -4.9497476, -2.6787841, -6.467157, -1.2858791e-15, -7, 2.6787841, -6.467157, 4.9497476, -4.9497476, 6.467157, -2.6787841)
+
+[node name="Visor" type="Polygon2D" parent="Body" unique_id=489560396]
+color = Color(0.12, 0.2, 0.3, 1)
+polygon = PackedVector2Array(4.5, -2, 3.8971143, -0.5, 2.25, 0.5980761, 2.7554554e-16, 1, -2.25, 0.5980761, -3.8971143, -0.5, -4.5, -2, -3.8971143, -3.5, -2.25, -4.598076, -8.266366e-16, -5, 2.25, -4.598076, 3.8971143, -3.5)
+
+[node name="Shine" type="Polygon2D" parent="Body" unique_id=356268572]
+color = Color(0.7, 0.95, 1, 1)
+polygon = PackedVector2Array(0, -3, -0.43933988, -2.2928932, -1.5, -2, -2.5606601, -2.2928932, -3, -3, -2.5606601, -3.7071068, -1.5, -4, -0.43933988, -3.7071068)
+
+[node name="Barrel" type="Node2D" parent="." unique_id=2102796975]
+
+[node name="GunBack" type="Polygon2D" parent="Barrel" unique_id=879601315]
+color = Color(0.05, 0.05, 0.08, 1)
+polygon = PackedVector2Array(3, -2.5, 15, -2.5, 15, 2.5, 3, 2.5)
+
+[node name="GunFront" type="Polygon2D" parent="Barrel" unique_id=815137588]
+color = Color(0.55, 0.55, 0.62, 1)
+polygon = PackedVector2Array(4, -1.5, 14, -1.5, 14, 1.5, 4, 1.5)
+
+[node name="Gun" type="Node2D" parent="Barrel" unique_id=1092279507]
+position = Vector2(15, 0)
+script = ExtResource("2_hg6s5")
+weapons = Array[ExtResource("3_8t03j")]([ExtResource("4_2ieo8"), ExtResource("5_ebec5"), ExtResource("6_yllr7"), ExtResource("7_kb6p2")])
+hit_mask = 5
+
+[node name="Health" type="Node" parent="." unique_id=157858746]
+script = ExtResource("8_wodsf")
+max_health = 5

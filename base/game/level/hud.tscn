@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/level/hud.gd" id="1_script"]
+[ext_resource type="Script" path="res://components/inventory/inventory_bar.gd" id="2_bar"]
+[ext_resource type="Script" path="res://components/hearts/hearts.gd" id="3_hearts"]
+[ext_resource type="Texture2D" path="res://components/hearts/heart_full.png" id="4_full"]
+[ext_resource type="Texture2D" path="res://components/hearts/heart_empty.png" id="5_empty"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="TopLeft" type="VBoxContainer" parent="."]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 320.0
+offset_bottom = 120.0
+
+[node name="ScoreLabel" type="Label" parent="TopLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pontos: 0"
+
+[node name="TimeLabel" type="Label" parent="TopLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00:00.00"
+
+[node name="Hearts" type="HBoxContainer" parent="TopLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+script = ExtResource("3_hearts")
+full_texture = ExtResource("4_full")
+empty_texture = ExtResource("5_empty")
+
+[node name="InventoryBar" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -400.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 56.0
+grow_horizontal = 0
+alignment = 2
+script = ExtResource("2_bar")
+
+[node name="Message" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 90.0
+offset_right = 300.0
+offset_bottom = 130.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="Controls" type="Label" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 16
+text = "Andar: A/D, setas ou analógico  •  Pular: Espaço/W ou A  •  Pausar: Esc/P ou Start"
+horizontal_alignment = 1

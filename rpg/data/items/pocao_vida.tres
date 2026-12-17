@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_lstje"]
+
+[resource]
+script = ExtResource("1_lstje")
+id = &"pocao_vida"
+display_name = "Poção de vida"
+description = "Recupera 40 de vida."
+type = 1
+icon = 5
+color = Color(0.9, 0.2, 0.25, 1)
+price = 15
+heal_hp = 40.0

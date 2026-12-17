@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://mechanisms/door.gd" id="1_5sdba"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="2_ples0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oechm"]
+albedo_color = Color(0.55, 0.35, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oltl7"]
+material = SubResource("StandardMaterial3D_oechm")
+size = Vector3(2, 2.5, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6pt4b"]
+albedo_color = Color(0.9, 0.8, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5bndl"]
+material = SubResource("StandardMaterial3D_6pt4b")
+size = Vector3(0.12, 0.12, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nwg2y"]
+size = Vector3(2, 2.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8moyk"]
+size = Vector3(2, 2.5, 0.5)
+
+[node name="Door" type="Node3D" unique_id=551321879 node_paths=PackedStringArray("leaf", "interactable")]
+script = ExtResource("1_5sdba")
+leaf = NodePath("Leaf")
+interactable = NodePath("Leaf/Interactable")
+
+[node name="Leaf" type="AnimatableBody3D" parent="." unique_id=727898366 groups=["navigation_source"]]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Leaf" unique_id=1197239287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.25, 0)
+mesh = SubResource("BoxMesh_oltl7")
+
+[node name="Knob" type="MeshInstance3D" parent="Leaf" unique_id=1169789916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 1.1, 0)
+mesh = SubResource("BoxMesh_5bndl")
+
+[node name="Shape" type="CollisionShape3D" parent="Leaf" unique_id=1476019411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.25, 0)
+shape = SubResource("BoxShape3D_nwg2y")
+
+[node name="Interactable" type="Area3D" parent="Leaf" unique_id=1880673895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.25, 0)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_ples0")
+prompt = "Abrir"
+
+[node name="Shape" type="CollisionShape3D" parent="Leaf/Interactable" unique_id=1333894468]
+shape = SubResource("BoxShape3D_8moyk")

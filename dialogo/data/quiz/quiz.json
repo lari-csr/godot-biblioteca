@@ -1,0 +1,67 @@
+{
+	"title": {"pt": "Quiz de conhecimentos gerais", "en": "General knowledge quiz"},
+	"time_per_question": 20,
+	"shuffle_questions": true,
+	"questions": [
+		{
+			"q": {"pt": "Qual planeta é conhecido como planeta vermelho?", "en": "Which planet is known as the red planet?"},
+			"options": [{"pt": "Marte", "en": "Mars"}, {"pt": "Vênus", "en": "Venus"}, {"pt": "Júpiter", "en": "Jupiter"}, {"pt": "Mercúrio", "en": "Mercury"}],
+			"answer": 0,
+			"explain": {"pt": "A cor vem do óxido de ferro (ferrugem) na superfície de Marte.", "en": "The color comes from iron oxide (rust) on Mars's surface."}
+		},
+		{
+			"q": {"pt": "Quantos lados tem um hexágono?", "en": "How many sides does a hexagon have?"},
+			"options": ["6", "5", "7", "8"],
+			"answer": 0,
+			"explain": {"pt": "\"Hexa\" vem do grego e quer dizer seis.", "en": "\"Hexa\" comes from Greek and means six."}
+		},
+		{
+			"q": {"pt": "Qual é o maior oceano da Terra?", "en": "What is the largest ocean on Earth?"},
+			"options": [{"pt": "Pacífico", "en": "Pacific"}, {"pt": "Atlântico", "en": "Atlantic"}, {"pt": "Índico", "en": "Indian"}, {"pt": "Ártico", "en": "Arctic"}],
+			"answer": 0,
+			"explain": {"pt": "O Pacífico cobre cerca de um terço da superfície do planeta.", "en": "The Pacific covers about a third of the planet's surface."}
+		},
+		{
+			"q": {"pt": "Que gás as plantas absorvem do ar na fotossíntese?", "en": "Which gas do plants take from the air in photosynthesis?"},
+			"options": [{"pt": "Gás carbônico", "en": "Carbon dioxide"}, {"pt": "Oxigênio", "en": "Oxygen"}, {"pt": "Nitrogênio", "en": "Nitrogen"}, {"pt": "Hélio", "en": "Helium"}],
+			"answer": 0,
+			"explain": {"pt": "Elas usam gás carbônico e luz para produzir açúcar, e liberam oxigênio.", "en": "They use carbon dioxide and light to make sugar, and release oxygen."}
+		},
+		{
+			"q": {"pt": "No Godot, qual nó é feito para um personagem 2D que anda e colide?", "en": "In Godot, which node is made for a 2D character that moves and collides?"},
+			"options": ["CharacterBody2D", "Sprite2D", "Label", "Node3D"],
+			"answer": 0,
+			"explain": {"pt": "CharacterBody2D tem move_and_slide() para andar e parar nas paredes.", "en": "CharacterBody2D has move_and_slide() to move and stop at walls."}
+		},
+		{
+			"q": {"pt": "Quanto é 7 x 8?", "en": "What is 7 x 8?"},
+			"options": ["56", "54", "48", "64"],
+			"answer": 0,
+			"explain": {"pt": "7 x 8 = 56. Dica: 5, 6, 7, 8 → 56 = 7 x 8.", "en": "7 x 8 = 56. Tip: 5, 6, 7, 8 → 56 = 7 x 8."}
+		},
+		{
+			"q": {"pt": "Quem pintou a Mona Lisa?", "en": "Who painted the Mona Lisa?"},
+			"options": ["Leonardo da Vinci", "Michelangelo", "Vincent van Gogh", "Pablo Picasso"],
+			"answer": 0,
+			"explain": {"pt": "Leonardo pintou a Mona Lisa no começo do século XVI.", "en": "Leonardo painted the Mona Lisa in the early 16th century."}
+		},
+		{
+			"q": {"pt": "Ao nível do mar, a água ferve a quantos graus Celsius?", "en": "At sea level, water boils at how many degrees Celsius?"},
+			"options": ["100 °C", "90 °C", "120 °C", "80 °C"],
+			"answer": 0,
+			"explain": {"pt": "Em lugares altos a pressão é menor, e a água ferve abaixo de 100 °C.", "en": "Up high the pressure is lower, so water boils below 100 °C."}
+		},
+		{
+			"q": {"pt": "Qual é a capital da Austrália?", "en": "What is the capital of Australia?"},
+			"options": [{"pt": "Camberra", "en": "Canberra"}, {"pt": "Sydney", "en": "Sydney"}, {"pt": "Melbourne", "en": "Melbourne"}, {"pt": "Perth", "en": "Perth"}],
+			"answer": 0,
+			"explain": {"pt": "Sydney é a maior cidade, mas a capital é Camberra.", "en": "Sydney is the largest city, but the capital is Canberra."}
+		},
+		{
+			"q": {"pt": "Qual destes animais é um mamífero que voa?", "en": "Which of these animals is a mammal that flies?"},
+			"options": [{"pt": "Morcego", "en": "Bat"}, {"pt": "Beija-flor", "en": "Hummingbird"}, {"pt": "Pinguim", "en": "Penguin"}, {"pt": "Avestruz", "en": "Ostrich"}],
+			"answer": 0,
+			"explain": {"pt": "O morcego é o único mamífero que voa de verdade (o beija-flor é ave).", "en": "Bats are the only mammals that truly fly (hummingbirds are birds)."}
+		}
+	]
+}

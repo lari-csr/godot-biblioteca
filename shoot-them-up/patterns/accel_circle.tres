@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://patterns/bullet_pattern.gd" id="1_mrbju"]
+
+[resource]
+script = ExtResource("1_mrbju")
+kind = 3
+count = 20
+interval = 1.5
+speed = 25.0
+accel = 110.0
+max_speed = 230.0
+color = Color(1, 0.55, 0.15, 1)

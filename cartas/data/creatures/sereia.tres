@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_b3y1y"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="2_2cu7q"]
+
+[resource]
+script = ExtResource("2_2cu7q")
+id = &"sereia"
+display_name = "Sereia"
+cost = 0
+type = 3
+art_icon = 11
+art_color = Color(0.25, 0.7, 0.7, 1)
+stats = Dictionary[String, int]({
+"Defesa": 4,
+"Força": 3,
+"Magia": 8,
+"Velocidade": 7
+})

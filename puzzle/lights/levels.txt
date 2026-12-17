@@ -1,0 +1,32 @@
+; Luzes: # acesa, . apagada. Clicar inverte a peça e as 4 vizinhas.
+; Sem 'stars:', as estrelas usam o mínimo de cliques calculado pelo jogo.
+
+= Cruz
+.#.
+###
+.#.
+
+= Cantos
+##.
+#.#
+.##
+
+= Quadrado
+####
+##.#
+##..
+..##
+
+= Diagonal
+#..##
+.#..#
+..#..
+...#.
+....#
+
+= Desafio
+####.
+##.#.
+#.#.#
+####.
+#....

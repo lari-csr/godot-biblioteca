@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_8ejpr"]
+[ext_resource type="Script" path="res://effects/heal_effect.gd" id="2_j1ega"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="3_i6vqt"]
+
+[sub_resource type="Resource" id="Resource_1eedy"]
+script = ExtResource("2_j1ega")
+amount = 6
+
+[resource]
+script = ExtResource("3_i6vqt")
+id = &"curar"
+display_name = "Curar"
+type = 1
+art_icon = 2
+art_color = Color(0.9, 0.3, 0.4, 1)
+effects = Array[ExtResource("1_8ejpr")]([SubResource("Resource_1eedy")])
+exhaust = true

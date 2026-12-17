@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AchievementData" format=3]
+
+[ext_resource type="Script" path="res://achievements/achievement_data.gd" id="1_tb462"]
+
+[resource]
+script = ExtResource("1_tb462")
+id = &"clique1000"
+display_name = "Dedo de aço"
+description = "Clique 1.000 vezes"
+value = 1000.0

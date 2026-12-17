@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PickupData" format=3]
+
+[ext_resource type="Script" path="res://pickups/pickup_data.gd" id="1_yt32t"]
+
+[resource]
+script = ExtResource("1_yt32t")
+kind = 1
+display_name = "Cura"
+color = Color(0.4, 1, 0.5, 1)
+magnet = false
+lifetime = 10.0

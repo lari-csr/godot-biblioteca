@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PickupData" format=3]
+
+[ext_resource type="Script" path="res://pickups/pickup_data.gd" id="1_vhq5w"]
+
+[resource]
+script = ExtResource("1_vhq5w")
+lifetime = 15.0

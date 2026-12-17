@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://breakable/breakable.gd" id="1_3reon"]
+[ext_resource type="Script" path="res://hitbox/hurtbox.gd" id="2_gfucq"]
+[ext_resource type="Script" path="res://loot/loot_drop.gd" id="3_yxvec"]
+[ext_resource type="PackedScene" path="res://pickup/pickup.tscn" id="4_ky0yg"]
+[ext_resource type="Script" path="res://pickup/item_data.gd" id="5_knddk"]
+[ext_resource type="Resource" path="res://pickup/items/coin.tres" id="6_o5n4r"]
+[ext_resource type="Resource" path="res://pickup/items/heart.tres" id="7_c7quf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fn7kw"]
+size = Vector2(12, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_56hgv"]
+radius = 7.0
+
+[node name="Bush" type="StaticBody2D" unique_id=2033068938]
+collision_mask = 0
+script = ExtResource("1_3reon")
+piece_color = Color(0.37, 0.64000005, 0.37, 1)
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1958326947]
+shape = SubResource("RectangleShape2D_fn7kw")
+
+[node name="Back" type="Polygon2D" parent="." unique_id=1493598626]
+color = Color(0.21000001, 0.42000002, 0.21000001, 1)
+polygon = PackedVector2Array(7.5, -5, 6.4951906, -1.75, 3.75, 0.6291652, 4.592425e-16, 1.5, -3.75, 0.6291652, -6.4951906, -1.75, -7.5, -5, -6.4951906, -8.25, -3.75, -10.629166, -1.3777277e-15, -11.5, 3.75, -10.629166, 6.4951906, -8.25)
+
+[node name="LeafL" type="Polygon2D" parent="." unique_id=1518786132]
+color = Color(0.3, 0.6, 0.3, 1)
+polygon = PackedVector2Array(1, -4, 0.14057636, -1.3549664, -2.1094236, 0.27975416, -4.8905764, 0.27975416, -7.1405764, -1.3549664, -8, -4, -7.1405764, -6.645034, -4.8905764, -8.279755, -2.1094236, -8.279755, 0.14057636, -6.645034)
+
+[node name="LeafR" type="Polygon2D" parent="." unique_id=605288546]
+color = Color(0.3, 0.6, 0.3, 1)
+polygon = PackedVector2Array(8, -4, 7.1405764, -1.3549664, 4.8905764, 0.27975416, 2.1094236, 0.27975416, -0.14057636, -1.3549664, -1, -4, -0.14057636, -6.645034, 2.1094236, -8.279755, 4.8905764, -8.279755, 7.1405764, -6.645034)
+
+[node name="LeafT" type="Polygon2D" parent="." unique_id=1143416522]
+color = Color(0.40500003, 0.66, 0.40500003, 1)
+polygon = PackedVector2Array(4.5, -8, 3.6405764, -5.648859, 1.3905765, -4.195774, -1.3905765, -4.195774, -3.6405764, -5.648859, -4.5, -8, -3.6405764, -10.351141, -1.3905765, -11.804226, 1.3905765, -11.804226, 3.6405764, -10.351141)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1665140590]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("2_gfucq")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox" unique_id=280895603]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_56hgv")
+
+[node name="LootDrop" type="Node" parent="." unique_id=385346211]
+script = ExtResource("3_yxvec")
+pickup_scene = ExtResource("4_ky0yg")
+items = Array[ExtResource("5_knddk")]([ExtResource("6_o5n4r"), ExtResource("6_o5n4r"), ExtResource("7_c7quf")])
+chance = 0.5

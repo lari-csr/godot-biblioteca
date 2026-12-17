@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://spring/spring.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(26, 14)
+
+[node name="Spring" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="Base" type="Polygon2D" parent="."]
+color = Color(0.3, 0.3, 0.38, 1)
+polygon = PackedVector2Array(-14, -4, 14, -4, 14, 0, -14, 0)
+
+[node name="Top" type="Node2D" parent="."]
+position = Vector2(0, -4)
+
+[node name="Coil" type="Line2D" parent="Top"]
+points = PackedVector2Array(-8, 0, 8, -3, -8, -6, 8, -9, -8, -12)
+width = 3.0
+default_color = Color(0.8, 0.82, 0.88, 1)
+
+[node name="Plate" type="Polygon2D" parent="Top"]
+color = Color(0.95, 0.3, 0.3, 1)
+polygon = PackedVector2Array(-14, -18, 14, -18, 14, -12, -14, -12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -11)
+shape = SubResource("shape")

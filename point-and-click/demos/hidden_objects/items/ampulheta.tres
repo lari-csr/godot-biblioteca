@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://inventory/item_data.gd" id="1_4oswd"]
+
+[resource]
+script = ExtResource("1_4oswd")
+id = &"ampulheta"
+display_name = "Ampulheta"
+icon_polygons = Array[PackedVector2Array]([PackedVector2Array(-0.6, -0.95, 0.6, -0.95, 0.6, -0.8, -0.6, -0.8), PackedVector2Array(-0.6, 0.8, 0.6, 0.8, 0.6, 0.95, -0.6, 0.95), PackedVector2Array(-0.45, -0.8, 0.45, -0.8, 0.08, 0, 0.45, 0.8, -0.45, 0.8, -0.08, 0)])
+icon_colors = PackedColorArray(0.5, 0.3, 0.15, 1, 0.5, 0.3, 0.15, 1, 0.95, 0.85, 0.55, 1)

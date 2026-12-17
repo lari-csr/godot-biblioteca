@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://falling_platform/falling_platform.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+resource_local_to_scene = true
+size = Vector2(64, 16)
+
+[sub_resource type="RectangleShape2D" id="detector"]
+resource_local_to_scene = true
+size = Vector2(60, 6)
+
+[node name="FallingPlatform" type="AnimatableBody2D"]
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(32, 8)
+shape = SubResource("shape")
+
+[node name="Detector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector"]
+position = Vector2(32, -3)
+shape = SubResource("detector")

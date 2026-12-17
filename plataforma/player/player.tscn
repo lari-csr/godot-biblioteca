@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(20, 34)
+
+[sub_resource type="Gradient" id="dust_ramp"]
+colors = PackedColorArray(0.9, 0.88, 0.8, 0.9, 0.9, 0.88, 0.8, 0)
+
+[sub_resource type="Gradient" id="burst_ramp"]
+colors = PackedColorArray(0.35, 0.85, 0.95, 1, 0.35, 0.85, 0.95, 0)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 5
+floor_snap_length = 6.0
+script = ExtResource("1_script")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Body" type="Polygon2D" parent="Visual"]
+color = Color(0.35, 0.85, 0.95, 1)
+polygon = PackedVector2Array(-12, -36, 12, -36, 12, 0, -12, 0)
+
+[node name="Face" type="Node2D" parent="Visual"]
+
+[node name="Eye" type="Polygon2D" parent="Visual/Face"]
+color = Color(0.08, 0.1, 0.15, 1)
+polygon = PackedVector2Array(3, -29, 8, -29, 8, -21, 3, -21)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -17)
+shape = SubResource("shape")
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 12
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(10, 1)
+direction = Vector2(0, -1)
+spread = 80.0
+gravity = Vector2(0, 200)
+initial_velocity_min = 30.0
+initial_velocity_max = 90.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+color_ramp = SubResource("dust_ramp")
+
+[node name="DeathBurst" type="CPUParticles2D" parent="."]
+position = Vector2(0, -18)
+emitting = false
+amount = 24
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+local_coords = false
+spread = 180.0
+gravity = Vector2(0, 400)
+initial_velocity_min = 120.0
+initial_velocity_max = 260.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color_ramp = SubResource("burst_ramp")
+
+[node name="StateLabel" type="Label" parent="."]
+offset_left = -60.0
+offset_top = -62.0
+offset_right = 60.0
+offset_bottom = -42.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "parado"
+horizontal_alignment = 1

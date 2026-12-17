@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyShipData" format=3]
+
+[ext_resource type="Script" path="res://patterns/bullet_pattern.gd" id="1_iaw0v"]
+[ext_resource type="Resource" path="res://patterns/fan.tres" id="2_2eob5"]
+[ext_resource type="Script" path="res://enemies/enemy_ship_data.gd" id="3_p65g4"]
+
+[resource]
+script = ExtResource("3_p65g4")
+name = "Para e atira (leque)"
+behavior = 1
+hp = 16
+score = 500
+speed = 110.0
+color = Color(0.7, 0.4, 0.45, 1)
+sides = 6
+size = 13.0
+hit_radius = 12.0
+patterns = Array[ExtResource("1_iaw0v")]([ExtResource("2_2eob5")])
+fire_only_stopped = true
+stop_time = 3.0

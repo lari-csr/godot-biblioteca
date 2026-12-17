@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://moving_platform/moving_platform.gd" id="1_perj1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2l8gw"]
+albedo_color = Color(0.4, 0.75, 0.85, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2to6y"]
+material = SubResource("StandardMaterial3D_2l8gw")
+size = Vector3(3, 0.3, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kowas"]
+size = Vector3(3, 0.3, 3)
+
+[node name="MovingPlatform" type="AnimatableBody3D" unique_id=206747246]
+collision_mask = 0
+script = ExtResource("1_perj1")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1356280579]
+mesh = SubResource("BoxMesh_2to6y")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1600859457]
+shape = SubResource("BoxShape3D_kowas")

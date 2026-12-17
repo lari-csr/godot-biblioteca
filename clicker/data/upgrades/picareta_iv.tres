@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Resource" path="res://data/generators/picareta.tres" id="1_qbdit"]
+[ext_resource type="Script" path="res://economy/upgrade_data.gd" id="2_3ve6f"]
+
+[resource]
+script = ExtResource("2_3ve6f")
+id = &"picareta_iv"
+display_name = "Picareta IV"
+color = Color(0.75, 0.75, 0.8, 1)
+cost = 50000.0
+effect = 1
+value = 3.0
+generator = ExtResource("1_qbdit")
+unlock = 1
+unlock_value = 50.0

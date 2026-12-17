@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Script" path="res://towers/tower_data.gd" id="1_owdxv"]
+
+[resource]
+script = ExtResource("1_owdxv")
+id = "canhao"
+display_name = "Canhão"
+description = "Dano em área. Não acerta voadores."
+kind = 1
+cost = 110
+upgrade_costs = Array[int]([90, 160])
+damage = 28.0
+fire_rate = 0.75
+attack_range = 150.0
+damage_type = 1
+hits_air = false
+projectile_speed = 380.0
+splash_radius = 55.0
+turn_speed = 240.0
+color = Color(1, 0.6, 0.25, 1)

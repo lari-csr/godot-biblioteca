@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://status_effects/status_zone.gd" id="1_dvm6s"]
+[ext_resource type="Resource" path="res://status_effects/effects/poison.tres" id="2_pycan"]
+
+[node name="StatusZone" type="Area2D" unique_id=1234935014]
+collision_layer = 0
+collision_mask = 134
+script = ExtResource("1_dvm6s")
+effect = ExtResource("2_pycan")

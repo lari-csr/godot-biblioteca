@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_opssi"]
+
+[resource]
+script = ExtResource("1_opssi")
+id = &"anel_simples"
+display_name = "Anel simples"
+description = "Dá sorte (ou não)."
+type = 2
+slot = 4
+icon = 3
+color = Color(0.8, 0.75, 0.5, 1)
+price = 40
+stackable = false
+stat_ranges = Dictionary[StringName, Vector2]({
+&"agilidade": Vector2(1, 2)
+})

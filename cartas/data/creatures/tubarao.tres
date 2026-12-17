@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_515fb"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="2_y4hoy"]
+
+[resource]
+script = ExtResource("2_y4hoy")
+id = &"tubarao"
+display_name = "Tubarão"
+cost = 0
+type = 3
+art_icon = 8
+art_color = Color(0.3, 0.45, 0.75, 1)
+stats = Dictionary[String, int]({
+"Defesa": 5,
+"Força": 8,
+"Magia": 1,
+"Velocidade": 8
+})

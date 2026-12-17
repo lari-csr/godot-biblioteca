@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Script" path="res://towers/tower_data.gd" id="1_i70xd"]
+
+[resource]
+script = ExtResource("1_i70xd")
+id = "gelo"
+display_name = "Gelo"
+description = "Deixa lento (em área pequena)."
+kind = 2
+cost = 90
+upgrade_costs = Array[int]([70, 120])
+damage = 5.0
+fire_rate = 1.1
+attack_range = 125.0
+damage_type = 2
+projectile_speed = 520.0
+splash_radius = 36.0
+slow_amount = 0.45
+slow_time = 2.0
+damage_per_level = 1.3
+color = Color(0.55, 0.9, 1, 1)

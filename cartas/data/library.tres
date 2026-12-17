@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardLibrary" format=3]
+
+[ext_resource type="Script" path="res://card/card_data.gd" id="1_ici2i"]
+[ext_resource type="Resource" path="res://data/cards/golpe.tres" id="2_jk2d4"]
+[ext_resource type="Resource" path="res://data/cards/defender.tres" id="3_hb5bg"]
+[ext_resource type="Resource" path="res://data/cards/golpe_duplo.tres" id="4_x7un2"]
+[ext_resource type="Resource" path="res://data/cards/bola_de_fogo.tres" id="5_duoym"]
+[ext_resource type="Resource" path="res://data/cards/curar.tres" id="6_aq2m0"]
+[ext_resource type="Resource" path="res://data/cards/pensar.tres" id="7_xq6vj"]
+[ext_resource type="Resource" path="res://data/cards/espinhos.tres" id="8_t40dr"]
+[ext_resource type="Resource" path="res://data/cards/vampiro.tres" id="9_y8wch"]
+[ext_resource type="Resource" path="res://data/cards/adrenalina.tres" id="10_0yh5l"]
+[ext_resource type="Resource" path="res://data/cards/tempestade.tres" id="11_y6myf"]
+[ext_resource type="Resource" path="res://data/cards/muralha.tres" id="12_5y62o"]
+[ext_resource type="Resource" path="res://data/cards/investida.tres" id="13_kuync"]
+[ext_resource type="Resource" path="res://data/cards/pocao.tres" id="14_usxqg"]
+[ext_resource type="Resource" path="res://data/cards/furia.tres" id="15_retsm"]
+[ext_resource type="Resource" path="res://data/cards/foco.tres" id="16_t0m6o"]
+[ext_resource type="Script" path="res://card/card_library.gd" id="17_qegjt"]
+
+[resource]
+script = ExtResource("17_qegjt")
+cards = Array[ExtResource("1_ici2i")]([ExtResource("2_jk2d4"), ExtResource("3_hb5bg"), ExtResource("4_x7un2"), ExtResource("5_duoym"), ExtResource("6_aq2m0"), ExtResource("7_xq6vj"), ExtResource("8_t40dr"), ExtResource("9_y8wch"), ExtResource("10_0yh5l"), ExtResource("11_y6myf"), ExtResource("12_5y62o"), ExtResource("13_kuync"), ExtResource("14_usxqg"), ExtResource("15_retsm"), ExtResource("16_t0m6o")])

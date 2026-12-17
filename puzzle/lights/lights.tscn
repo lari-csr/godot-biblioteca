@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lights/lights.gd" id="1_rtjrv"]
+
+[node name="Lights" type="Node2D" unique_id=208569442]
+script = ExtResource("1_rtjrv")

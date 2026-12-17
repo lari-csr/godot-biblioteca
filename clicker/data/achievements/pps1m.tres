@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AchievementData" format=3]
+
+[ext_resource type="Script" path="res://achievements/achievement_data.gd" id="1_5xjpt"]
+
+[resource]
+script = ExtResource("1_5xjpt")
+id = &"pps1m"
+display_name = "Chuva de cristais"
+description = "Produza 1 milhão por segundo"
+kind = 2
+value = 1000000.0

@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://room/room.gd" id="1_0fsr2"]
+[ext_resource type="Script" path="res://hotspot/hotspot.gd" id="2_kbjtv"]
+[ext_resource type="Script" path="res://hotspot/item_use_data.gd" id="3_n3xkg"]
+[ext_resource type="Script" path="res://hotspot/action_data.gd" id="4_np6t4"]
+[ext_resource type="Resource" path="res://demos/escape_room/items/lanterna.tres" id="5_i7ehr"]
+[ext_resource type="Script" path="res://hotspot/object_data.gd" id="6_xf6w4"]
+[ext_resource type="Resource" path="res://demos/escape_room/items/bilhete_a.tres" id="7_r6qnn"]
+
+[sub_resource type="Resource" id="Resource_8drwq"]
+script = ExtResource("4_np6t4")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "Peguei a lanterna. Não acende: está sem pilha."
+set_flags = PackedStringArray("lanterna_pega")
+clear_flags = PackedStringArray()
+give_item = ExtResource("5_i7ehr")
+
+[sub_resource type="Resource" id="Resource_3u8eh"]
+script = ExtResource("6_xf6w4")
+display_name = "Lanterna"
+description = "Uma lanterna."
+verb = 1
+on_interact = Array[ExtResource("4_np6t4")]([SubResource("Resource_8drwq")])
+
+[sub_resource type="Resource" id="Resource_3ituc"]
+script = ExtResource("4_np6t4")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "Metade de um bilhete: \"A senha é a hora...\""
+set_flags = PackedStringArray("bilhete_a_pego")
+clear_flags = PackedStringArray()
+give_item = ExtResource("7_r6qnn")
+
+[sub_resource type="Resource" id="Resource_qfohi"]
+script = ExtResource("6_xf6w4")
+display_name = "Pedaço de papel"
+description = "Um bilhete rasgado."
+verb = 1
+on_interact = Array[ExtResource("4_np6t4")]([SubResource("Resource_3ituc")])
+
+[node name="Gaveta" type="Node2D" unique_id=518471938]
+script = ExtResource("1_0fsr2")
+room_name = "Gaveta"
+closeup = true
+
+[node name="Moldura" type="Polygon2D" parent="." unique_id=1913925791]
+color = Color(0.225, 0.14, 0.08, 1)
+polygon = PackedVector2Array(120, 30, 520, 30, 520, 270, 120, 270)
+
+[node name="Fundo" type="Polygon2D" parent="." unique_id=1354240360]
+color = Color(0.45, 0.28, 0.16, 1)
+polygon = PackedVector2Array(126, 36, 514, 36, 514, 264, 126, 264)
+
+[node name="@Polygon2D@110" type="Polygon2D" parent="." unique_id=1731181661]
+color = Color(0.3, 0.18, 0.1, 1)
+polygon = PackedVector2Array(146, 56, 494, 56, 494, 244, 146, 244)
+
+[node name="Lanterna" type="Polygon2D" parent="." unique_id=1097773312]
+polygon = PackedVector2Array(190, 120, 310, 120, 310, 160, 190, 160)
+script = ExtResource("2_kbjtv")
+data = SubResource("Resource_3u8eh")
+hide_if = "lanterna_pega"
+
+[node name="@Polygon2D@111" type="Polygon2D" parent="Lanterna" unique_id=2131764881]
+color = Color(0.45, 0.45, 0.5, 1)
+polygon = PackedVector2Array(200.5, 127.9, 261, 127.9, 261, 152.1, 200.5, 152.1)
+
+[node name="@Polygon2D@112" type="Polygon2D" parent="Lanterna" unique_id=1785991044]
+color = Color(0.7, 0.7, 0.75, 1)
+polygon = PackedVector2Array(261, 127.9, 283, 115.25, 283, 164.75, 261, 152.1)
+
+[node name="BilheteA" type="Polygon2D" parent="." unique_id=1121131959]
+polygon = PackedVector2Array(350, 100, 430, 100, 430, 170, 350, 170)
+script = ExtResource("2_kbjtv")
+data = SubResource("Resource_qfohi")
+hide_if = "bilhete_a_pego"
+
+[node name="@Polygon2D@113" type="Polygon2D" parent="BilheteA" unique_id=1007888657]
+color = Color(0.95, 0.92, 0.8, 1)
+polygon = PackedVector2Array(362, 114, 393.5, 114, 390, 124.5, 395.25, 135, 388.25, 145.5, 393.5, 156, 362, 156)
+
+[node name="@Polygon2D@114" type="Polygon2D" parent="BilheteA" unique_id=1548395694]
+color = Color(0.3, 0.3, 0.4, 1)
+polygon = PackedVector2Array(367.25, 122.75, 386.5, 122.75, 386.5, 125.55, 367.25, 125.55)
+
+[node name="@Polygon2D@115" type="Polygon2D" parent="BilheteA" unique_id=913931821]
+color = Color(0.3, 0.3, 0.4, 1)
+polygon = PackedVector2Array(367.25, 133.25, 388.25, 133.25, 388.25, 136.05, 367.25, 136.05)
+
+[node name="@Polygon2D@116" type="Polygon2D" parent="BilheteA" unique_id=2078010070]
+color = Color(0.3, 0.3, 0.4, 1)
+polygon = PackedVector2Array(367.25, 143.75, 384.75, 143.75, 384.75, 146.55, 367.25, 146.55)

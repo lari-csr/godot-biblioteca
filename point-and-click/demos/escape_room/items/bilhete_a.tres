@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://inventory/item_data.gd" id="1_0mwgx"]
+
+[resource]
+script = ExtResource("1_0mwgx")
+id = &"bilhete_a"
+display_name = "Metade de bilhete"
+description = "Um bilhete rasgado: \"A senha é a hora...\""
+icon_polygons = Array[PackedVector2Array]([PackedVector2Array(-0.8, -0.6, 0.1, -0.6, 0, -0.3, 0.15, 0, -0.05, 0.3, 0.1, 0.6, -0.8, 0.6), PackedVector2Array(-0.65, -0.35, -0.1, -0.35, -0.1, -0.27, -0.65, -0.27), PackedVector2Array(-0.65, -0.05, -0.05, -0.05, -0.05, 0.03, -0.65, 0.03), PackedVector2Array(-0.65, 0.25, -0.15, 0.25, -0.15, 0.33, -0.65, 0.33)])
+icon_colors = PackedColorArray(0.95, 0.92, 0.8, 1, 0.3, 0.3, 0.4, 1)

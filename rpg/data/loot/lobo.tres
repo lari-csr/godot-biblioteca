@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://items/loot_entry.gd" id="1_42gqj"]
+[ext_resource type="Resource" path="res://data/items/couro.tres" id="2_0w8xx"]
+[ext_resource type="Resource" path="res://data/items/presa.tres" id="3_u3nvs"]
+[ext_resource type="Resource" path="res://data/items/pocao_vida.tres" id="4_uqt2m"]
+[ext_resource type="Resource" path="res://data/items/capuz_couro.tres" id="5_7iavv"]
+[ext_resource type="Resource" path="res://data/items/anel_simples.tres" id="6_g85ny"]
+[ext_resource type="Resource" path="res://data/items/lamina_presa.tres" id="7_rswje"]
+[ext_resource type="Script" path="res://items/loot_table.gd" id="8_44mjq"]
+
+[sub_resource type="Resource" id="Resource_wpdl4"]
+script = ExtResource("1_42gqj")
+item = ExtResource("2_0w8xx")
+chance = 0.7
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_tplfe"]
+script = ExtResource("1_42gqj")
+item = ExtResource("3_u3nvs")
+
+[sub_resource type="Resource" id="Resource_utfg7"]
+script = ExtResource("1_42gqj")
+item = ExtResource("4_uqt2m")
+chance = 0.1
+
+[sub_resource type="Resource" id="Resource_p7711"]
+script = ExtResource("1_42gqj")
+item = ExtResource("5_7iavv")
+chance = 0.06
+
+[sub_resource type="Resource" id="Resource_f8ela"]
+script = ExtResource("1_42gqj")
+item = ExtResource("6_g85ny")
+chance = 0.05
+
+[sub_resource type="Resource" id="Resource_ku8nj"]
+script = ExtResource("1_42gqj")
+item = ExtResource("7_rswje")
+chance = 0.03
+
+[resource]
+script = ExtResource("8_44mjq")
+entries = Array[ExtResource("1_42gqj")]([SubResource("Resource_wpdl4"), SubResource("Resource_tplfe"), SubResource("Resource_utfg7"), SubResource("Resource_p7711"), SubResource("Resource_f8ela"), SubResource("Resource_ku8nj")])
+gold_min = 3
+gold_max = 8

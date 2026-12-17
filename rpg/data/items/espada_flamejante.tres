@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_nm70u"]
+
+[resource]
+script = ExtResource("1_nm70u")
+id = &"espada_flamejante"
+display_name = "Espada flamejante"
+description = "Ainda está quente."
+type = 2
+slot = 3
+rarity = 2
+icon = 0
+color = Color(1, 0.45, 0.15, 1)
+price = 600
+stackable = false
+stat_ranges = Dictionary[StringName, Vector2]({
+&"forca": Vector2(10, 14),
+&"mana": Vector2(5, 10)
+})

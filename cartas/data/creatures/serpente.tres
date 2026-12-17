@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_q1bpn"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="2_nf8rh"]
+
+[resource]
+script = ExtResource("2_nf8rh")
+id = &"serpente"
+display_name = "Serpente"
+cost = 0
+type = 3
+art_icon = 11
+art_color = Color(0.35, 0.65, 0.3, 1)
+stats = Dictionary[String, int]({
+"Defesa": 4,
+"Força": 5,
+"Magia": 4,
+"Velocidade": 6
+})

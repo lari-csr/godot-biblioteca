@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_qws2e"]
+[ext_resource type="Script" path="res://effects/block_effect.gd" id="2_w4sj6"]
+[ext_resource type="Script" path="res://effects/damage_effect.gd" id="3_m2c1q"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="4_ltqsa"]
+
+[sub_resource type="Resource" id="Resource_4b5q5"]
+script = ExtResource("2_w4sj6")
+amount = 8
+
+[sub_resource type="Resource" id="Resource_twerk"]
+script = ExtResource("3_m2c1q")
+amount = 4
+
+[resource]
+script = ExtResource("4_ltqsa")
+id = &"espinhos"
+display_name = "Escudo de espinhos"
+cost = 2
+type = 1
+target = 1
+art_icon = 1
+art_color = Color(0.4, 0.75, 0.4, 1)
+effects = Array[ExtResource("1_qws2e")]([SubResource("Resource_4b5q5"), SubResource("Resource_twerk")])

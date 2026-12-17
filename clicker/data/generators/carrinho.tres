@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GeneratorData" format=3]
+
+[ext_resource type="Script" path="res://economy/generator_data.gd" id="1_ax5ho"]
+
+[resource]
+script = ExtResource("1_ax5ho")
+id = &"carrinho"
+display_name = "Carrinho"
+description = "Leva os cristais para fora da mina."
+color = Color(0.7, 0.45, 0.3, 1)
+base_cost = 1500.0
+base_production = 12.0

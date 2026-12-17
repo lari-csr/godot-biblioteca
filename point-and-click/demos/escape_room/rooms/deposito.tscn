@@ -1,0 +1,215 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://room/room.gd" id="1_u0st1"]
+[ext_resource type="Script" path="res://walk/walk_area.gd" id="2_d4rmb"]
+[ext_resource type="Script" path="res://walk/walk_obstacle.gd" id="3_gabqn"]
+[ext_resource type="Script" path="res://hotspot/hotspot.gd" id="4_t4y5t"]
+[ext_resource type="Script" path="res://hotspot/item_use_data.gd" id="5_goxwt"]
+[ext_resource type="Script" path="res://hotspot/action_data.gd" id="6_mcrpn"]
+[ext_resource type="Script" path="res://hotspot/object_data.gd" id="7_rxfoc"]
+[ext_resource type="Resource" path="res://demos/escape_room/items/bilhete_b.tres" id="8_bist3"]
+[ext_resource type="Resource" path="res://demos/escape_room/items/lanterna_acesa.tres" id="9_nh4m2"]
+[ext_resource type="Resource" path="res://demos/escape_room/items/lanterna.tres" id="10_2dbie"]
+[ext_resource type="Script" path="res://room/flag_toggle.gd" id="11_2mnli"]
+
+[sub_resource type="Resource" id="Resource_764rg"]
+script = ExtResource("6_mcrpn")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+closeup = "res://demos/escape_room/closeups/caixa.tscn"
+
+[sub_resource type="Resource" id="Resource_jrux1"]
+script = ExtResource("7_rxfoc")
+display_name = "Caixa de ferramentas"
+description = "Uma caixa de ferramentas vermelha."
+verb = 2
+on_interact = Array[ExtResource("6_mcrpn")]([SubResource("Resource_764rg")])
+
+[sub_resource type="Resource" id="Resource_qdog6"]
+script = ExtResource("6_mcrpn")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray("canto_iluminado")
+text = "A luz mostra um pedaço de papel no canto!"
+set_flags = PackedStringArray("canto_iluminado", "bilhete_b_pego")
+clear_flags = PackedStringArray()
+give_item = ExtResource("8_bist3")
+
+[sub_resource type="Resource" id="Resource_vj7b4"]
+script = ExtResource("5_goxwt")
+item = ExtResource("9_nh4m2")
+action = SubResource("Resource_qdog6")
+
+[sub_resource type="Resource" id="Resource_qdjvj"]
+script = ExtResource("6_mcrpn")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "A lanterna está sem pilha."
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_xycxl"]
+script = ExtResource("5_goxwt")
+item = ExtResource("10_2dbie")
+action = SubResource("Resource_qdjvj")
+
+[sub_resource type="Resource" id="Resource_ko0bb"]
+script = ExtResource("6_mcrpn")
+if_flags = PackedStringArray("canto_iluminado")
+unless_flags = PackedStringArray()
+text = "Só poeira e teias agora."
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_ad587"]
+script = ExtResource("6_mcrpn")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "Escuro demais para ver alguma coisa."
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_hel7f"]
+script = ExtResource("7_rxfoc")
+display_name = "Canto escuro"
+on_look = Array[ExtResource("6_mcrpn")]([SubResource("Resource_ko0bb"), SubResource("Resource_ad587")])
+item_uses = Array[ExtResource("5_goxwt")]([SubResource("Resource_vj7b4"), SubResource("Resource_xycxl")])
+
+[sub_resource type="Resource" id="Resource_ofuwq"]
+script = ExtResource("6_mcrpn")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+go_to_room = "res://demos/escape_room/rooms/escritorio.tscn"
+entry = "direita"
+
+[sub_resource type="Resource" id="Resource_nqx7s"]
+script = ExtResource("7_rxfoc")
+display_name = "Escritório"
+description = "Passagem para: Escritório."
+verb = 4
+on_interact = Array[ExtResource("6_mcrpn")]([SubResource("Resource_ofuwq")])
+
+[node name="Depósito" type="Node2D" unique_id=1882823481 node_paths=PackedStringArray("walk_area")]
+script = ExtResource("1_u0st1")
+room_name = "Depósito"
+walk_area = NodePath("WalkArea")
+far_y = 215.0
+near_y = 305.0
+far_scale = 0.72
+
+[node name="Fundo" type="Node2D" parent="." unique_id=1514329]
+
+[node name="Parede" type="Polygon2D" parent="Fundo" unique_id=489989303]
+color = Color(0.25, 0.25, 0.22, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 212, 0, 212)
+
+[node name="Chao" type="Polygon2D" parent="Fundo" unique_id=1343251981]
+color = Color(0.3, 0.3, 0.28, 1)
+polygon = PackedVector2Array(0, 205, 640, 205, 640, 312, 0, 312)
+
+[node name="Rodape" type="Polygon2D" parent="Fundo" unique_id=1306965212]
+color = Color(0.15, 0.15, 0.132, 1)
+polygon = PackedVector2Array(0, 203, 640, 203, 640, 207, 0, 207)
+
+[node name="Caixa0" type="Polygon2D" parent="Fundo" unique_id=22027349]
+color = Color(0.6, 0.45, 0.25, 1)
+polygon = PackedVector2Array(250, 210, 310, 210, 310, 240, 250, 240)
+
+[node name="Caixa1" type="Polygon2D" parent="Fundo" unique_id=1104523733]
+color = Color(0.54, 0.40499997, 0.225, 1)
+polygon = PackedVector2Array(256, 180, 316, 180, 316, 210, 256, 210)
+
+[node name="Caixa2" type="Polygon2D" parent="Fundo" unique_id=159591432]
+color = Color(0.48000002, 0.35999998, 0.2, 1)
+polygon = PackedVector2Array(262, 150, 322, 150, 322, 180, 262, 180)
+
+[node name="Prateleira" type="Polygon2D" parent="Fundo" unique_id=1844443329]
+color = Color(0.35, 0.3, 0.25, 1)
+polygon = PackedVector2Array(40, 60, 200, 60, 200, 66, 40, 66)
+
+[node name="Lata1" type="Polygon2D" parent="Fundo" unique_id=545309748]
+color = Color(0.55, 0.4, 0.2, 1)
+polygon = PackedVector2Array(50, 36, 80, 36, 80, 60, 50, 60)
+
+[node name="Lata2" type="Polygon2D" parent="Fundo" unique_id=1970627909]
+color = Color(0.5, 0.5, 0.55, 1)
+polygon = PackedVector2Array(120, 40, 160, 40, 160, 60, 120, 60)
+
+[node name="WalkArea" type="Polygon2D" parent="." unique_id=1161498297]
+polygon = PackedVector2Array(14, 214, 626, 214, 636, 308, 4, 308)
+script = ExtResource("2_d4rmb")
+
+[node name="Obstaculo1" type="Polygon2D" parent="WalkArea" unique_id=541009468]
+polygon = PackedVector2Array(110, 222, 210, 222, 210, 256, 110, 256)
+script = ExtResource("3_gabqn")
+
+[node name="Obstaculo2" type="Polygon2D" parent="WalkArea" unique_id=573599714]
+polygon = PackedVector2Array(250, 214, 320, 214, 320, 236, 250, 236)
+script = ExtResource("3_gabqn")
+
+[node name="Entries" type="Node2D" parent="." unique_id=2109139219]
+
+[node name="esquerda" type="Marker2D" parent="Entries" unique_id=1362138155]
+position = Vector2(60, 272)
+
+[node name="CaixaFerramentas" type="Polygon2D" parent="." unique_id=954599642]
+polygon = PackedVector2Array(118, 222, 202, 222, 202, 252, 118, 252)
+script = ExtResource("4_t4y5t")
+data = SubResource("Resource_jrux1")
+walk_point = Vector2(160, 268)
+
+[node name="@Polygon2D@102" type="Polygon2D" parent="CaixaFerramentas" unique_id=1740133929]
+color = Color(0.75, 0.18, 0.15, 1)
+polygon = PackedVector2Array(118, 222, 202, 222, 202, 252, 118, 252)
+
+[node name="@Polygon2D@103" type="Polygon2D" parent="CaixaFerramentas" unique_id=1535434073]
+color = Color(0.3, 0.3, 0.3, 1)
+polygon = PackedVector2Array(146, 212, 174, 212, 174, 222, 146, 222)
+
+[node name="Canto" type="Polygon2D" parent="." unique_id=1513035602]
+polygon = PackedVector2Array(470, 0, 640, 0, 640, 250, 560, 236, 500, 200, 480, 120)
+script = ExtResource("4_t4y5t")
+data = SubResource("Resource_hel7f")
+walk_point = Vector2(540, 262)
+
+[node name="Escuro" type="Node2D" parent="Canto" unique_id=1973753514]
+script = ExtResource("11_2mnli")
+flag = "canto_iluminado"
+show_when_set = false
+
+[node name="@Polygon2D@104" type="Polygon2D" parent="Canto/Escuro" unique_id=938701473]
+color = Color(0.02, 0.02, 0.03, 0.92)
+polygon = PackedVector2Array(470, 0, 640, 0, 640, 250, 560, 236, 500, 200, 480, 120)
+
+[node name="Teia" type="Node2D" parent="Canto" unique_id=327340115]
+script = ExtResource("11_2mnli")
+flag = "canto_iluminado"
+
+[node name="@Polygon2D@105" type="Polygon2D" parent="Canto/Teia" unique_id=1580907342]
+color = Color(0.8, 0.8, 0.8, 0.6)
+polygon = PackedVector2Array(640, 0, 600, 40, 602, 42)
+
+[node name="@Polygon2D@106" type="Polygon2D" parent="Canto/Teia" unique_id=18970643]
+color = Color(0.8, 0.8, 0.8, 0.6)
+polygon = PackedVector2Array(640, 0, 588, 48, 590, 50)
+
+[node name="@Polygon2D@107" type="Polygon2D" parent="Canto/Teia" unique_id=25305617]
+color = Color(0.8, 0.8, 0.8, 0.6)
+polygon = PackedVector2Array(640, 0, 576, 56, 578, 58)
+
+[node name="@Polygon2D@108" type="Polygon2D" parent="Canto/Teia" unique_id=1200472234]
+color = Color(0.8, 0.8, 0.8, 0.6)
+polygon = PackedVector2Array(640, 0, 564, 64, 566, 66)
+
+[node name="SaidaEscritório" type="Polygon2D" parent="." unique_id=468756234]
+polygon = PackedVector2Array(6, 228, 40, 228, 40, 272, 6, 272)
+script = ExtResource("4_t4y5t")
+data = SubResource("Resource_nqx7s")
+walk_point = Vector2(37, 262)
+
+[node name="@Polygon2D@109" type="Polygon2D" parent="SaidaEscritório" unique_id=311293685]
+color = Color(1, 0.9, 0.5, 0.8)
+polygon = PackedVector2Array(33, 244, 21, 244, 21, 237, 9, 250, 21, 263, 21, 256, 33, 256)

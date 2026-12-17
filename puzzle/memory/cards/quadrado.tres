@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://memory/card_data.gd" id="1_7rdx3"]
+
+[resource]
+script = ExtResource("1_7rdx3")
+display_name = "quadrado"
+color = Color(0.35, 0.55, 0.95, 1)
+sides = 4
+rotation_degrees = 45.0

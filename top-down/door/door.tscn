@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://door/door.gd" id="1_rdd60"]
+[ext_resource type="Script" path="res://interactable/interactable.gd" id="2_08xnr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1xxlg"]
+size = Vector2(48, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_42tme"]
+size = Vector2(68, 36)
+
+[node name="Door" type="StaticBody2D" unique_id=359394871]
+collision_mask = 0
+script = ExtResource("1_rdd60")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1689063207]
+shape = SubResource("RectangleShape2D_1xxlg")
+
+[node name="Occluder" type="LightOccluder2D" parent="." unique_id=1832956446]
+
+[node name="Interactable" type="Area2D" parent="." unique_id=480862499]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_08xnr")
+prompt_offset = Vector2(0, -20)
+
+[node name="Shape" type="CollisionShape2D" parent="Interactable" unique_id=1667033588]
+shape = SubResource("RectangleShape2D_42tme")

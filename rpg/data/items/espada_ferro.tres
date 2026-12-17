@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_5qpco"]
+
+[resource]
+script = ExtResource("1_5qpco")
+id = &"espada_ferro"
+display_name = "Espada de ferro"
+description = "Confiável."
+type = 2
+slot = 3
+icon = 0
+color = Color(0.8, 0.82, 0.85, 1)
+price = 80
+stackable = false
+stat_ranges = Dictionary[StringName, Vector2]({
+&"forca": Vector2(4, 6)
+})

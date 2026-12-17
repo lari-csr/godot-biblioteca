@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="WaveData" format=3]
+
+[ext_resource type="Script" path="res://waves/wave_group.gd" id="1_al1in"]
+[ext_resource type="Resource" path="res://data/enemies/comum.tres" id="2_y8foe"]
+[ext_resource type="Resource" path="res://data/enemies/chefe.tres" id="3_3ie4i"]
+[ext_resource type="Resource" path="res://data/enemies/blindado.tres" id="4_crfgt"]
+[ext_resource type="Script" path="res://waves/wave_data.gd" id="5_820yy"]
+
+[sub_resource type="Resource" id="Resource_1wvmh"]
+script = ExtResource("1_al1in")
+enemy = ExtResource("2_y8foe")
+count = 12
+interval = 0.7
+
+[sub_resource type="Resource" id="Resource_uu0x7"]
+script = ExtResource("1_al1in")
+enemy = ExtResource("2_y8foe")
+count = 12
+interval = 0.7
+path = 1
+
+[sub_resource type="Resource" id="Resource_egsmf"]
+script = ExtResource("1_al1in")
+enemy = ExtResource("3_3ie4i")
+count = 1
+delay = 5.0
+
+[sub_resource type="Resource" id="Resource_s3y81"]
+script = ExtResource("1_al1in")
+enemy = ExtResource("4_crfgt")
+count = 6
+interval = 1.3
+delay = 7.0
+path = 1
+
+[resource]
+script = ExtResource("5_820yy")
+groups = Array[ExtResource("1_al1in")]([SubResource("Resource_1wvmh"), SubResource("Resource_uu0x7"), SubResource("Resource_egsmf"), SubResource("Resource_s3y81")])
+hp_mult = 1.8399999999999999

@@ -1,0 +1,24 @@
+; Combinar 3. Sem desenho: só opções.
+;   size: colunas linhas
+;   colors: quantos tipos de peça (menos = mais fácil)
+;   moves: limite de trocas
+;   goal: pontos para vencer
+; Estrelas pelas trocas usadas: 3 até 60% do limite, 2 até 85%.
+
+= Aquecimento
+size: 6 6
+colors: 4
+moves: 15
+goal: 600
+
+= Seis cores
+size: 7 7
+colors: 6
+moves: 20
+goal: 1200
+
+= Desafio
+size: 8 7
+colors: 6
+moves: 18
+goal: 1800

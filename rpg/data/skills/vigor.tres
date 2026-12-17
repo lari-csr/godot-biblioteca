@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1_61hgv"]
+
+[resource]
+script = ExtResource("1_61hgv")
+id = &"vigor"
+display_name = "Vigor"
+description = "Mais vida."
+color = Color(0.4, 0.8, 0.45, 1)
+letter = "V"
+kind = 1
+tree_pos = Vector2i(1, 0)
+stat_mods = Dictionary[StringName, float]({
+&"vida": 25.0
+})

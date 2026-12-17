@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="WaveMotion" format=3]
+
+[ext_resource type="Script" path="res://rig/motions/wave_motion.gd" id="1_toobt"]
+
+[resource]
+script = ExtResource("1_toobt")
+motion_name = "Aceno"

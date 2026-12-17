@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://items/item_amount.gd" id="1_8u47v"]
+[ext_resource type="Resource" path="res://data/items/couro.tres" id="2_hbbh6"]
+[ext_resource type="Resource" path="res://data/items/seda.tres" id="3_5nrop"]
+[ext_resource type="Resource" path="res://data/items/armadura_couro.tres" id="4_do51b"]
+[ext_resource type="Script" path="res://economy/recipe_data.gd" id="5_deby8"]
+
+[sub_resource type="Resource" id="Resource_ww14p"]
+script = ExtResource("1_8u47v")
+item = ExtResource("2_hbbh6")
+count = 4
+
+[sub_resource type="Resource" id="Resource_kvn7e"]
+script = ExtResource("1_8u47v")
+item = ExtResource("3_5nrop")
+
+[resource]
+script = ExtResource("5_deby8")
+result = ExtResource("4_do51b")
+ingredients = Array[ExtResource("1_8u47v")]([SubResource("Resource_ww14p"), SubResource("Resource_kvn7e")])

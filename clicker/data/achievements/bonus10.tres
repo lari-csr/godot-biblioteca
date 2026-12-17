@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AchievementData" format=3]
+
+[ext_resource type="Script" path="res://achievements/achievement_data.gd" id="1_bvweu"]
+
+[resource]
+script = ExtResource("1_bvweu")
+id = &"bonus10"
+display_name = "Caçador de estrelas"
+description = "Clique em 10 bônus"
+kind = 8
+value = 10.0

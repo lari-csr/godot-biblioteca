@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AchievementData" format=3]
+
+[ext_resource type="Resource" path="res://data/generators/picareta.tres" id="1_k6swn"]
+[ext_resource type="Script" path="res://achievements/achievement_data.gd" id="2_e5s50"]
+
+[resource]
+script = ExtResource("2_e5s50")
+id = &"picareta50"
+display_name = "Mar de picaretas"
+description = "Tenha 50 picaretas"
+kind = 3
+value = 50.0
+generator = ExtResource("1_k6swn")

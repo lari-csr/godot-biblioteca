@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_fxw84"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="2_gmaxb"]
+
+[resource]
+script = ExtResource("2_gmaxb")
+id = &"arvore"
+display_name = "Árvore anciã"
+cost = 0
+type = 3
+art_icon = 12
+art_color = Color(0.3, 0.6, 0.25, 1)
+stats = Dictionary[String, int]({
+"Defesa": 9,
+"Força": 7,
+"Magia": 6,
+"Velocidade": 1
+})

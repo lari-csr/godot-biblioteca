@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1_akxgp"]
+[ext_resource type="Resource" path="res://data/skills/cura.tres" id="2_xyiyb"]
+[ext_resource type="Resource" path="res://data/status/queimadura.tres" id="3_bttlb"]
+
+[resource]
+script = ExtResource("1_akxgp")
+id = &"bola_fogo"
+display_name = "Bola de fogo"
+description = "Projétil que queima."
+color = Color(1, 0.55, 0.15, 1)
+letter = "B"
+required_level = 3
+requires = Array[ExtResource("1_akxgp")]([ExtResource("2_xyiyb")])
+tree_pos = Vector2i(2, 2)
+effect = 1
+mana_cost = 10.0
+cooldown = 2.5
+power = 2.0
+status = ExtResource("3_bttlb")

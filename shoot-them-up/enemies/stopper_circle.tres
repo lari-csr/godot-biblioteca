@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyShipData" format=3]
+
+[ext_resource type="Script" path="res://patterns/bullet_pattern.gd" id="1_hss63"]
+[ext_resource type="Resource" path="res://patterns/circle.tres" id="2_xtovo"]
+[ext_resource type="Resource" path="res://patterns/aimed_triple.tres" id="3_c723m"]
+[ext_resource type="Script" path="res://enemies/enemy_ship_data.gd" id="4_g8jrd"]
+
+[resource]
+script = ExtResource("4_g8jrd")
+name = "Para e atira (círculo + mira)"
+behavior = 1
+hp = 20
+score = 700
+speed = 110.0
+color = Color(0.65, 0.45, 0.3, 1)
+sides = 6
+size = 14.0
+hit_radius = 12.0
+patterns = Array[ExtResource("1_hss63")]([ExtResource("2_xtovo"), ExtResource("3_c723m")])
+fire_only_stopped = true
+stop_time = 3.5

@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://level/level.gd" id="1_qej01"]
+[ext_resource type="PackedScene" path="res://pickups/pickup.tscn" id="2_ddq63"]
+[ext_resource type="Resource" path="res://pickups/coin.tres" id="3_yf5ab"]
+[ext_resource type="Script" path="res://pickups/pickup_data.gd" id="4_h6y0x"]
+[ext_resource type="Resource" path="res://pickups/speed.tres" id="5_423vj"]
+[ext_resource type="Resource" path="res://pickups/triple.tres" id="6_kqx2b"]
+[ext_resource type="Resource" path="res://pickups/heal.tres" id="7_2vj0m"]
+[ext_resource type="Script" path="res://arena/arena.gd" id="8_saltb"]
+[ext_resource type="Script" path="res://waves/wave_spawner.gd" id="9_ydr20"]
+[ext_resource type="Resource" path="res://waves/waves.tres" id="10_p6jbb"]
+[ext_resource type="PackedScene" path="res://enemies/enemy.tscn" id="11_dfc0i"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="12_aip0w"]
+[ext_resource type="Script" path="res://player/player.gd" id="13_u5a45"]
+[ext_resource type="Script" path="res://bullets/bullet_pool.gd" id="14_urwq0"]
+[ext_resource type="Script" path="res://fx/effects.gd" id="15_181ok"]
+[ext_resource type="Script" path="res://crosshair/crosshair.gd" id="16_35lxl"]
+[ext_resource type="Script" path="res://camera/aim_camera.gd" id="17_ebrjl"]
+[ext_resource type="Script" path="res://hit_stop/hit_stop.gd" id="18_wi8iq"]
+[ext_resource type="Script" path="res://level/hud.gd" id="19_m5jj2"]
+[ext_resource type="Script" path="res://upgrades/upgrade_menu.gd" id="20_giua4"]
+[ext_resource type="Script" path="res://upgrades/upgrade_data.gd" id="21_3cp7l"]
+[ext_resource type="Resource" path="res://upgrades/damage.tres" id="22_vmphs"]
+[ext_resource type="Resource" path="res://upgrades/speed.tres" id="23_tprv2"]
+[ext_resource type="Resource" path="res://upgrades/health.tres" id="24_h15qs"]
+
+[node name="TestArena" type="Node2D" unique_id=750587053]
+script = ExtResource("1_qej01")
+pickup_scene = ExtResource("2_ddq63")
+coin = ExtResource("3_yf5ab")
+powerups = Array[ExtResource("4_h6y0x")]([ExtResource("5_423vj"), ExtResource("6_kqx2b"), ExtResource("7_2vj0m")])
+
+[node name="Arena" type="Node2D" parent="." unique_id=300978120]
+script = ExtResource("8_saltb")
+pillars = Array[Rect2]([Rect2(208, 160, 48, 48), Rect2(704, 160, 48, 48), Rect2(208, 432, 48, 48), Rect2(704, 432, 48, 48), Rect2(440, 112, 80, 24), Rect2(440, 504, 80, 24)])
+
+[node name="WaveSpawner" type="Node2D" parent="." unique_id=1423211148 node_paths=PackedStringArray("target", "pool", "enemies_parent")]
+script = ExtResource("9_ydr20")
+wave_set = ExtResource("10_p6jbb")
+enemy_scene = ExtResource("11_dfc0i")
+target = NodePath("../Player")
+pool = NodePath("../BulletPool")
+enemies_parent = NodePath("../Enemies")
+
+[node name="Pickups" type="Node2D" parent="." unique_id=1469090909]
+z_index = -1
+
+[node name="Enemies" type="Node2D" parent="." unique_id=440467146]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=449196481 instance=ExtResource("12_aip0w")]
+position = Vector2(480, 320)
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("13_u5a45")
+
+[node name="BulletPool" type="Node2D" parent="." unique_id=1535490815]
+script = ExtResource("14_urwq0")
+
+[node name="Effects" type="Node2D" parent="." unique_id=1953814358]
+script = ExtResource("15_181ok")
+
+[node name="Crosshair" type="Node2D" parent="." unique_id=184917176 node_paths=PackedStringArray("source")]
+script = ExtResource("16_35lxl")
+source = NodePath("../Player")
+
+[node name="AimCamera" type="Camera2D" parent="." unique_id=1346559996 node_paths=PackedStringArray("target")]
+position = Vector2(480, 320)
+script = ExtResource("17_ebrjl")
+target = NodePath("../Player")
+
+[node name="HitStop" type="Node" parent="." unique_id=1346480323]
+script = ExtResource("18_wi8iq")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=641709862]
+script = ExtResource("19_m5jj2")
+
+[node name="UpgradeMenu" type="Control" parent="HUD" unique_id=1629284229]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("20_giua4")
+upgrades = Array[ExtResource("21_3cp7l")]([ExtResource("22_vmphs"), ExtResource("23_tprv2"), ExtResource("24_h15qs")])

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RigPose" format=3]
+
+[ext_resource type="Script" path="res://rig/rig_pose.gd" id="1_sqbbu"]
+
+[resource]
+script = ExtResource("1_sqbbu")
+pose_name = "Agachar"
+angles = Dictionary[StringName, float]({
+&"Chest": 10.0,
+&"FootL": -42.0,
+&"FootR": -40.0,
+&"ForearmL": -35.0,
+&"ForearmR": -30.0,
+&"Head": -15.0,
+&"Neck": -15.0,
+&"ShinL": 116.0,
+&"ShinR": 120.0,
+&"Spine": 25.0,
+&"ThighL": -74.0,
+&"ThighR": -80.0,
+&"UpperArmL": -55.0,
+&"UpperArmR": -70.0
+})
+root_offset = Vector2(-22, 76)

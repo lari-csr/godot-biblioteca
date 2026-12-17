@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyShipData" format=3]
+
+[ext_resource type="Script" path="res://patterns/bullet_pattern.gd" id="1_ivpjo"]
+[ext_resource type="Resource" path="res://patterns/wave.tres" id="2_uwabx"]
+[ext_resource type="Script" path="res://enemies/enemy_ship_data.gd" id="3_r8qeh"]
+
+[resource]
+script = ExtResource("3_r8qeh")
+name = "Onda"
+hp = 5
+score = 200
+speed = 60.0
+color = Color(0.45, 0.6, 0.4, 1)
+sides = 5
+patterns = Array[ExtResource("1_ivpjo")]([ExtResource("2_uwabx")])

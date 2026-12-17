@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1_k2o77"]
+[ext_resource type="Resource" path="res://data/skills/vigor.tres" id="2_3djd0"]
+
+[resource]
+script = ExtResource("1_k2o77")
+id = &"pele_pedra"
+display_name = "Pele de pedra"
+description = "Mais defesa."
+color = Color(0.6, 0.6, 0.65, 1)
+letter = "P"
+kind = 1
+requires = Array[ExtResource("1_k2o77")]([ExtResource("2_3djd0")])
+tree_pos = Vector2i(1, 1)
+stat_mods = Dictionary[StringName, float]({
+&"defesa": 4.0
+})

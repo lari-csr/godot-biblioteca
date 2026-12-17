@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1_yjabc"]
+
+[resource]
+script = ExtResource("1_yjabc")
+display_name = "Kamikaze"
+behavior = 2
+max_health = 14
+speed = 120.0
+acceleration = 900.0
+contact_damage = 0
+radius = 6.0
+color = Color(1, 0.6, 0.2, 1)

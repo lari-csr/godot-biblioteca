@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusEffectData" format=3]
+
+[ext_resource type="Script" path="res://stats/status_effect_data.gd" id="1_vgqfh"]
+
+[resource]
+script = ExtResource("1_vgqfh")
+id = &"queimadura"
+display_name = "Queimadura"
+color = Color(1, 0.5, 0.15, 1)
+letter = "Q"
+duration = 4.0
+damage_per_tick = 4.0

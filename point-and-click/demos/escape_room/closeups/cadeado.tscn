@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://keypad/keypad.gd" id="1_6o7xe"]
+[ext_resource type="Script" path="res://hotspot/action_data.gd" id="2_iaam7"]
+
+[sub_resource type="Resource" id="Resource_bgj6p"]
+script = ExtResource("2_iaam7")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "Clique! O cadeado abriu."
+set_flags = PackedStringArray("porta_destrancada")
+clear_flags = PackedStringArray()
+close_closeup = true
+
+[node name="Cadeado" type="Node2D" unique_id=1396025235]
+script = ExtResource("1_6o7xe")
+code = "0825"
+open_action = SubResource("Resource_bgj6p")
+room_name = "Cadeado"
+closeup = true

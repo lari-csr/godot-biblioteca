@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://wingman/wingman.gd" id="1_cqqqq"]
+[ext_resource type="Script" path="res://weapons/ship_gun.gd" id="2_56nda"]
+[ext_resource type="Resource" path="res://weapons/helper_shot.tres" id="3_248tt"]
+
+[node name="Wingman" type="Node2D" unique_id=893110357 node_paths=PackedStringArray("gun")]
+script = ExtResource("1_cqqqq")
+gun = NodePath("Gun")
+
+[node name="Gun" type="Node2D" parent="." unique_id=1863679208]
+position = Vector2(0, -4)
+script = ExtResource("2_56nda")
+weapon = ExtResource("3_248tt")

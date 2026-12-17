@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MemoryLevel" format=3]
+
+[ext_resource type="Script" path="res://memory/card_data.gd" id="1_ual8w"]
+[ext_resource type="Resource" path="res://memory/cards/circulo.tres" id="2_ye2mk"]
+[ext_resource type="Resource" path="res://memory/cards/triangulo.tres" id="3_gmbjs"]
+[ext_resource type="Resource" path="res://memory/cards/quadrado.tres" id="4_76wij"]
+[ext_resource type="Resource" path="res://memory/cards/losango.tres" id="5_rrtc1"]
+[ext_resource type="Resource" path="res://memory/cards/pentagono.tres" id="6_l5a6d"]
+[ext_resource type="Resource" path="res://memory/cards/hexagono.tres" id="7_tja56"]
+[ext_resource type="Resource" path="res://memory/cards/anel.tres" id="8_mm1ox"]
+[ext_resource type="Resource" path="res://memory/cards/triangulo_inv.tres" id="9_1cqa7"]
+[ext_resource type="Script" path="res://memory/memory_level.gd" id="10_j5pj7"]
+
+[resource]
+script = ExtResource("10_j5pj7")
+rows = 4
+cards = Array[ExtResource("1_ual8w")]([ExtResource("2_ye2mk"), ExtResource("3_gmbjs"), ExtResource("4_76wij"), ExtResource("5_rrtc1"), ExtResource("6_l5a6d"), ExtResource("7_tja56"), ExtResource("8_mm1ox"), ExtResource("9_1cqa7")])
+title = "Oito pares"
+map = PackedStringArray()
+hint_text = "Lembre onde cada carta apareceu."
+three_star_moves = 14
+two_star_moves = 20

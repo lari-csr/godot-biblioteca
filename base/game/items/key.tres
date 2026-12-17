@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://components/inventory/item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"key"
+display_name = "Chave"
+color = Color(1, 0.85, 0.2, 1)
+max_stack = 1

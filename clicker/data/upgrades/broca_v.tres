@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Resource" path="res://data/generators/broca.tres" id="1_hiojf"]
+[ext_resource type="Script" path="res://economy/upgrade_data.gd" id="2_wdm24"]
+
+[resource]
+script = ExtResource("2_wdm24")
+id = &"broca_v"
+display_name = "Broca V"
+color = Color(0.9, 0.85, 0.3, 1)
+cost = 10000000000.0
+effect = 1
+value = 4.0
+generator = ExtResource("1_hiojf")
+unlock = 1
+unlock_value = 100.0

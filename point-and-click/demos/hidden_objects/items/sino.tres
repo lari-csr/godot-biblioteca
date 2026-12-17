@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://inventory/item_data.gd" id="1_gp022"]
+
+[resource]
+script = ExtResource("1_gp022")
+id = &"sino"
+display_name = "Sino"
+icon_polygons = Array[PackedVector2Array]([PackedVector2Array(-0.15, -0.9, 0.15, -0.9, 0.45, -0.5, 0.55, 0.4, 0.85, 0.6, -0.85, 0.6, -0.55, 0.4, -0.45, -0.5), PackedVector2Array(0.2, 0.75, 0.14142136, 0.8914214, 1.2246468e-17, 0.95, -0.14142136, 0.8914214, -0.2, 0.75, -0.14142136, 0.6085786, -3.6739406e-17, 0.55, 0.14142136, 0.6085786)])
+icon_colors = PackedColorArray(0.9, 0.7, 0.2, 1, 0.6, 0.45, 0.1, 1)

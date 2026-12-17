@@ -1,0 +1,33 @@
+; Canos. O desenho é a fase RESOLVIDA, com caracteres de caixa:
+;   ─ │ ┌ ┐ └ ┘ ├ ┤ ┬ ┴ ┼   e as pontas ╵ ╶ ╷ ╴  (espaço = vazio)
+; O jogo gira cada peça ao acaso no começo.
+;   source: x y   = de onde sai a água (coluna e linha, a partir de 0)
+;   random: L A   = fase gerada ao acaso (sem desenho), sempre com solução
+; Sem "stars:", as estrelas usam o mínimo de giros.
+
+= Primeiro cano
+source: 0 1
+╷╶┐
+├─┘
+╵
+
+= Cruzamento
+source: 2 2
+╶┬┐╷
+┌┼┤│
+│└┼┘
+╵ ╵
+
+= Labirinto
+source: 2 2
+┌─┬─╴
+├┐│╶┐
+│└┼─┤
+│╶┤┌┘
+└─┘└╴
+
+= Aleatório 6x6
+random: 6 6
+
+= Aleatório 8x6
+random: 8 6

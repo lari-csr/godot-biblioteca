@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_boad6"]
+[ext_resource type="Script" path="res://combat/hitbox.gd" id="2_rgyib"]
+[ext_resource type="Script" path="res://combat/health.gd" id="3_hg6s5"]
+[ext_resource type="Script" path="res://combat/hurtbox.gd" id="4_8t03j"]
+[ext_resource type="PackedScene" path="res://camera_rig/camera_rig.tscn" id="5_2ieo8"]
+[ext_resource type="Script" path="res://camera_rig/camera_rig.gd" id="6_ebec5"]
+[ext_resource type="Script" path="res://interaction/interactor.gd" id="7_yllr7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kb6p2"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wodsf"]
+albedo_color = Color(0.95, 0.55, 0.2, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_32hag"]
+material = SubResource("StandardMaterial3D_wodsf")
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tqiix"]
+albedo_color = Color(0.15, 0.2, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e7oew"]
+material = SubResource("StandardMaterial3D_tqiix")
+size = Vector3(0.45, 0.16, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c35mf"]
+albedo_color = Color(0.9, 0.9, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_65viv"]
+material = SubResource("StandardMaterial3D_c35mf")
+size = Vector3(0.08, 0.08, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x7c3f"]
+size = Vector3(1.4, 1.2, 1.2)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bjvpn"]
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=2041902305 node_paths=PackedStringArray("camera_rig", "model", "camera_target", "collision", "health", "hurtbox", "hitbox", "swing", "interactor") groups=["player"]]
+collision_layer = 2
+collision_mask = 13
+floor_constant_speed = true
+floor_max_angle = 0.80285144
+floor_snap_length = 0.45
+script = ExtResource("1_boad6")
+camera_rig = NodePath("CameraRig")
+model = NodePath("Model")
+camera_target = NodePath("CameraTarget")
+collision = NodePath("Collision")
+health = NodePath("Health")
+hurtbox = NodePath("Hurtbox")
+hitbox = NodePath("Model/Hitbox")
+swing = NodePath("Model/Swing")
+interactor = NodePath("Interactor")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1992257638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_kb6p2")
+
+[node name="Model" type="Node3D" parent="." unique_id=713096251]
+
+[node name="Body" type="MeshInstance3D" parent="Model" unique_id=1724432586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+layers = 2
+mesh = SubResource("CapsuleMesh_32hag")
+
+[node name="Visor" type="MeshInstance3D" parent="Model" unique_id=1575719068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.28)
+layers = 2
+mesh = SubResource("BoxMesh_e7oew")
+
+[node name="Swing" type="Node3D" parent="Model" unique_id=534361943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+
+[node name="Stick" type="MeshInstance3D" parent="Model/Swing" unique_id=1592956721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
+mesh = SubResource("BoxMesh_65viv")
+
+[node name="Hitbox" type="Area3D" parent="Model" unique_id=69906185 node_paths=PackedStringArray("ignore")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.9)
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("2_rgyib")
+ignore = NodePath("../../Hurtbox")
+
+[node name="Shape" type="CollisionShape3D" parent="Model/Hitbox" unique_id=828249777]
+shape = SubResource("BoxShape3D_x7c3f")
+
+[node name="Health" type="Node" parent="." unique_id=378330396]
+script = ExtResource("3_hg6s5")
+invulnerable_time = 0.8
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1463216409 node_paths=PackedStringArray("health")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_8t03j")
+health = NodePath("../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox" unique_id=311423701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_bjvpn")
+
+[node name="CameraTarget" type="Marker3D" parent="." unique_id=1230617067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1076950668 node_paths=PackedStringArray("target", "yaw_node", "pitch_node", "spring_arm", "camera") instance=ExtResource("5_2ieo8")]
+script = ExtResource("6_ebec5")
+target = NodePath("../CameraTarget")
+yaw_node = NodePath("Yaw")
+pitch_node = NodePath("Yaw/Pitch")
+spring_arm = NodePath("Yaw/Pitch/SpringArm3D")
+camera = NodePath("Yaw/Pitch/SpringArm3D/Camera3D")
+
+[node name="Interactor" type="Node" parent="." unique_id=942548894 node_paths=PackedStringArray("camera", "body", "reach_origin")]
+script = ExtResource("7_yllr7")
+camera = NodePath("../CameraRig/Yaw/Pitch/SpringArm3D/Camera3D")
+body = NodePath("..")
+reach_origin = NodePath("../CameraTarget")

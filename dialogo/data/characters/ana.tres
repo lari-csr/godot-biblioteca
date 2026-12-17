@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://characters/character_data.gd" id="1_ka7jl"]
+
+[resource]
+script = ExtResource("1_ka7jl")
+id = &"ana"
+display_name = "Ana"
+name_color = Color(1, 0.6, 0.55, 1)
+voice_pitch = 560.0
+voice_wave = 1
+skin_color = Color(0.98, 0.82, 0.7, 1)
+hair_color = Color(0.75, 0.25, 0.15, 1)
+eye_color = Color(0.25, 0.55, 0.35, 1)
+shirt_color = Color(0.95, 0.75, 0.3, 1)
+hair_style = 1

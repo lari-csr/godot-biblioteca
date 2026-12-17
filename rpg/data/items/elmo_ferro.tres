@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_xqw7y"]
+
+[resource]
+script = ExtResource("1_xqw7y")
+id = &"elmo_ferro"
+display_name = "Elmo de ferro"
+description = "Pesado, mas seguro."
+type = 2
+slot = 1
+rarity = 1
+icon = 1
+color = Color(0.7, 0.72, 0.78, 1)
+price = 150
+stackable = false
+stat_ranges = Dictionary[StringName, Vector2]({
+&"defesa": Vector2(3, 5),
+&"vida": Vector2(5, 12)
+})

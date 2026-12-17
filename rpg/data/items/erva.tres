@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_tjwqa"]
+
+[resource]
+script = ExtResource("1_tjwqa")
+id = &"erva"
+display_name = "Erva"
+description = "Erva medicinal."
+icon = 7
+color = Color(0.35, 0.75, 0.35, 1)
+price = 4

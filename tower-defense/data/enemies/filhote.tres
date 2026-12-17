@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1_a5mjo"]
+
+[resource]
+script = ExtResource("1_a5mjo")
+id = "filhote"
+display_name = "Filhote"
+max_hp = 16.0
+speed = 80.0
+reward = 2
+color = Color(0.8, 0.55, 1, 1)
+size = 7.0

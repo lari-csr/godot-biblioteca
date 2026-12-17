@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/info_screen/info_screen.gd" id="1_script"]
+
+[node name="InfoScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12, 0.13, 0.22, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Como jogar"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Center/Panel/VBox"]
+layout_mode = 2
+text = "Objetivo: pegue a chave e chegue até a porta.
+
+Andar: A/D, setas ou analógico/D-pad
+Pular: Espaço, W, seta para cima ou botão A (segure para pular mais alto)
+Pausar: Esc, P ou Start
+
+Moedas dão pontos. Gemas e a chave vão para o inventário (canto superior direito).
+Espinhos e buracos tiram uma vida: você volta ao último checkpoint (bandeira).
+Encostar no checkpoint salva o jogo automaticamente."
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Voltar"

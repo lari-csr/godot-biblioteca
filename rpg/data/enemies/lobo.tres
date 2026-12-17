@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Resource" path="res://data/status/lentidao.tres" id="1_r06e0"]
+[ext_resource type="Resource" path="res://data/loot/lobo.tres" id="2_vv3fb"]
+[ext_resource type="Script" path="res://combat/enemy_data.gd" id="3_x2044"]
+[ext_resource type="Script" path="res://stats/stats_data.gd" id="4_usg6i"]
+
+[sub_resource type="Resource" id="Resource_w4ges"]
+script = ExtResource("4_usg6i")
+forca = 6.0
+defesa = 1.0
+agilidade = 5.0
+vida = 30.0
+mana = 0.0
+forca_growth = 1.5
+defesa_growth = 0.5
+agilidade_growth = 0.5
+vida_growth = 10.0
+mana_growth = 0.0
+
+[resource]
+script = ExtResource("3_x2044")
+id = &"lobo"
+display_name = "Lobo"
+color = Color(0.55, 0.55, 0.6, 1)
+look = 1
+size = 15.0
+stats = SubResource("Resource_w4ges")
+speed = 95.0
+aggro_radius = 200.0
+attack_cooldown = 1.0
+hit_status = ExtResource("1_r06e0")
+hit_status_chance = 0.2
+xp_base = 15
+xp_per_level = 6
+loot = ExtResource("2_vv3fb")

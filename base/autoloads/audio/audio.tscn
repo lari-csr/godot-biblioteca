@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://autoloads/audio/audio.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://sounds/ui_click.wav" id="2_click"]
+[ext_resource type="AudioStream" path="res://sounds/ui_move.wav" id="3_move"]
+
+[node name="Audio" type="Node"]
+script = ExtResource("1_script")
+ui_click = ExtResource("2_click")
+ui_move = ExtResource("3_move")
+ui_hover = ExtResource("3_move")

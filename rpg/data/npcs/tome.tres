@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://economy/recipe_data.gd" id="1_ni38t"]
+[ext_resource type="Script" path="res://world/routine_step.gd" id="2_dii1d"]
+[ext_resource type="Script" path="res://world/npc_data.gd" id="3_st5v0"]
+
+[sub_resource type="Resource" id="Resource_rckwf"]
+script = ExtResource("2_dii1d")
+position = Vector2(560, 650)
+place = "praça"
+
+[sub_resource type="Resource" id="Resource_fp71a"]
+script = ExtResource("2_dii1d")
+hour = 12
+position = Vector2(8100, 2200)
+place = "casa"
+entrance = Vector2(1110, 1150)
+
+[sub_resource type="Resource" id="Resource_8ve8t"]
+script = ExtResource("2_dii1d")
+hour = 14
+position = Vector2(560, 650)
+place = "praça"
+
+[sub_resource type="Resource" id="Resource_mck6p"]
+script = ExtResource("2_dii1d")
+hour = 19
+position = Vector2(5000, 2100)
+place = "taverna"
+entrance = Vector2(330, 1140)
+
+[sub_resource type="Resource" id="Resource_2jk3y"]
+script = ExtResource("2_dii1d")
+hour = 22
+position = Vector2(8100, 2200)
+place = "casa"
+entrance = Vector2(1110, 1150)
+
+[resource]
+script = ExtResource("3_st5v0")
+id = &"tome"
+display_name = "Velho Tomé"
+shirt = Color(0.55, 0.45, 0.7, 1)
+hair = Color(0.85, 0.85, 0.85, 1)
+routine = Array[ExtResource("2_dii1d")]([SubResource("Resource_rckwf"), SubResource("Resource_fp71a"), SubResource("Resource_8ve8t"), SubResource("Resource_mck6p"), SubResource("Resource_2jk3y")])
+hostile_lines = Array[String](["Hum..."])
+neutral_lines = Array[String](["Ah, um rosto novo.", "No meu tempo, a vila era maior."])
+friendly_lines = Array[String](["Sente aqui, conto uma história."])
+hero_lines = Array[String](["Vão cantar sobre você um dia."])

@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/main.gd" id="main_script"]
+[ext_resource type="Script" path="res://economy/economy.gd" id="1_gob4j"]
+[ext_resource type="Resource" path="res://data/config.tres" id="2_uvurp"]
+[ext_resource type="Script" path="res://save/save_system.gd" id="3_vcdjx"]
+[ext_resource type="Script" path="res://achievements/achievement_tracker.gd" id="4_f85yp"]
+[ext_resource type="Script" path="res://achievements/achievement_data.gd" id="5_4gc7v"]
+[ext_resource type="Resource" path="res://data/achievements/clique1.tres" id="6_f1cjg"]
+[ext_resource type="Resource" path="res://data/achievements/clique100.tres" id="7_e00sq"]
+[ext_resource type="Resource" path="res://data/achievements/clique1000.tres" id="8_k5wni"]
+[ext_resource type="Resource" path="res://data/achievements/ganho1k.tres" id="9_44l5f"]
+[ext_resource type="Resource" path="res://data/achievements/ganho1m.tres" id="10_2da88"]
+[ext_resource type="Resource" path="res://data/achievements/ganho1b.tres" id="11_w0y0c"]
+[ext_resource type="Resource" path="res://data/achievements/ganho1t.tres" id="12_gq54d"]
+[ext_resource type="Resource" path="res://data/achievements/pps10.tres" id="13_s2dp4"]
+[ext_resource type="Resource" path="res://data/achievements/pps1k.tres" id="14_buoxk"]
+[ext_resource type="Resource" path="res://data/achievements/pps1m.tres" id="15_im2gh"]
+[ext_resource type="Resource" path="res://data/achievements/picareta50.tres" id="16_84ymw"]
+[ext_resource type="Resource" path="res://data/achievements/gens100.tres" id="17_u4lhc"]
+[ext_resource type="Resource" path="res://data/achievements/ups10.tres" id="18_gagp1"]
+[ext_resource type="Resource" path="res://data/achievements/combo25.tres" id="19_5amgw"]
+[ext_resource type="Resource" path="res://data/achievements/combo60.tres" id="20_l8dhh"]
+[ext_resource type="Resource" path="res://data/achievements/bonus1.tres" id="21_msvi7"]
+[ext_resource type="Resource" path="res://data/achievements/bonus10.tres" id="22_73tpa"]
+[ext_resource type="Resource" path="res://data/achievements/prestigio1.tres" id="23_3tfmv"]
+[ext_resource type="Resource" path="res://data/achievements/tempo1h.tres" id="24_ktdwu"]
+[ext_resource type="Script" path="res://events/combo_counter.gd" id="25_t2wq1"]
+[ext_resource type="Script" path="res://feel/screen_shake.gd" id="26_hprsj"]
+[ext_resource type="Script" path="res://debug/debug_keys.gd" id="27_u6x2d"]
+[ext_resource type="Script" path="res://feel/burst_particles.gd" id="28_x8s27"]
+[ext_resource type="Script" path="res://feel/floating_text.gd" id="29_oobh7"]
+[ext_resource type="Script" path="res://events/bonus_spawner.gd" id="30_kycm2"]
+[ext_resource type="Script" path="res://events/bonus_kind.gd" id="31_a1k0t"]
+[ext_resource type="Resource" path="res://data/bonuses/frenesi.tres" id="32_8c722"]
+[ext_resource type="Resource" path="res://data/bonuses/dedo_ouro.tres" id="33_ve3av"]
+[ext_resource type="Resource" path="res://data/bonuses/sorte.tres" id="34_ug5su"]
+[ext_resource type="Script" path="res://achievements/toast.gd" id="35_yifn8"]
+[ext_resource type="Script" path="res://ui/offline_popup.gd" id="36_w6mlb"]
+
+[node name="Main" type="Control" unique_id=1964533305 node_paths=PackedStringArray("economy", "save_system", "tracker", "combo", "shake", "spawner", "floating", "particles", "toast", "debug_keys", "offline_popup", "ui_root")]
+script = ExtResource("main_script")
+economy = NodePath("Economy")
+save_system = NodePath("SaveSystem")
+tracker = NodePath("AchievementTracker")
+combo = NodePath("ComboCounter")
+shake = NodePath("ScreenShake")
+spawner = NodePath("BonusSpawner")
+floating = NodePath("FloatingText")
+particles = NodePath("BurstParticles")
+toast = NodePath("Toast")
+debug_keys = NodePath("DebugKeys")
+offline_popup = NodePath("OfflinePopup")
+ui_root = NodePath("UIRoot")
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Economy" type="Node" parent="." unique_id=1268988455]
+script = ExtResource("1_gob4j")
+config = ExtResource("2_uvurp")
+
+[node name="SaveSystem" type="Node" parent="." unique_id=390084524 node_paths=PackedStringArray("economy")]
+script = ExtResource("3_vcdjx")
+economy = NodePath("../Economy")
+
+[node name="AchievementTracker" type="Node" parent="." unique_id=1127125950 node_paths=PackedStringArray("economy")]
+script = ExtResource("4_f85yp")
+economy = NodePath("../Economy")
+achievements = Array[ExtResource("5_4gc7v")]([ExtResource("6_f1cjg"), ExtResource("7_e00sq"), ExtResource("8_k5wni"), ExtResource("9_44l5f"), ExtResource("10_2da88"), ExtResource("11_w0y0c"), ExtResource("12_gq54d"), ExtResource("13_s2dp4"), ExtResource("14_buoxk"), ExtResource("15_im2gh"), ExtResource("16_84ymw"), ExtResource("17_u4lhc"), ExtResource("18_gagp1"), ExtResource("19_5amgw"), ExtResource("20_l8dhh"), ExtResource("21_msvi7"), ExtResource("22_73tpa"), ExtResource("23_3tfmv"), ExtResource("24_ktdwu")])
+
+[node name="ComboCounter" type="Node" parent="." unique_id=382810203]
+script = ExtResource("25_t2wq1")
+
+[node name="ScreenShake" type="Node" parent="." unique_id=1110783697 node_paths=PackedStringArray("target")]
+script = ExtResource("26_hprsj")
+target = NodePath("../UIRoot")
+
+[node name="DebugKeys" type="Node" parent="." unique_id=1493097529 node_paths=PackedStringArray("economy", "save_system", "bonus_spawner")]
+script = ExtResource("27_u6x2d")
+economy = NodePath("../Economy")
+save_system = NodePath("../SaveSystem")
+bonus_spawner = NodePath("../BonusSpawner")
+
+[node name="UIRoot" type="Control" parent="." unique_id=1385018982]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="BurstParticles" type="Node2D" parent="." unique_id=441969801]
+script = ExtResource("28_x8s27")
+
+[node name="FloatingText" type="Control" parent="." unique_id=1938237049]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("29_oobh7")
+
+[node name="BonusSpawner" type="Control" parent="." unique_id=1898573268]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("30_kycm2")
+kinds = Array[ExtResource("31_a1k0t")]([ExtResource("32_8c722"), ExtResource("33_ve3av"), ExtResource("34_ug5su")])
+
+[node name="Toast" type="Control" parent="." unique_id=1645789052]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("35_yifn8")
+
+[node name="OfflinePopup" type="Control" parent="." unique_id=760276065]
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("36_w6mlb")

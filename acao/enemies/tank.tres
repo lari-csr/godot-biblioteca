@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1_byaxb"]
+
+[resource]
+script = ExtResource("1_byaxb")
+display_name = "Tanque"
+max_health = 260
+speed = 32.0
+acceleration = 200.0
+contact_damage = 2
+knockback_resistance = 0.85
+radius = 14.0
+sides = 6
+color = Color(0.45, 0.62, 0.45, 1)
+coins_min = 6
+coins_max = 9
+powerup_chance = 0.5

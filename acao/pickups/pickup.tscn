@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://pickups/pickup.gd" id="1_0ketk"]
+[ext_resource type="Resource" path="res://pickups/coin.tres" id="2_i5kuo"]
+
+[node name="Pickup" type="Node2D" unique_id=1177183015]
+script = ExtResource("1_0ketk")
+data = ExtResource("2_i5kuo")

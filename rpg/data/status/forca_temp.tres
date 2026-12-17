@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusEffectData" format=3]
+
+[ext_resource type="Script" path="res://stats/status_effect_data.gd" id="1_0md3r"]
+
+[resource]
+script = ExtResource("1_0md3r")
+id = &"forca_temp"
+display_name = "Força temporária"
+color = Color(0.95, 0.3, 0.3, 1)
+letter = "F"
+duration = 15.0
+is_debuff = false
+stat_mods = Dictionary[StringName, float]({
+&"forca": 6.0
+})

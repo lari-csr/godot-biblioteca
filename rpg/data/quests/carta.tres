@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_objective.gd" id="1_fby2e"]
+[ext_resource type="Resource" path="res://data/items/carta.tres" id="2_tgcw8"]
+[ext_resource type="Resource" path="res://data/quests/recado.tres" id="3_23oyb"]
+[ext_resource type="Script" path="res://items/item_amount.gd" id="4_81lp2"]
+[ext_resource type="Script" path="res://quests/quest_data.gd" id="5_lq1w7"]
+
+[sub_resource type="Resource" id="Resource_ckab1"]
+script = ExtResource("1_fby2e")
+kind = 3
+target_id = &"marta"
+item = ExtResource("2_tgcw8")
+text = "Entregar a carta à Marta"
+
+[sub_resource type="Resource" id="Resource_u8kq6"]
+script = ExtResource("4_81lp2")
+item = ExtResource("2_tgcw8")
+
+[resource]
+script = ExtResource("5_lq1w7")
+id = &"carta"
+title = "Carta para a Marta"
+description = "Leve a carta do Tomé até a Marta."
+giver = &"tome"
+turn_in = &"marta"
+requires = ExtResource("3_23oyb")
+objectives = Array[ExtResource("1_fby2e")]([SubResource("Resource_ckab1")])
+start_items = Array[ExtResource("4_81lp2")]([SubResource("Resource_u8kq6")])
+offer_text = "Leve esta carta à Marta, da loja. E não leia!"
+progress_text = "A carta chegou?"
+done_text = "Uma carta do Tomé? Que fofo... digo, obrigada!"
+reward_xp = 50
+reward_gold = 30
+reward_reputation = 10

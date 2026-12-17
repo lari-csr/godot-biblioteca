@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1_cxr1w"]
+[ext_resource type="Resource" path="res://data/skills/forca_bruta.tres" id="2_nf56r"]
+
+[resource]
+script = ExtResource("1_cxr1w")
+id = &"golpe_giratorio"
+display_name = "Golpe giratório"
+description = "Acerta todos em volta."
+color = Color(0.95, 0.5, 0.3, 1)
+letter = "G"
+requires = Array[ExtResource("1_cxr1w")]([ExtResource("2_nf56r")])
+tree_pos = Vector2i(0, 1)
+mana_cost = 8.0
+cooldown = 4.0
+power = 1.6
+radius = 85.0

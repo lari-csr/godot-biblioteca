@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://room/room.gd" id="1_ppkfq"]
+
+[node name="Room" type="Node2D" unique_id=1642649812]
+script = ExtResource("1_ppkfq")

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DeckData" format=3]
+
+[ext_resource type="Script" path="res://card/card_data.gd" id="1_b4c1t"]
+[ext_resource type="Resource" path="res://data/creatures/lobo.tres" id="2_5b4vr"]
+[ext_resource type="Resource" path="res://data/creatures/coruja.tres" id="3_ae2ln"]
+[ext_resource type="Resource" path="res://data/creatures/golem.tres" id="4_kh132"]
+[ext_resource type="Resource" path="res://data/creatures/dragao.tres" id="5_xf4o0"]
+[ext_resource type="Resource" path="res://data/creatures/sereia.tres" id="6_waekw"]
+[ext_resource type="Resource" path="res://data/creatures/arvore.tres" id="7_erxju"]
+[ext_resource type="Resource" path="res://data/creatures/fantasma.tres" id="8_8eit5"]
+[ext_resource type="Resource" path="res://data/creatures/fenix.tres" id="9_ckutx"]
+[ext_resource type="Resource" path="res://data/creatures/tubarao.tres" id="10_brveq"]
+[ext_resource type="Resource" path="res://data/creatures/urso.tres" id="11_a6wtf"]
+[ext_resource type="Resource" path="res://data/creatures/raposa.tres" id="12_uqgh7"]
+[ext_resource type="Resource" path="res://data/creatures/serpente.tres" id="13_4d5ni"]
+[ext_resource type="Resource" path="res://data/creatures/gargula.tres" id="14_r8nml"]
+[ext_resource type="Resource" path="res://data/creatures/unicornio.tres" id="15_h0x22"]
+[ext_resource type="Resource" path="res://data/creatures/bruxa.tres" id="16_pki1g"]
+[ext_resource type="Resource" path="res://data/creatures/goblin.tres" id="17_00vjj"]
+[ext_resource type="Script" path="res://deck/deck_data.gd" id="18_wwtgv"]
+
+[resource]
+script = ExtResource("18_wwtgv")
+cards = Array[ExtResource("1_b4c1t")]([ExtResource("2_5b4vr"), ExtResource("3_ae2ln"), ExtResource("4_kh132"), ExtResource("5_xf4o0"), ExtResource("6_waekw"), ExtResource("7_erxju"), ExtResource("8_8eit5"), ExtResource("9_ckutx"), ExtResource("10_brveq"), ExtResource("11_a6wtf"), ExtResource("12_uqgh7"), ExtResource("13_4d5ni"), ExtResource("14_r8nml"), ExtResource("15_h0x22"), ExtResource("16_pki1g"), ExtResource("17_00vjj")])

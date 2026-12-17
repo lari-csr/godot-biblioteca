@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Resource" path="res://status_effects/effects/burn.tres" id="1_okeo8"]
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="2_ujq2v"]
+
+[resource]
+script = ExtResource("2_ujq2v")
+id = &"fireball"
+display_name = "Bola de fogo"
+kind = 2
+cooldown = 5.0
+stamina_cost = 15.0
+effect = ExtResource("1_okeo8")
+color = Color(1, 0.5, 0.2, 1)

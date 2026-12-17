@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_gagrr"]
+[ext_resource type="Script" path="res://effects/damage_effect.gd" id="2_r2m7d"]
+[ext_resource type="Script" path="res://effects/draw_effect.gd" id="3_tdsb8"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="4_56snc"]
+
+[sub_resource type="Resource" id="Resource_3vvsi"]
+script = ExtResource("2_r2m7d")
+amount = 4
+
+[sub_resource type="Resource" id="Resource_wxduf"]
+script = ExtResource("3_tdsb8")
+
+[resource]
+script = ExtResource("4_56snc")
+id = &"investida"
+display_name = "Investida"
+target = 1
+art_color = Color(1, 0.6, 0.3, 1)
+effects = Array[ExtResource("1_gagrr")]([SubResource("Resource_3vvsi"), SubResource("Resource_wxduf")])

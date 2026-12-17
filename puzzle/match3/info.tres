@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PuzzleInfo" format=3]
+
+[ext_resource type="Script" path="res://common/level/puzzle_level.gd" id="1_cajn6"]
+[ext_resource type="PackedScene" path="res://match3/match3.tscn" id="2_1tjjx"]
+[ext_resource type="Script" path="res://common/level/puzzle_info.gd" id="3_ni8ui"]
+
+[resource]
+script = ExtResource("3_ni8ui")
+id = "match3"
+title = "Combinar 3"
+description = "Troque peças vizinhas para formar linhas de 3 ou mais."
+color = Color(0.7, 0.5, 0.95, 1)
+scene = ExtResource("2_1tjjx")
+levels_file = "res://match3/levels.txt"

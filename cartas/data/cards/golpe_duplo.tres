@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_hk7sm"]
+[ext_resource type="Script" path="res://effects/damage_effect.gd" id="2_b7opf"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="3_w7h2y"]
+
+[sub_resource type="Resource" id="Resource_241qu"]
+script = ExtResource("2_b7opf")
+amount = 3
+
+[sub_resource type="Resource" id="Resource_8ar06"]
+script = ExtResource("2_b7opf")
+amount = 3
+
+[resource]
+script = ExtResource("3_w7h2y")
+id = &"golpe_duplo"
+display_name = "Golpe duplo"
+target = 1
+art_icon = 8
+art_color = Color(0.85, 0.85, 0.9, 1)
+description = "Causa 3 de dano duas vezes."
+effects = Array[ExtResource("1_hk7sm")]([SubResource("Resource_241qu"), SubResource("Resource_8ar06")])

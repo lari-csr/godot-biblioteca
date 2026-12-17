@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1_nknqk"]
+[ext_resource type="Resource" path="res://data/skills/mente.tres" id="2_xrw3f"]
+
+[resource]
+script = ExtResource("1_nknqk")
+id = &"cura"
+display_name = "Cura"
+description = "Recupera 35 de vida."
+color = Color(0.45, 0.95, 0.6, 1)
+letter = "C"
+requires = Array[ExtResource("1_nknqk")]([ExtResource("2_xrw3f")])
+tree_pos = Vector2i(2, 1)
+effect = 2
+mana_cost = 10.0
+cooldown = 8.0
+power = 35.0

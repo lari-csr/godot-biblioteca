@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PickupData" format=3]
+
+[ext_resource type="Script" path="res://pickups/pickup_data.gd" id="1_oedsx"]
+
+[resource]
+script = ExtResource("1_oedsx")
+kind = 2
+display_name = "Velocidade"
+color = Color(0.4, 0.8, 1, 1)
+magnet = false
+lifetime = 10.0

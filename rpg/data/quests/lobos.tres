@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_objective.gd" id="1_4nvgk"]
+[ext_resource type="Resource" path="res://data/items/couro.tres" id="2_ry0ed"]
+[ext_resource type="Resource" path="res://data/quests/gosma.tres" id="3_2vxky"]
+[ext_resource type="Script" path="res://items/item_amount.gd" id="4_i6nud"]
+[ext_resource type="Resource" path="res://data/items/amuleto_presa.tres" id="5_ai8om"]
+[ext_resource type="Script" path="res://quests/quest_data.gd" id="6_nxfp4"]
+
+[sub_resource type="Resource" id="Resource_3sgp2"]
+script = ExtResource("1_4nvgk")
+target_id = &"lobo"
+amount = 3
+text = "Derrotar lobos"
+
+[sub_resource type="Resource" id="Resource_4spbd"]
+script = ExtResource("1_4nvgk")
+kind = 1
+item = ExtResource("2_ry0ed")
+amount = 2
+text = "Coletar couro"
+
+[sub_resource type="Resource" id="Resource_ss2b0"]
+script = ExtResource("4_i6nud")
+item = ExtResource("5_ai8om")
+
+[resource]
+script = ExtResource("6_nxfp4")
+id = &"lobos"
+title = "Lobos na trilha"
+description = "Lobos atacam quem passa. Derrote 3 e traga 2 couros."
+giver = &"lia"
+requires = ExtResource("3_2vxky")
+min_level = 2
+objectives = Array[ExtResource("1_4nvgk")]([SubResource("Resource_3sgp2"), SubResource("Resource_4spbd")])
+offer_text = "Agora são os lobos. Derrote 3 e traga 2 couros para o Bruno fazer botas para a guarda."
+progress_text = "Os lobos ainda uivam à noite."
+done_text = "Você é corajoso! Este amuleto é seu."
+reward_xp = 120
+reward_gold = 60
+reward_items = Array[ExtResource("4_i6nud")]([SubResource("Resource_ss2b0")])
+reward_reputation = 15

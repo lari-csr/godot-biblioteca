@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://room/room.gd" id="1_qdp46"]
+[ext_resource type="Script" path="res://hotspot/hotspot.gd" id="2_eueab"]
+[ext_resource type="Script" path="res://hotspot/item_use_data.gd" id="3_ref76"]
+[ext_resource type="Script" path="res://hotspot/action_data.gd" id="4_dp5d0"]
+[ext_resource type="Script" path="res://hotspot/object_data.gd" id="5_d3j68"]
+
+[sub_resource type="Resource" id="Resource_nxo0e"]
+script = ExtResource("4_dp5d0")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "Os ponteiros pararam às 8:25."
+set_flags = PackedStringArray("relogio_visto")
+clear_flags = PackedStringArray()
+journal = "O relógio da biblioteca parou às 8:25."
+
+[sub_resource type="Resource" id="Resource_ym30j"]
+script = ExtResource("4_dp5d0")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "Os ponteiros pararam às 8:25."
+set_flags = PackedStringArray("relogio_visto")
+clear_flags = PackedStringArray()
+journal = "O relógio da biblioteca parou às 8:25."
+
+[sub_resource type="Resource" id="Resource_jqkp7"]
+script = ExtResource("5_d3j68")
+display_name = "Mostrador"
+on_look = Array[ExtResource("4_dp5d0")]([SubResource("Resource_ym30j")])
+on_interact = Array[ExtResource("4_dp5d0")]([SubResource("Resource_nxo0e")])
+
+[node name="Relógio" type="Node2D" unique_id=696250108]
+script = ExtResource("1_qdp46")
+room_name = "Relógio"
+closeup = true
+
+[node name="Moldura" type="Polygon2D" parent="." unique_id=808065659]
+color = Color(0.16, 0.11, 0.15, 1)
+polygon = PackedVector2Array(120, 30, 520, 30, 520, 270, 120, 270)
+
+[node name="Fundo" type="Polygon2D" parent="." unique_id=642639318]
+color = Color(0.32, 0.22, 0.3, 1)
+polygon = PackedVector2Array(126, 36, 514, 36, 514, 264, 126, 264)
+
+[node name="Mostrador" type="Polygon2D" parent="." unique_id=386485863]
+polygon = PackedVector2Array(410, 150, 405.5951, 177.81152, 392.81152, 202.90067, 372.90067, 222.81152, 347.81152, 235.5951, 320, 240, 292.18848, 235.5951, 267.09933, 222.81152, 247.18848, 202.90067, 234.4049, 177.81152, 230, 150, 234.4049, 122.18847, 247.18848, 97.09933, 267.09933, 77.18847, 292.18848, 64.404915, 320, 60, 347.81152, 64.404915, 372.90067, 77.18847, 392.81152, 97.09933, 405.5951, 122.18847)
+script = ExtResource("2_eueab")
+data = SubResource("Resource_jqkp7")
+
+[node name="@Polygon2D@125" type="Polygon2D" parent="Mostrador" unique_id=340204623]
+color = Color(0.4, 0.25, 0.1, 1)
+polygon = PackedVector2Array(420, 150, 418.07852, 169.50903, 412.38794, 188.26834, 403.14697, 205.55702, 390.7107, 220.71068, 375.557, 233.14697, 358.26834, 242.38795, 339.50903, 248.07852, 320, 250, 300.49097, 248.07852, 281.73166, 242.38795, 264.443, 233.14697, 249.28932, 220.71068, 236.85303, 205.55702, 227.61205, 188.26834, 221.92148, 169.50903, 220, 150, 221.92148, 130.49097, 227.61205, 111.73166, 236.85303, 94.44298, 249.28932, 79.28932, 264.443, 66.853035, 281.73166, 57.612045, 300.49097, 51.92147, 320, 50, 339.50903, 51.92147, 358.26834, 57.612045, 375.557, 66.853035, 390.7107, 79.28932, 403.14697, 94.44298, 412.38794, 111.73166, 418.07852, 130.49097)
+
+[node name="@Polygon2D@126" type="Polygon2D" parent="Mostrador" unique_id=1224216643]
+color = Color(0.95, 0.93, 0.85, 1)
+polygon = PackedVector2Array(410, 150, 408.2707, 167.55814, 403.14917, 184.44151, 394.83228, 200.00131, 383.63962, 213.63962, 370.0013, 224.83228, 354.4415, 233.14915, 337.55814, 238.27068, 320, 240, 302.44186, 238.27068, 285.5585, 233.14915, 269.9987, 224.83228, 256.36038, 213.63962, 245.16772, 200.00131, 236.85085, 184.44151, 231.72932, 167.55814, 230, 150, 231.72932, 132.44186, 236.85085, 115.55849, 245.16772, 99.99868, 256.36038, 86.36039, 269.9987, 75.16773, 285.5585, 66.850845, 302.44186, 61.729324, 320, 60, 337.55814, 61.729324, 354.4415, 66.850845, 370.0013, 75.16773, 383.63962, 86.36039, 394.83228, 99.99868, 403.14917, 115.55849, 408.2707, 132.44186)
+
+[node name="@Polygon2D@127" type="Polygon2D" parent="Mostrador" unique_id=229989918]
+color = Color(0.2, 0.15, 0.1, 1)
+polygon = PackedVector2Array(324, 72, 322.82843, 74.82843, 320, 76, 317.17157, 74.82843, 316, 72, 317.17157, 69.17157, 320, 68, 322.82843, 69.17157)
+
+[node name="@Polygon2D@128" type="Polygon2D" parent="Mostrador" unique_id=1222983608]
+color = Color(0.2, 0.15, 0.1, 1)
+polygon = PackedVector2Array(361, 82.45002, 360.4142, 83.864235, 359, 84.45002, 357.5858, 83.864235, 357, 82.45002, 357.5858, 81.035805, 359, 80.45002, 360.4142, 81.035805)
+
+[node name="@Polygon2D@129" type="Polygon2D" parent="Mostrador" unique_id=1936282490]
+color = Color(0.2, 0.15, 0.1, 1)
+polygon = PackedVector2Array(389.55, 111, 388.9642, 112.414215, 387.55, 113, 386.13577, 112.414215, 385.55, 111, 386.13577, 109.585785, 387.55, 109, 388.9642, 109.585785)
+
+[node name="@Polygon2D@130" type="Polygon2D" parent="Mostrador" unique_id=1118612181]
+color = Color(0.2, 0.15, 0.1, 1)
+polygon = PackedVector2Array(402, 150, 400.82843, 152.82843, 398, 154, 395.17157, 152.82843, 394, 150, 395.17157, 147.17157, 398, 146, 400.82843, 147.17157)
+
+[node name="@Polygon2D@131" type="Polygon2D" parent="Mostrador" unique_id=256171193]
+color = Color(0.2, 0.15, 0.1, 1)
+polygon = PackedVector2Array(389.55, 189, 388.9642, 190.41422, 387.55, 191, 386.13577, 190.41422, 385.55, 189, 386.13577, 187.58578, 387.55, 187, 388.9642, 187.58578)
+
+[node name="@Polygon2D@132" type="Polygon2D" parent="Mostrador" unique_id=1439526404]
+color = Color(0.2, 0.15, 0.1, 1)
+polygon = PackedVector2Array(361, 217.54999, 360.4142, 218.9642, 359, 219.54999, 357.5858, 218.9642, 357, 217.54999, 357.5858, 216.13577, 359, 215.54999, 360.4142, 216.13577)
+
+[node name="@Polygon2D@133" type="Polygon2D" parent="Mostrador" unique_id=1629872917]
+color = Color(0.2, 0.15, 0.1, 1)
+polygon = PackedVector2Array(324, 228, 322.82843, 230.82843, 320, 232, 317.17157, 230.82843, 316, 228, 317.17157, 225.17157, 320, 224, 322.82843, 225.17157)
+
+[node name="@Polygon2D@134" type="Polygon2D" parent="Mostrador" unique_id=1368543755]
+color = Color(0.2, 0.15, 0.1, 1)
+polygon = PackedVector2Array(283, 217.54999, 282.4142, 218.9642, 281, 219.54999, 279.5858, 218.9642, 279, 217.54999, 279.5858, 216.13577, 281, 215.54999, 282.4142, 216.13577)
+
+[node name="@Polygon2D@135" type="Polygon2D" parent="Mostrador" unique_id=2128130515]
+color = Color(0.2, 0.15, 0.1, 1)
+polygon = PackedVector2Array(254.45001, 189, 253.86423, 190.41422, 252.45001, 191, 251.0358, 190.41422, 250.45001, 189, 251.0358, 187.58578, 252.45001, 187, 253.86423, 187.58578)
+
+[node name="@Polygon2D@136" type="Polygon2D" parent="Mostrador" unique_id=988341426]
+color = Color(0.2, 0.15, 0.1, 1)
+polygon = PackedVector2Array(246, 150, 244.82843, 152.82843, 242, 154, 239.17157, 152.82843, 238, 150, 239.17157, 147.17157, 242, 146, 244.82843, 147.17157)
+
+[node name="@Polygon2D@137" type="Polygon2D" parent="Mostrador" unique_id=186325190]
+color = Color(0.2, 0.15, 0.1, 1)
+polygon = PackedVector2Array(254.45001, 111, 253.86423, 112.414215, 252.45001, 113, 251.0358, 112.414215, 250.45001, 111, 251.0358, 109.585785, 252.45001, 109, 253.86423, 109.585785)
+
+[node name="@Polygon2D@138" type="Polygon2D" parent="Mostrador" unique_id=1814016184]
+color = Color(0.2, 0.15, 0.1, 1)
+polygon = PackedVector2Array(283, 82.45002, 282.4142, 83.864235, 281, 84.45002, 279.5858, 83.864235, 279, 82.45002, 279.5858, 81.035805, 281, 80.45002, 282.4142, 81.035805)
+
+[node name="@Polygon2D@139" type="Polygon2D" parent="Mostrador" unique_id=645429386]
+color = Color(0.1, 0.1, 0.1, 1)
+polygon = PackedVector2Array(322.91275, 145.93604, 273.86075, 163.28943, 274.58243, 165.57834, 324.717, 151.65833)
+
+[node name="@Polygon2D@140" type="Polygon2D" parent="Mostrador" unique_id=220099181]
+color = Color(0.1, 0.1, 0.1, 1)
+polygon = PackedVector2Array(316.26794, 147.5359, 354.3072, 211.02177, 355.6928, 210.22179, 319.73206, 145.5359)
+
+[node name="@Polygon2D@141" type="Polygon2D" parent="Mostrador" unique_id=1689502615]
+color = Color(0.6, 0.15, 0.1, 1)
+polygon = PackedVector2Array(326, 150, 324.8541, 153.52672, 321.8541, 155.70634, 318.1459, 155.70634, 315.1459, 153.52672, 314, 150, 315.1459, 146.47328, 318.1459, 144.29366, 321.8541, 144.29366, 324.8541, 146.47328)

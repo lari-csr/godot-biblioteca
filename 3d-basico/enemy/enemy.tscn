@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemy/enemy.gd" id="1_p200p"]
+[ext_resource type="Script" path="res://combat/hitbox.gd" id="2_pmsee"]
+[ext_resource type="Script" path="res://combat/health.gd" id="3_1wwld"]
+[ext_resource type="Script" path="res://combat/hurtbox.gd" id="4_y5vj3"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5ffra"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e355f"]
+albedo_color = Color(0.75, 0.2, 0.25, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_78jik"]
+material = SubResource("StandardMaterial3D_e355f")
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o3pv7"]
+albedo_color = Color(1, 0.9, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xoplw"]
+material = SubResource("StandardMaterial3D_o3pv7")
+size = Vector3(0.5, 0.12, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6yflr"]
+size = Vector3(1.2, 1.2, 1.2)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gf88j"]
+radius = 0.45
+height = 1.8
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1087490208 node_paths=PackedStringArray("agent", "model", "health", "hurtbox", "hitbox", "life_label") groups=["enemy"]]
+collision_layer = 4
+collision_mask = 15
+script = ExtResource("1_p200p")
+agent = NodePath("NavigationAgent3D")
+model = NodePath("Model")
+health = NodePath("Health")
+hurtbox = NodePath("Hurtbox")
+hitbox = NodePath("Model/Hitbox")
+life_label = NodePath("Life")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1298223788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_5ffra")
+
+[node name="Model" type="Node3D" parent="." unique_id=1459386739]
+
+[node name="Body" type="MeshInstance3D" parent="Model" unique_id=299505342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_78jik")
+
+[node name="Eyes" type="MeshInstance3D" parent="Model" unique_id=1455896736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -0.33)
+mesh = SubResource("BoxMesh_xoplw")
+
+[node name="Hitbox" type="Area3D" parent="Model" unique_id=1446038039 node_paths=PackedStringArray("ignore")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.9)
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("2_pmsee")
+knockback = 7.0
+ignore = NodePath("../../Hurtbox")
+
+[node name="Shape" type="CollisionShape3D" parent="Model/Hitbox" unique_id=925027835]
+shape = SubResource("BoxShape3D_6yflr")
+
+[node name="Health" type="Node" parent="." unique_id=674713783]
+script = ExtResource("3_1wwld")
+max_health = 3
+invulnerable_time = 0.3
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=2085420267 node_paths=PackedStringArray("health")]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_y5vj3")
+health = NodePath("../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox" unique_id=990453205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_gf88j")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1924996091]
+path_desired_distance = 0.5
+target_desired_distance = 0.6
+path_height_offset = 0.5
+avoidance_enabled = true
+height = 1.8
+radius = 0.45
+max_speed = 4.2
+
+[node name="Life" type="Label3D" parent="." unique_id=1056265808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+pixel_size = 0.006
+billboard = 1
+modulate = Color(1, 0.4, 0.4, 1)
+font_size = 48
+outline_size = 8

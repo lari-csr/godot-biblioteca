@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Resource" path="res://data/generators/laboratorio.tres" id="1_4gj8j"]
+[ext_resource type="Script" path="res://economy/upgrade_data.gd" id="2_5v2kf"]
+
+[resource]
+script = ExtResource("2_5v2kf")
+id = &"laboratorio_ii"
+display_name = "Laboratório II"
+color = Color(0.7, 0.5, 1, 1)
+cost = 1600000000.0
+effect = 1
+generator = ExtResource("1_4gj8j")
+unlock = 1
+unlock_value = 10.0

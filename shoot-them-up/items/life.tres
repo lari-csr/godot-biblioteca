@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PowerItemData" format=3]
+
+[ext_resource type="Script" path="res://items/power_item_data.gd" id="1_s1yj4"]
+[ext_resource type="Script" path="res://weapons/ship_weapon.gd" id="2_o1v6s"]
+
+[resource]
+script = ExtResource("1_s1yj4")
+kind = 4
+letter = "1"
+color = Color(1, 0.45, 0.8, 1)
+points = 3000

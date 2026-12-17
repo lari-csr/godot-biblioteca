@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://characters/character_data.gd" id="1_p0s1t"]
+
+[resource]
+script = ExtResource("1_p0s1t")
+id = &"zilda"
+display_name = "Dona Zilda"
+name_color = Color(0.85, 0.7, 1, 1)
+voice_pitch = 330.0
+voice_wave = 2
+skin_color = Color(0.95, 0.8, 0.7, 1)
+hair_color = Color(0.85, 0.85, 0.88, 1)
+eye_color = Color(0.4, 0.3, 0.6, 1)
+shirt_color = Color(0.6, 0.35, 0.6, 1)
+hair_style = 1

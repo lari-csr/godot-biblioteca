@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1_0c53v"]
+
+[resource]
+script = ExtResource("1_0c53v")
+id = "chefe"
+display_name = "Chefe"
+max_hp = 1200.0
+speed = 30.0
+reward = 150
+lives_cost = 5
+slow_resist = 0.6
+color = Color(0.9, 0.25, 0.3, 1)
+shape = 5
+size = 20.0

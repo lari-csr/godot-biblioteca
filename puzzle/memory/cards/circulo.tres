@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://memory/card_data.gd" id="1_c1q51"]
+
+[resource]
+script = ExtResource("1_c1q51")
+display_name = "circulo"
+color = Color(0.95, 0.35, 0.35, 1)

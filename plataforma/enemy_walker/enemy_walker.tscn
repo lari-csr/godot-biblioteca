@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemy_walker/enemy_walker.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(22, 22)
+
+[sub_resource type="RectangleShape2D" id="hitbox"]
+size = Vector2(22, 26)
+
+[node name="EnemyWalker" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_script")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Body" type="Polygon2D" parent="Visual"]
+color = Color(0.9, 0.3, 0.35, 1)
+polygon = PackedVector2Array(-12, 0, -12, -14, -8, -22, 8, -22, 12, -14, 12, 0)
+
+[node name="Eye" type="Polygon2D" parent="Visual"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(2, -17, 8, -17, 8, -10, 2, -10)
+
+[node name="Pupil" type="Polygon2D" parent="Visual"]
+color = Color(0.1, 0.05, 0.1, 1)
+polygon = PackedVector2Array(5, -15, 8, -15, 8, -11, 5, -11)
+
+[node name="Brow" type="Line2D" parent="Visual"]
+points = PackedVector2Array(1, -21, 9, -18)
+width = 2.0
+default_color = Color(0.3, 0.05, 0.1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -11)
+shape = SubResource("body")
+
+[node name="LedgeCheck" type="RayCast2D" parent="."]
+position = Vector2(-12, -2)
+target_position = Vector2(0, 12)
+collision_mask = 5
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -13)
+shape = SubResource("hitbox")

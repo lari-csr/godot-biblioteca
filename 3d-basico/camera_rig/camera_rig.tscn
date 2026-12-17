@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://camera_rig/camera_rig.gd" id="1_di0p0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mg55j"]
+radius = 0.2
+
+[node name="CameraRig" type="Node3D" unique_id=1076950668 node_paths=PackedStringArray("yaw_node", "pitch_node", "spring_arm", "camera")]
+script = ExtResource("1_di0p0")
+yaw_node = NodePath("Yaw")
+pitch_node = NodePath("Yaw/Pitch")
+spring_arm = NodePath("Yaw/Pitch/SpringArm3D")
+camera = NodePath("Yaw/Pitch/SpringArm3D/Camera3D")
+
+[node name="Yaw" type="Node3D" parent="." unique_id=1514938122]
+
+[node name="Pitch" type="Node3D" parent="Yaw" unique_id=1261700355]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Yaw/Pitch" unique_id=1022411667]
+shape = SubResource("SphereShape3D_mg55j")
+spring_length = 4.0
+margin = 0.05
+
+[node name="Camera3D" type="Camera3D" parent="Yaw/Pitch/SpringArm3D" unique_id=2036279756]
+current = true
+fov = 70.0

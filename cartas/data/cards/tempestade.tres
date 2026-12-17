@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_stx0b"]
+[ext_resource type="Script" path="res://effects/damage_effect.gd" id="2_uamxu"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="3_enbsk"]
+
+[sub_resource type="Resource" id="Resource_0qxua"]
+script = ExtResource("2_uamxu")
+amount = 4
+
+[sub_resource type="Resource" id="Resource_urej6"]
+script = ExtResource("2_uamxu")
+amount = 4
+
+[sub_resource type="Resource" id="Resource_uu6rk"]
+script = ExtResource("2_uamxu")
+amount = 4
+
+[resource]
+script = ExtResource("3_enbsk")
+id = &"tempestade"
+display_name = "Tempestade"
+cost = 2
+target = 1
+art_icon = 11
+art_color = Color(0.3, 0.6, 0.9, 1)
+description = "Causa 4 de dano três vezes."
+effects = Array[ExtResource("1_stx0b")]([SubResource("Resource_0qxua"), SubResource("Resource_urej6"), SubResource("Resource_uu6rk")])

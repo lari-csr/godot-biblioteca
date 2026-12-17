@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BonusKind" format=3]
+
+[ext_resource type="Script" path="res://events/bonus_kind.gd" id="1_e4why"]
+
+[resource]
+script = ExtResource("1_e4why")
+id = &"frenesi"
+title = "Frenesi"
+color = Color(1, 0.8, 0.2, 1)
+weight = 3.0
+prod_mult = 7.0
+duration = 30.0

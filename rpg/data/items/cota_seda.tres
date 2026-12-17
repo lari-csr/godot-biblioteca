@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_8k2v2"]
+
+[resource]
+script = ExtResource("1_8k2v2")
+id = &"cota_seda"
+display_name = "Cota de seda"
+description = "Seda trançada, quase não pesa."
+type = 2
+slot = 2
+rarity = 1
+icon = 2
+color = Color(0.88, 0.88, 1, 1)
+price = 220
+stackable = false
+stat_ranges = Dictionary[StringName, Vector2]({
+&"agilidade": Vector2(2, 3),
+&"defesa": Vector2(4, 6)
+})

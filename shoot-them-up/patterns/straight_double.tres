@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://patterns/bullet_pattern.gd" id="1_fu5ah"]
+
+[resource]
+script = ExtResource("1_fu5ah")
+count = 2
+spacing = 14.0
+interval = 0.9
+burst = 3
+burst_gap = 0.12
+speed = 140.0
+shape = 1
+color = Color(1, 0.55, 0.15, 1)

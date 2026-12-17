@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1_apmnb"]
+
+[resource]
+script = ExtResource("1_apmnb")
+id = "comum"
+display_name = "Comum"
+speed = 55.0
+color = Color(0.45, 0.85, 0.4, 1)
+size = 11.0

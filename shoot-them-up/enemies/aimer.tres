@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyShipData" format=3]
+
+[ext_resource type="Script" path="res://patterns/bullet_pattern.gd" id="1_ucf4t"]
+[ext_resource type="Resource" path="res://patterns/aimed.tres" id="2_7pfp7"]
+[ext_resource type="Script" path="res://enemies/enemy_ship_data.gd" id="3_6jx0q"]
+
+[resource]
+script = ExtResource("3_6jx0q")
+name = "Mira"
+hp = 4
+score = 150
+speed = 85.0
+color = Color(0.35, 0.6, 0.65, 1)
+sides = 4
+face_player = true
+patterns = Array[ExtResource("1_ucf4t")]([ExtResource("2_7pfp7")])

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1_jw0x7"]
+
+[resource]
+script = ExtResource("1_jw0x7")
+id = &"mente"
+display_name = "Mente clara"
+description = "Mais mana."
+color = Color(0.4, 0.55, 1, 1)
+letter = "M"
+kind = 1
+tree_pos = Vector2i(2, 0)
+stat_mods = Dictionary[StringName, float]({
+&"mana": 20.0
+})

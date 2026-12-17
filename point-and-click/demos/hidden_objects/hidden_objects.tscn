@@ -1,0 +1,558 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://hidden_object/hidden_object_game.gd" id="1_ckelq"]
+[ext_resource type="Script" path="res://hidden_object/hidden_target.gd" id="2_lj2xw"]
+[ext_resource type="Resource" path="res://demos/hidden_objects/items/maca.tres" id="3_cnymm"]
+[ext_resource type="Resource" path="res://demos/hidden_objects/items/xicara.tres" id="4_imtls"]
+[ext_resource type="Resource" path="res://demos/hidden_objects/items/estrela.tres" id="5_rbct1"]
+[ext_resource type="Resource" path="res://demos/hidden_objects/items/lua.tres" id="6_sud2n"]
+[ext_resource type="Resource" path="res://demos/hidden_objects/items/sino.tres" id="7_lb8c8"]
+[ext_resource type="Resource" path="res://demos/hidden_objects/items/peixe.tres" id="8_53pcy"]
+[ext_resource type="Resource" path="res://demos/hidden_objects/items/folha.tres" id="9_vjkkg"]
+[ext_resource type="Resource" path="res://demos/hidden_objects/items/cogumelo.tres" id="10_gccve"]
+[ext_resource type="Resource" path="res://demos/hidden_objects/items/vela.tres" id="11_48wby"]
+[ext_resource type="Resource" path="res://demos/hidden_objects/items/ampulheta.tres" id="12_6gbfc"]
+
+[node name="ObjetosEscondidos" type="Node2D" unique_id=1153858457]
+script = ExtResource("1_ckelq")
+menu_scene = "res://menu/main_menu.tscn"
+
+[node name="Cenario" type="Node2D" parent="." unique_id=267750886]
+
+[node name="Parede" type="Polygon2D" parent="Cenario" unique_id=1178180804]
+color = Color(0.3, 0.24, 0.2, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+
+[node name="Chao" type="Polygon2D" parent="Cenario" unique_id=1337741139]
+color = Color(0.38, 0.28, 0.2, 1)
+polygon = PackedVector2Array(0, 200, 640, 200, 640, 360, 0, 360)
+
+[node name="Telhado1" type="Polygon2D" parent="Cenario" unique_id=1087018694]
+color = Color(0.22, 0.17, 0.14, 1)
+polygon = PackedVector2Array(0, 0, 320, 0, 0, 90)
+
+[node name="Telhado2" type="Polygon2D" parent="Cenario" unique_id=15009618]
+color = Color(0.22, 0.17, 0.14, 1)
+polygon = PackedVector2Array(320, 0, 640, 0, 640, 90)
+
+[node name="Janela" type="Polygon2D" parent="Cenario" unique_id=1028587803]
+color = Color(0.5, 0.6, 0.75, 1)
+polygon = PackedVector2Array(348, 60, 345.86862, 70.71513, 339.79898, 79.79899, 330.71515, 85.86863, 320, 88, 309.28485, 85.86863, 300.20102, 79.79899, 294.13138, 70.71513, 292, 60, 294.13138, 49.284863, 300.20102, 40.20101, 309.28485, 34.13137, 320, 32, 330.71515, 34.13137, 339.79898, 40.20101, 345.86862, 49.284863)
+
+[node name="Prateleira1" type="Polygon2D" parent="Cenario" unique_id=1380105055]
+color = Color(0.45, 0.3, 0.18, 1)
+polygon = PackedVector2Array(30, 80, 230, 80, 230, 88, 30, 88)
+
+[node name="Prateleira2" type="Polygon2D" parent="Cenario" unique_id=933628489]
+color = Color(0.45, 0.3, 0.18, 1)
+polygon = PackedVector2Array(410, 100, 620, 100, 620, 108, 410, 108)
+
+[node name="Tapete" type="Polygon2D" parent="Cenario" unique_id=476136089]
+color = Color(0.5, 0.18, 0.18, 1)
+polygon = PackedVector2Array(150, 220, 410, 220, 410, 290, 150, 290)
+
+[node name="Mesa" type="Polygon2D" parent="Cenario" unique_id=531254862]
+color = Color(0.45, 0.3, 0.18, 1)
+polygon = PackedVector2Array(340, 180, 460, 180, 460, 192, 340, 192)
+
+[node name="Bau" type="Polygon2D" parent="Cenario" unique_id=681887900]
+color = Color(0.4, 0.27, 0.15, 1)
+polygon = PackedVector2Array(20, 180, 110, 180, 110, 290, 20, 290)
+
+[node name="Caixote" type="Polygon2D" parent="Cenario" unique_id=1643085616]
+color = Color(0.35, 0.3, 0.3, 1)
+polygon = PackedVector2Array(530, 210, 630, 210, 630, 290, 530, 290)
+
+[node name="Baguncca" type="Node2D" parent="." unique_id=1388833787]
+
+[node name="@Polygon2D@142" type="Polygon2D" parent="Baguncca" unique_id=1179892974]
+color = Color(0.4140558, 0.2524587, 0.20538715, 1)
+polygon = PackedVector2Array(91.0732, 201.23392, 88.180214, 207.24126, 81.67974, 208.72495, 76.46676, 204.56775, 76.46676, 197.90009, 81.67974, 193.74289, 88.180214, 195.22658)
+
+[node name="@Polygon2D@143" type="Polygon2D" parent="Baguncca" unique_id=1991458197]
+color = Color(0.31261066, 0.40753195, 0.45292807, 1)
+polygon = PackedVector2Array(390.38278, 104.67814, 402.64676, 104.67814, 402.64676, 110.81013, 390.38278, 110.81013)
+
+[node name="@Polygon2D@144" type="Polygon2D" parent="Baguncca" unique_id=1983842175]
+color = Color(0.29076663, 0.2523389, 0.35731336, 1)
+polygon = PackedVector2Array(567.10034, 88.71029, 593.5851, 88.71029, 584.3154, 62.225548)
+
+[node name="@Polygon2D@145" type="Polygon2D" parent="Baguncca" unique_id=331330367]
+color = Color(0.47039533, 0.46365118, 0.3468936, 1)
+polygon = PackedVector2Array(595.59436, 128.15993, 584.13416, 134.7765, 584.13416, 121.54335)
+
+[node name="@Polygon2D@146" type="Polygon2D" parent="Baguncca" unique_id=77160342]
+color = Color(0.28264433, 0.43728036, 0.41823214, 1)
+polygon = PackedVector2Array(604.9953, 194.31427, 622.9709, 194.31427, 622.9709, 203.3021, 604.9953, 203.3021)
+
+[node name="@Polygon2D@147" type="Polygon2D" parent="Baguncca" unique_id=2035494118]
+color = Color(0.5360591, 0.3115589, 0.6772481, 1)
+polygon = PackedVector2Array(527.5477, 190.40881, 548.6669, 190.40881, 541.27515, 169.28964)
+
+[node name="@Polygon2D@148" type="Polygon2D" parent="Baguncca" unique_id=1422025703]
+color = Color(0.69572264, 0.55115426, 0.43330842, 1)
+polygon = PackedVector2Array(121.67336, 99.81406, 110.09072, 111.3967, 98.50808, 99.81406, 110.09072, 88.231415)
+
+[node name="@Polygon2D@149" type="Polygon2D" parent="Baguncca" unique_id=630017781]
+color = Color(0.47246397, 0.28697947, 0.4585442, 1)
+polygon = PackedVector2Array(455.28955, 58.94958, 478.3874, 58.94958, 478.3874, 70.49851, 455.28955, 70.49851)
+
+[node name="@Polygon2D@150" type="Polygon2D" parent="Baguncca" unique_id=383391846]
+color = Color(0.6582983, 0.3253121, 0.74825805, 1)
+polygon = PackedVector2Array(405.86102, 186.58408, 419.16107, 186.58408, 414.50604, 173.28403)
+
+[node name="@Polygon2D@151" type="Polygon2D" parent="Baguncca" unique_id=971721795]
+color = Color(0.32604373, 0.28263497, 0.60441834, 1)
+polygon = PackedVector2Array(29.893414, 248.38748, 25.882015, 255.33542, 17.859222, 255.33542, 13.847825, 248.38748, 17.859222, 241.43954, 25.882015, 241.43954)
+
+[node name="@Polygon2D@152" type="Polygon2D" parent="Baguncca" unique_id=2138830001]
+color = Color(0.24824435, 0.3741505, 0.42611858, 1)
+polygon = PackedVector2Array(23.729193, 213.39566, 46.37835, 213.39566, 46.37835, 224.72025, 23.729193, 224.72025)
+
+[node name="@Polygon2D@153" type="Polygon2D" parent="Baguncca" unique_id=779814486]
+color = Color(0.55667776, 0.6048162, 0.34730443, 1)
+polygon = PackedVector2Array(308.80316, 196.69095, 323.56024, 196.69095, 318.39526, 181.93387)
+
+[node name="@Polygon2D@154" type="Polygon2D" parent="Baguncca" unique_id=471926303]
+color = Color(0.5452864, 0.50355154, 0.31338292, 1)
+polygon = PackedVector2Array(562.2176, 98.56437, 559.64484, 103.02045, 554.49945, 103.02045, 551.9267, 98.56437, 554.49945, 94.10829, 559.64484, 94.10829)
+
+[node name="@Polygon2D@155" type="Polygon2D" parent="Baguncca" unique_id=57969181]
+color = Color(0.56719553, 0.42357504, 0.39510798, 1)
+polygon = PackedVector2Array(350.16873, 30.465862, 364.66684, 30.465862, 364.66684, 37.71491, 350.16873, 37.71491)
+
+[node name="@Polygon2D@156" type="Polygon2D" parent="Baguncca" unique_id=297474042]
+color = Color(0.54444265, 0.5417212, 0.7053519, 1)
+polygon = PackedVector2Array(235.04674, 100.12352, 251.93874, 100.12352, 246.02654, 83.23152)
+
+[node name="@Polygon2D@157" type="Polygon2D" parent="Baguncca" unique_id=587466999]
+color = Color(0.5762702, 0.38467088, 0.6431087, 1)
+polygon = PackedVector2Array(593.725, 65.92079, 590.33276, 72.96481, 582.7105, 74.704544, 576.5979, 69.829926, 576.5979, 62.011654, 582.7105, 57.137043, 590.33276, 58.87677)
+
+[node name="@Polygon2D@158" type="Polygon2D" parent="Baguncca" unique_id=373495593]
+color = Color(0.5408969, 0.589863, 0.3991844, 1)
+polygon = PackedVector2Array(277.9521, 133.98264, 300.01074, 133.98264, 300.01074, 145.01196, 277.9521, 145.01196)
+
+[node name="@Polygon2D@159" type="Polygon2D" parent="Baguncca" unique_id=1639449803]
+color = Color(0.404869, 0.3486195, 0.5404476, 1)
+polygon = PackedVector2Array(527.4878, 40.641254, 549.494, 40.641254, 541.7918, 18.635075)
+
+[node name="@Polygon2D@160" type="Polygon2D" parent="Baguncca" unique_id=1796128651]
+color = Color(0.71635914, 0.7385573, 0.5312218, 1)
+polygon = PackedVector2Array(516.69775, 27.268522, 513.4218, 32.942627, 506.86993, 32.942627, 503.594, 27.268522, 506.86993, 21.594418, 513.4218, 21.594418)
+
+[node name="@Polygon2D@161" type="Polygon2D" parent="Baguncca" unique_id=30752728]
+color = Color(0.6874441, 0.41118282, 0.32585242, 1)
+polygon = PackedVector2Array(302.84695, 127.01333, 329.14383, 127.01333, 329.14383, 140.16177, 302.84695, 140.16177)
+
+[node name="@Polygon2D@162" type="Polygon2D" parent="Baguncca" unique_id=494847787]
+color = Color(0.422723, 0.28605777, 0.41885787, 1)
+polygon = PackedVector2Array(10.930241, 187.27925, 26.529392, 187.27925, 21.069689, 171.6801)
+
+[node name="@Polygon2D@163" type="Polygon2D" parent="Baguncca" unique_id=403246480]
+color = Color(0.2232354, 0.49808574, 0.32001993, 1)
+polygon = PackedVector2Array(400.5111, 187.31137, 396.11783, 194.92079, 387.3312, 194.92079, 382.93793, 187.31137, 387.3312, 179.70195, 396.11783, 179.70195)
+
+[node name="@Polygon2D@164" type="Polygon2D" parent="Baguncca" unique_id=1926037910]
+color = Color(0.5947609, 0.5919222, 0.3895538, 1)
+polygon = PackedVector2Array(178.9499, 55.66065, 199.54158, 55.66065, 199.54158, 65.95648, 178.9499, 65.95648)
+
+[node name="@Polygon2D@165" type="Polygon2D" parent="Baguncca" unique_id=204793938]
+color = Color(0.6973956, 0.74031866, 0.5201929, 1)
+polygon = PackedVector2Array(96.34191, 206.87874, 108.89405, 206.87874, 104.5008, 194.32658)
+
+[node name="@Polygon2D@166" type="Polygon2D" parent="Baguncca" unique_id=661332548]
+color = Color(0.4939037, 0.34829503, 0.27072978, 1)
+polygon = PackedVector2Array(200.77483, 186.4512, 197.16019, 193.95706, 189.0382, 195.81085, 182.52486, 190.61664, 182.52486, 182.28577, 189.0382, 177.09155, 197.16019, 178.94534)
+
+[node name="@Polygon2D@167" type="Polygon2D" parent="Baguncca" unique_id=1676869974]
+color = Color(0.3949801, 0.31713024, 0.2618541, 1)
+polygon = PackedVector2Array(388.15488, 153.3265, 400.89597, 153.3265, 400.89597, 159.69705, 388.15488, 159.69705)
+
+[node name="@Polygon2D@168" type="Polygon2D" parent="Baguncca" unique_id=822627567]
+color = Color(0.56289303, 0.5353818, 0.449366, 1)
+polygon = PackedVector2Array(197.97641, 184.12282, 220.84128, 184.12282, 212.83858, 161.25795)
+
+[node name="@Polygon2D@169" type="Polygon2D" parent="Baguncca" unique_id=2103095812]
+color = Color(0.2983049, 0.4068256, 0.1824881, 1)
+polygon = PackedVector2Array(319.32312, 189.2707, 317.2223, 193.6331, 312.5018, 194.71053, 308.71625, 191.69165, 308.71625, 186.84976, 312.5018, 183.83089, 317.2223, 184.90831)
+
+[node name="@Polygon2D@170" type="Polygon2D" parent="Baguncca" unique_id=534214034]
+color = Color(0.2843379, 0.38423154, 0.49669778, 1)
+polygon = PackedVector2Array(203.88307, 140.27885, 226.9359, 140.27885, 226.9359, 151.80525, 203.88307, 151.80525)
+
+[node name="@Polygon2D@171" type="Polygon2D" parent="Baguncca" unique_id=411133397]
+color = Color(0.73936874, 0.44103524, 0.44639316, 1)
+polygon = PackedVector2Array(474.01538, 39.223362, 491.1162, 39.223362, 485.13092, 22.122524)
+
+[node name="@Polygon2D@172" type="Polygon2D" parent="Baguncca" unique_id=1494407529]
+color = Color(0.31172168, 0.41113767, 0.49229777, 1)
+polygon = PackedVector2Array(359.41797, 134.91774, 352.90372, 146.20074, 339.8752, 146.20074, 333.36096, 134.91774, 339.8752, 123.634735, 352.90372, 123.634735)
+
+[node name="@Polygon2D@173" type="Polygon2D" parent="Baguncca" unique_id=697002121]
+color = Color(0.26649696, 0.48168576, 0.53647673, 1)
+polygon = PackedVector2Array(268.47778, 123.17712, 289.23657, 123.17712, 289.23657, 133.55652, 268.47778, 133.55652)
+
+[node name="@Polygon2D@174" type="Polygon2D" parent="Baguncca" unique_id=190336194]
+color = Color(0.31198016, 0.19213392, 0.3548406, 1)
+polygon = PackedVector2Array(321.25958, 125.127846, 343.83734, 125.127846, 335.93512, 102.5501)
+
+[node name="@Polygon2D@175" type="Polygon2D" parent="Baguncca" unique_id=1540373163]
+color = Color(0.3022147, 0.6268969, 0.47405374, 1)
+polygon = PackedVector2Array(39.059696, 289.68155, 30.619205, 298.12204, 22.178715, 289.68155, 30.619205, 281.24106)
+
+[node name="@Polygon2D@176" type="Polygon2D" parent="Baguncca" unique_id=96071697]
+color = Color(0.39613524, 0.5024563, 0.37388906, 1)
+polygon = PackedVector2Array(130.14603, 121.89096, 140.611, 121.89096, 140.611, 127.12344, 130.14603, 127.12344)
+
+[node name="@Polygon2D@177" type="Polygon2D" parent="Baguncca" unique_id=85160020]
+color = Color(0.41169193, 0.51350766, 0.33263403, 1)
+polygon = PackedVector2Array(598.76086, 147.7582, 611.18335, 147.7582, 606.83545, 135.33574)
+
+[node name="@Polygon2D@178" type="Polygon2D" parent="Baguncca" unique_id=702521203]
+color = Color(0.55097836, 0.3478875, 0.5937993, 1)
+polygon = PackedVector2Array(398.87537, 293.2827, 391.10852, 297.7669, 391.10852, 288.79852)
+
+[node name="@Polygon2D@179" type="Polygon2D" parent="Baguncca" unique_id=23012854]
+color = Color(0.31064647, 0.57922834, 0.2623136, 1)
+polygon = PackedVector2Array(124.819695, 128.62944, 141.31013, 128.62944, 141.31013, 136.87465, 124.819695, 136.87465)
+
+[node name="@Polygon2D@180" type="Polygon2D" parent="Baguncca" unique_id=354440956]
+color = Color(0.30419973, 0.63926667, 0.74330187, 1)
+polygon = PackedVector2Array(125.0782, 274.66562, 151.5699, 274.66562, 142.2978, 248.17392)
+
+[node name="@Polygon2D@181" type="Polygon2D" parent="Baguncca" unique_id=332532710]
+color = Color(0.23591965, 0.18107484, 0.35207468, 1)
+polygon = PackedVector2Array(631.13556, 250.99747, 622.1929, 263.30603, 607.72327, 258.60458, 607.72327, 243.39035, 622.1929, 238.68889)
+
+[node name="@Polygon2D@182" type="Polygon2D" parent="Baguncca" unique_id=1889471958]
+color = Color(0.32095212, 0.50256026, 0.31247833, 1)
+polygon = PackedVector2Array(424.2872, 34.59407, 450.95743, 34.59407, 450.95743, 47.9292, 424.2872, 47.9292)
+
+[node name="@Polygon2D@183" type="Polygon2D" parent="Baguncca" unique_id=1741102906]
+color = Color(0.37349942, 0.55244505, 0.45050406, 1)
+polygon = PackedVector2Array(301.91315, 185.0644, 326.37585, 185.0644, 317.8139, 160.60173)
+
+[node name="@Polygon2D@184" type="Polygon2D" parent="Baguncca" unique_id=1839703584]
+color = Color(0.28409606, 0.24839817, 0.43700558, 1)
+polygon = PackedVector2Array(419.93893, 154.3842, 411.26828, 163.05487, 402.59763, 154.3842, 411.26828, 145.71353)
+
+[node name="@Polygon2D@185" type="Polygon2D" parent="Baguncca" unique_id=1251547473]
+color = Color(0.18411899, 0.32808867, 0.3956062, 1)
+polygon = PackedVector2Array(590.5923, 199.54836, 610.636, 199.54836, 610.636, 209.5702, 590.5923, 209.5702)
+
+[node name="@Polygon2D@186" type="Polygon2D" parent="Baguncca" unique_id=1815680658]
+color = Color(0.37586045, 0.29986715, 0.3181697, 1)
+polygon = PackedVector2Array(162.2902, 73.607124, 174.60948, 73.607124, 170.29773, 61.287838)
+
+[node name="@Polygon2D@187" type="Polygon2D" parent="Baguncca" unique_id=522787070]
+color = Color(0.37832612, 0.40231904, 0.1972575, 1)
+polygon = PackedVector2Array(452.35672, 81.54855, 448.21323, 87.25157, 441.5089, 85.07321, 441.5089, 78.023895, 448.21323, 75.845535)
+
+[node name="@Polygon2D@188" type="Polygon2D" parent="Baguncca" unique_id=854945586]
+color = Color(0.29399258, 0.31740776, 0.59511364, 1)
+polygon = PackedVector2Array(344.3824, 87.21703, 371.851, 87.21703, 371.851, 100.95133, 344.3824, 100.95133)
+
+[node name="@Polygon2D@189" type="Polygon2D" parent="Baguncca" unique_id=1416942754]
+color = Color(0.56151414, 0.30441612, 0.24377489, 1)
+polygon = PackedVector2Array(421.0731, 58.523846, 447.6448, 58.523846, 438.3447, 31.952152)
+
+[node name="@Polygon2D@190" type="Polygon2D" parent="Baguncca" unique_id=1330587594]
+color = Color(0.6022815, 0.6154762, 0.2697929, 1)
+polygon = PackedVector2Array(93.98464, 122.198456, 80.083115, 130.2245, 80.083115, 114.17241)
+
+[node name="@Polygon2D@191" type="Polygon2D" parent="Baguncca" unique_id=115770375]
+color = Color(0.5757997, 0.39665964, 0.6571314, 1)
+polygon = PackedVector2Array(208.0892, 112.3378, 234.35855, 112.3378, 234.35855, 125.47247, 208.0892, 125.47247)
+
+[node name="@Polygon2D@192" type="Polygon2D" parent="Baguncca" unique_id=436018306]
+color = Color(0.44880363, 0.36868477, 0.6065279, 1)
+polygon = PackedVector2Array(149.11375, 254.09904, 162.04482, 254.09904, 157.51894, 241.16798)
+
+[node name="@Polygon2D@193" type="Polygon2D" parent="Baguncca" unique_id=467664578]
+color = Color(0.6002375, 0.441251, 0.34303415, 1)
+polygon = PackedVector2Array(198.602, 198.11292, 195.36142, 204.84204, 188.07991, 206.50401, 182.24059, 201.8473, 182.24059, 194.37852, 188.07991, 189.72182, 195.36142, 191.38379)
+
+[node name="@Polygon2D@194" type="Polygon2D" parent="Baguncca" unique_id=202826655]
+color = Color(0.41729534, 0.38254127, 0.27693045, 1)
+polygon = PackedVector2Array(421.91263, 227.70828, 440.0975, 227.70828, 440.0975, 236.80072, 421.91263, 236.80072)
+
+[node name="@Polygon2D@195" type="Polygon2D" parent="Baguncca" unique_id=162081850]
+color = Color(0.48478958, 0.42708847, 0.6415645, 1)
+polygon = PackedVector2Array(473.66724, 142.36182, 495.53052, 142.36182, 487.87836, 120.49851)
+
+[node name="@Polygon2D@196" type="Polygon2D" parent="Baguncca" unique_id=261226567]
+color = Color(0.38869888, 0.28317004, 0.357465, 1)
+polygon = PackedVector2Array(107.29804, 179.46233, 101.2852, 189.87688, 89.25952, 189.87688, 83.24668, 179.46233, 89.25952, 169.04778, 101.2852, 169.04778)
+
+[node name="@Polygon2D@197" type="Polygon2D" parent="Baguncca" unique_id=388573801]
+color = Color(0.25119996, 0.50026184, 0.20543596, 1)
+polygon = PackedVector2Array(134.09885, 258.2676, 158.86212, 258.2676, 158.86212, 270.64926, 134.09885, 270.64926)
+
+[node name="@Polygon2D@198" type="Polygon2D" parent="Baguncca" unique_id=1277769881]
+color = Color(0.44604445, 0.32132939, 0.34492517, 1)
+polygon = PackedVector2Array(285.63678, 67.222015, 307.02887, 67.222015, 299.54163, 45.829937)
+
+[node name="@Polygon2D@199" type="Polygon2D" parent="Baguncca" unique_id=1706174581]
+color = Color(0.41373074, 0.25833705, 0.23652226, 1)
+polygon = PackedVector2Array(38.293175, 119.54284, 28.729132, 129.10689, 19.165087, 119.54284, 28.729132, 109.97879)
+
+[node name="@Polygon2D@200" type="Polygon2D" parent="Baguncca" unique_id=421949198]
+color = Color(0.3017015, 0.63150775, 0.41813886, 1)
+polygon = PackedVector2Array(505.71707, 74.496704, 522.7209, 74.496704, 522.7209, 82.99863, 505.71707, 82.99863)
+
+[node name="@Polygon2D@201" type="Polygon2D" parent="Baguncca" unique_id=293729447]
+color = Color(0.17684868, 0.43484902, 0.22379623, 1)
+polygon = PackedVector2Array(177.48932, 48.8999, 197.1112, 48.8999, 190.24355, 29.277996)
+
+[node name="@Polygon2D@202" type="Polygon2D" parent="Baguncca" unique_id=1284063406]
+color = Color(0.45028368, 0.62647104, 0.60707796, 1)
+polygon = PackedVector2Array(424.1772, 126.89637, 419.69913, 136.19518, 409.637, 138.49179, 401.5678, 132.05681, 401.5678, 121.73592, 409.637, 115.30096, 419.69913, 117.59757)
+
+[node name="@Polygon2D@203" type="Polygon2D" parent="Baguncca" unique_id=1565925922]
+color = Color(0.44391647, 0.30713287, 0.73213434, 1)
+polygon = PackedVector2Array(118.39691, 26.235613, 145.66937, 26.235613, 145.66937, 39.87184, 118.39691, 39.87184)
+
+[node name="@Polygon2D@204" type="Polygon2D" parent="Baguncca" unique_id=2096046605]
+color = Color(0.51032555, 0.48054594, 0.38784364, 1)
+polygon = PackedVector2Array(241.61682, 173.16605, 257.12732, 173.16605, 251.69864, 157.65555)
+
+[node name="@Polygon2D@205" type="Polygon2D" parent="Baguncca" unique_id=2120049826]
+color = Color(0.59465104, 0.36404574, 0.38841346, 1)
+polygon = PackedVector2Array(137.77365, 230.38748, 133.2913, 239.69514, 123.2196, 241.99394, 115.14271, 235.55284, 115.14271, 225.22212, 123.2196, 218.78102, 133.2913, 221.07982)
+
+[node name="@Polygon2D@206" type="Polygon2D" parent="Baguncca" unique_id=301409797]
+color = Color(0.6077019, 0.59690905, 0.3464403, 1)
+polygon = PackedVector2Array(36.94444, 59.64495, 59.43275, 59.64495, 59.43275, 70.88911, 36.94444, 70.88911)
+
+[node name="@Polygon2D@207" type="Polygon2D" parent="Baguncca" unique_id=2089023080]
+color = Color(0.27860892, 0.6790703, 0.5895073, 1)
+polygon = PackedVector2Array(251.76689, 302.56274, 275.102, 302.56274, 266.93472, 279.22766)
+
+[node name="@Polygon2D@208" type="Polygon2D" parent="Baguncca" unique_id=167298118]
+color = Color(0.6814732, 0.503881, 0.5648044, 1)
+polygon = PackedVector2Array(512.5796, 145.46936, 508.68906, 153.54811, 499.9471, 155.5434, 492.93665, 149.95273, 492.93665, 140.986, 499.9471, 135.39532, 508.68906, 137.39061)
+
+[node name="@Polygon2D@209" type="Polygon2D" parent="Baguncca" unique_id=1412958952]
+color = Color(0.16241646, 0.3814581, 0.40430966, 1)
+polygon = PackedVector2Array(315.98853, 56.21681, 343.13605, 56.21681, 343.13605, 69.79057, 315.98853, 69.79057)
+
+[node name="@Polygon2D@210" type="Polygon2D" parent="Baguncca" unique_id=667092713]
+color = Color(0.7319124, 0.33806077, 0.43408543, 1)
+polygon = PackedVector2Array(166.2689, 127.91025, 177.6353, 127.91025, 173.65706, 116.54384)
+
+[node name="@Polygon2D@211" type="Polygon2D" parent="Baguncca" unique_id=1530685235]
+color = Color(0.71404314, 0.3328704, 0.32536638, 1)
+polygon = PackedVector2Array(261.3176, 293.83865, 257.2714, 302.24066, 248.17967, 304.3158, 240.88867, 298.50143, 240.88867, 289.17587, 248.17967, 283.3615, 257.2714, 285.43665)
+
+[node name="@Polygon2D@212" type="Polygon2D" parent="Baguncca" unique_id=780993871]
+color = Color(0.6326063, 0.27911624, 0.49034002, 1)
+polygon = PackedVector2Array(207.5851, 249.85571, 222.78706, 249.85571, 222.78706, 257.4567, 207.5851, 257.4567)
+
+[node name="@Polygon2D@213" type="Polygon2D" parent="Baguncca" unique_id=613592303]
+color = Color(0.4094445, 0.42427167, 0.2424849, 1)
+polygon = PackedVector2Array(48.194088, 118.73489, 71.94856, 118.73489, 63.6345, 94.98042)
+
+[node name="@Polygon2D@214" type="Polygon2D" parent="Baguncca" unique_id=1453941987]
+color = Color(0.64161456, 0.51054925, 0.36062154, 1)
+polygon = PackedVector2Array(28.320274, 51.43698, 19.418037, 60.33922, 10.5158, 51.43698, 19.418037, 42.534744)
+
+[node name="@Polygon2D@215" type="Polygon2D" parent="Baguncca" unique_id=138939401]
+color = Color(0.65594006, 0.4885974, 0.51109695, 1)
+polygon = PackedVector2Array(37.638824, 39.127197, 51.37194, 39.127197, 51.37194, 45.99376, 37.638824, 45.99376)
+
+[node name="@Polygon2D@216" type="Polygon2D" parent="Baguncca" unique_id=789778079]
+color = Color(0.2820833, 0.25625068, 0.55644894, 1)
+polygon = PackedVector2Array(528.3728, 253.43924, 546.35474, 253.43924, 540.06104, 235.45728)
+
+[node name="@Polygon2D@217" type="Polygon2D" parent="Baguncca" unique_id=835292205]
+color = Color(0.6879352, 0.7378526, 0.40533173, 1)
+polygon = PackedVector2Array(595.60565, 48.337326, 590.7606, 56.729183, 581.07056, 56.729183, 576.2255, 48.337326, 581.07056, 39.94547, 590.7606, 39.94547)
+
+[node name="@Polygon2D@218" type="Polygon2D" parent="Baguncca" unique_id=610783317]
+color = Color(0.24665868, 0.28135514, 0.56331897, 1)
+polygon = PackedVector2Array(426.19568, 103.72591, 448.27063, 103.72591, 448.27063, 114.76338, 426.19568, 114.76338)
+
+[node name="@Polygon2D@219" type="Polygon2D" parent="Baguncca" unique_id=617112323]
+color = Color(0.61897886, 0.3939469, 0.56371504, 1)
+polygon = PackedVector2Array(547.4783, 258.56085, 575.4457, 258.56085, 565.6571, 230.59344)
+
+[node name="@Polygon2D@220" type="Polygon2D" parent="Baguncca" unique_id=149423123]
+color = Color(0.726167, 0.3558123, 0.36547196, 1)
+polygon = PackedVector2Array(99.927055, 161.81985, 87.43002, 169.03502, 87.43002, 154.60469)
+
+[node name="@Polygon2D@221" type="Polygon2D" parent="Baguncca" unique_id=236124270]
+color = Color(0.53922814, 0.44528317, 0.7400301, 1)
+polygon = PackedVector2Array(5.9732666, 228.15994, 27.843975, 228.15994, 27.843975, 239.0953, 5.9732666, 239.0953)
+
+[node name="@Polygon2D@222" type="Polygon2D" parent="Baguncca" unique_id=1756340363]
+color = Color(0.68302673, 0.34806353, 0.6067862, 1)
+polygon = PackedVector2Array(560.30115, 162.15341, 572.1035, 162.15341, 567.97266, 150.35107)
+
+[node name="@Polygon2D@223" type="Polygon2D" parent="Baguncca" unique_id=1635187804]
+color = Color(0.47138652, 0.5708089, 0.6358722, 1)
+polygon = PackedVector2Array(515.09644, 194.53314, 498.20175, 204.2873, 498.20175, 184.77899)
+
+[node name="@Polygon2D@224" type="Polygon2D" parent="Baguncca" unique_id=2127147046]
+color = Color(0.7457205, 0.5959013, 0.5895178, 1)
+polygon = PackedVector2Array(251.00562, 75.97972, 275.83783, 75.97972, 275.83783, 88.39583, 251.00562, 88.39583)
+
+[node name="@Polygon2D@225" type="Polygon2D" parent="Baguncca" unique_id=413660127]
+color = Color(0.22383356, 0.28651056, 0.43175554, 1)
+polygon = PackedVector2Array(308.37466, 49.1737, 323.25613, 49.1737, 318.0476, 34.29223)
+
+[node name="@Polygon2D@226" type="Polygon2D" parent="Baguncca" unique_id=1686102884]
+color = Color(0.5471432, 0.48272577, 0.7426003, 1)
+polygon = PackedVector2Array(111.20465, 198.18755, 108.57355, 203.6511, 102.66151, 205.00047, 97.92042, 201.21959, 97.92042, 195.1555, 102.66151, 191.37462, 108.57355, 192.724)
+
+[node name="@Polygon2D@227" type="Polygon2D" parent="Baguncca" unique_id=1785904]
+color = Color(0.4625193, 0.24541922, 0.45129377, 1)
+polygon = PackedVector2Array(509.03217, 155.31425, 524.8831, 155.31425, 524.8831, 163.23973, 509.03217, 163.23973)
+
+[node name="@Polygon2D@228" type="Polygon2D" parent="Baguncca" unique_id=1813364100]
+color = Color(0.29049754, 0.39154363, 0.49534303, 1)
+polygon = PackedVector2Array(257.44647, 157.9122, 282.77606, 157.9122, 273.9107, 132.58261)
+
+[node name="@Polygon2D@229" type="Polygon2D" parent="Baguncca" unique_id=355992472]
+color = Color(0.51471955, 0.4063161, 0.36934185, 1)
+polygon = PackedVector2Array(295.99957, 132.087, 287.62445, 143.6144, 274.07318, 139.21132, 274.07318, 124.962685, 287.62445, 120.559616)
+
+[node name="@Polygon2D@230" type="Polygon2D" parent="Baguncca" unique_id=1823284998]
+color = Color(0.4731344, 0.32013234, 0.3236375, 1)
+polygon = PackedVector2Array(143.12993, 53.324593, 170.42714, 53.324593, 170.42714, 66.9732, 143.12993, 66.9732)
+
+[node name="@Polygon2D@231" type="Polygon2D" parent="Baguncca" unique_id=619400925]
+color = Color(0.50135475, 0.38787737, 0.37346, 1)
+polygon = PackedVector2Array(269.37103, 103.18522, 295.66724, 103.18522, 286.46356, 76.888985)
+
+[node name="Objetos" type="Node2D" parent="." unique_id=486672546]
+
+[node name="Maca" type="Node2D" parent="Objetos" unique_id=1070556757]
+position = Vector2(70, 60)
+script = ExtResource("2_lj2xw")
+item = ExtResource("3_cnymm")
+
+[node name="Lugar1" type="Marker2D" parent="Objetos/Maca" unique_id=954388527]
+
+[node name="Lugar2" type="Marker2D" parent="Objetos/Maca" unique_id=797758128]
+position = Vector2(260, 190)
+
+[node name="Lugar3" type="Marker2D" parent="Objetos/Maca" unique_id=281161408]
+position = Vector2(490, 120)
+
+[node name="Xicara" type="Node2D" parent="Objetos" unique_id=959912817]
+position = Vector2(150, 140)
+script = ExtResource("2_lj2xw")
+item = ExtResource("4_imtls")
+
+[node name="Lugar1" type="Marker2D" parent="Objetos/Xicara" unique_id=950070319]
+
+[node name="Lugar2" type="Marker2D" parent="Objetos/Xicara" unique_id=228433354]
+position = Vector2(270, -70)
+
+[node name="Lugar3" type="Marker2D" parent="Objetos/Xicara" unique_id=1187061003]
+position = Vector2(100, 130)
+
+[node name="Estrela" type="Node2D" parent="Objetos" unique_id=1496283639]
+position = Vector2(500, 40)
+script = ExtResource("2_lj2xw")
+item = ExtResource("5_rbct1")
+
+[node name="Lugar1" type="Marker2D" parent="Objetos/Estrela" unique_id=2035534032]
+
+[node name="Lugar2" type="Marker2D" parent="Objetos/Estrela" unique_id=1247336083]
+position = Vector2(-410, 190)
+
+[node name="Lugar3" type="Marker2D" parent="Objetos/Estrela" unique_id=1875141430]
+position = Vector2(-120, 120)
+
+[node name="Lua" type="Node2D" parent="Objetos" unique_id=1258272117]
+position = Vector2(220, 40)
+script = ExtResource("2_lj2xw")
+item = ExtResource("6_sud2n")
+
+[node name="Lugar1" type="Marker2D" parent="Objetos/Lua" unique_id=1231621460]
+
+[node name="Lugar2" type="Marker2D" parent="Objetos/Lua" unique_id=1769732067]
+position = Vector2(380, 220)
+
+[node name="Lugar3" type="Marker2D" parent="Objetos/Lua" unique_id=574971520]
+position = Vector2(80, 60)
+
+[node name="Sino" type="Node2D" parent="Objetos" unique_id=1812730644]
+position = Vector2(460, 140)
+script = ExtResource("2_lj2xw")
+item = ExtResource("7_lb8c8")
+
+[node name="Lugar1" type="Marker2D" parent="Objetos/Sino" unique_id=1758310520]
+
+[node name="Lugar2" type="Marker2D" parent="Objetos/Sino" unique_id=366214611]
+position = Vector2(-420, 10)
+
+[node name="Lugar3" type="Marker2D" parent="Objetos/Sino" unique_id=1738391987]
+position = Vector2(-280, 70)
+
+[node name="Peixe" type="Node2D" parent="Objetos" unique_id=390707789]
+position = Vector2(600, 110)
+script = ExtResource("2_lj2xw")
+item = ExtResource("8_53pcy")
+
+[node name="Lugar1" type="Marker2D" parent="Objetos/Peixe" unique_id=732033731]
+
+[node name="Lugar2" type="Marker2D" parent="Objetos/Peixe" unique_id=995156140]
+position = Vector2(-330, 70)
+
+[node name="Lugar3" type="Marker2D" parent="Objetos/Peixe" unique_id=357433890]
+position = Vector2(-470, 170)
+
+[node name="Folha" type="Node2D" parent="Objetos" unique_id=6633430]
+position = Vector2(360, 30)
+script = ExtResource("2_lj2xw")
+item = ExtResource("9_vjkkg")
+
+[node name="Lugar1" type="Marker2D" parent="Objetos/Folha" unique_id=1441293952]
+
+[node name="Lugar2" type="Marker2D" parent="Objetos/Folha" unique_id=1365361857]
+position = Vector2(140, 200)
+
+[node name="Lugar3" type="Marker2D" parent="Objetos/Folha" unique_id=546158373]
+position = Vector2(-320, 240)
+
+[node name="Cogumelo" type="Node2D" parent="Objetos" unique_id=702241546]
+position = Vector2(560, 60)
+script = ExtResource("2_lj2xw")
+item = ExtResource("10_gccve")
+
+[node name="Lugar1" type="Marker2D" parent="Objetos/Cogumelo" unique_id=1462063681]
+
+[node name="Lugar2" type="Marker2D" parent="Objetos/Cogumelo" unique_id=1274352896]
+position = Vector2(-360, 40)
+
+[node name="Lugar3" type="Marker2D" parent="Objetos/Cogumelo" unique_id=466640116]
+position = Vector2(-120, 210)
+
+[node name="Vela" type="Node2D" parent="Objetos" unique_id=1597966409]
+position = Vector2(120, 30)
+script = ExtResource("2_lj2xw")
+item = ExtResource("11_48wby")
+
+[node name="Lugar1" type="Marker2D" parent="Objetos/Vela" unique_id=790597805]
+
+[node name="Lugar2" type="Marker2D" parent="Objetos/Vela" unique_id=1914246505]
+position = Vector2(280, 190)
+
+[node name="Lugar3" type="Marker2D" parent="Objetos/Vela" unique_id=1978187335]
+position = Vector2(500, 170)
+
+[node name="Ampulheta" type="Node2D" parent="Objetos" unique_id=412618655]
+position = Vector2(290, 50)
+script = ExtResource("2_lj2xw")
+item = ExtResource("12_6gbfc")
+
+[node name="Lugar1" type="Marker2D" parent="Objetos/Ampulheta" unique_id=554617300]
+
+[node name="Lugar2" type="Marker2D" parent="Objetos/Ampulheta" unique_id=2255970]
+position = Vector2(230, 240)
+
+[node name="Lugar3" type="Marker2D" parent="Objetos/Ampulheta" unique_id=1745017339]
+position = Vector2(-210, 60)

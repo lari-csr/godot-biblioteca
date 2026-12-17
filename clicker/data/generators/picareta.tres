@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GeneratorData" format=3]
+
+[ext_resource type="Script" path="res://economy/generator_data.gd" id="1_ve1s2"]
+
+[resource]
+script = ExtResource("1_ve1s2")
+id = &"picareta"
+display_name = "Picareta"
+description = "Bate na rocha sozinha."
+color = Color(0.75, 0.75, 0.8, 1)
+icon_sides = 3
+base_production = 0.2

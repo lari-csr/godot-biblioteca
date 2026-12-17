@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ship/ship.gd" id="1_r4tgf"]
+[ext_resource type="Resource" path="res://weapons/spread.tres" id="2_54674"]
+[ext_resource type="PackedScene" path="res://wingman/wingman.tscn" id="3_niecj"]
+[ext_resource type="Script" path="res://weapons/ship_gun.gd" id="4_6v61j"]
+
+[node name="Ship" type="Node2D" unique_id=2071040643 node_paths=PackedStringArray("gun") groups=["shmup_player"]]
+script = ExtResource("1_r4tgf")
+gun = NodePath("Gun")
+weapon = ExtResource("2_54674")
+wingman_scene = ExtResource("3_niecj")
+
+[node name="Body" type="Node2D" parent="." unique_id=1685563961]
+show_behind_parent = true
+
+[node name="Wings" type="Polygon2D" parent="Body" unique_id=1777579195]
+color = Color(0.3, 0.5, 0.85, 1)
+polygon = PackedVector2Array(-10, 7, 0, -3, 10, 7, 0, 3)
+
+[node name="Hull" type="Polygon2D" parent="Body" unique_id=1969402183]
+color = Color(0.78, 0.86, 1, 1)
+polygon = PackedVector2Array(0, -11, 4, 3, 0, 7, -4, 3)
+
+[node name="Cockpit" type="Polygon2D" parent="Body" unique_id=1506646023]
+color = Color(0.2, 0.85, 1, 1)
+polygon = PackedVector2Array(0, -5, 1.8, 0, 0, 2, -1.8, 0)
+
+[node name="Gun" type="Node2D" parent="." unique_id=318419340]
+position = Vector2(0, -10)
+script = ExtResource("4_6v61j")

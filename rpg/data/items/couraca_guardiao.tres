@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_t45j5"]
+
+[resource]
+script = ExtResource("1_t45j5")
+id = &"couraca_guardiao"
+display_name = "Couraça do guardião"
+description = "Lendária."
+type = 2
+slot = 2
+rarity = 2
+icon = 2
+color = Color(0.95, 0.75, 0.3, 1)
+price = 700
+stackable = false
+stat_ranges = Dictionary[StringName, Vector2]({
+&"defesa": Vector2(8, 11),
+&"vida": Vector2(20, 35)
+})

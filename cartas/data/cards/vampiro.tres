@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_hbc6u"]
+[ext_resource type="Script" path="res://effects/damage_effect.gd" id="2_mw5mo"]
+[ext_resource type="Script" path="res://effects/heal_effect.gd" id="3_enpln"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="4_62is3"]
+
+[sub_resource type="Resource" id="Resource_omuuq"]
+script = ExtResource("2_mw5mo")
+amount = 7
+
+[sub_resource type="Resource" id="Resource_whhc6"]
+script = ExtResource("3_enpln")
+amount = 4
+
+[resource]
+script = ExtResource("4_62is3")
+id = &"vampiro"
+display_name = "Mordida vampírica"
+cost = 2
+target = 1
+art_icon = 6
+art_color = Color(0.6, 0.15, 0.25, 1)
+effects = Array[ExtResource("1_hbc6u")]([SubResource("Resource_omuuq"), SubResource("Resource_whhc6")])

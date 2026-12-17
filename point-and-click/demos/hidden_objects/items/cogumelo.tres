@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://inventory/item_data.gd" id="1_tfq8w"]
+
+[resource]
+script = ExtResource("1_tfq8w")
+id = &"cogumelo"
+display_name = "Cogumelo"
+icon_polygons = Array[PackedVector2Array]([PackedVector2Array(-0.22, -0.1, 0.22, -0.1, 0.22, 0.8, -0.22, 0.8), PackedVector2Array(-0.9, 0, -0.7, -0.5, -0.3, -0.8, 0.3, -0.8, 0.7, -0.5, 0.9, 0), PackedVector2Array(-0.22999999, -0.4, -0.26514718, -0.3151472, -0.35, -0.28, -0.4348528, -0.3151472, -0.47, -0.4, -0.4348528, -0.48485282, -0.35, -0.52, -0.26514718, -0.48485282), PackedVector2Array(0.42000002, -0.5, 0.38485283, -0.4151472, 0.3, -0.38, 0.2151472, -0.4151472, 0.18, -0.5, 0.2151472, -0.5848528, 0.3, -0.62, 0.38485283, -0.5848528)])
+icon_colors = PackedColorArray(0.95, 0.9, 0.75, 1, 0.85, 0.2, 0.2, 1, 1, 1, 1, 1)

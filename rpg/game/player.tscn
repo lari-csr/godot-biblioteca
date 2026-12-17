@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/player.gd" id="1_opbur"]
+[ext_resource type="Script" path="res://stats/character_stats.gd" id="2_fw65x"]
+[ext_resource type="Resource" path="res://data/player_stats.tres" id="3_oxik7"]
+[ext_resource type="Resource" path="res://data/level_curve.tres" id="4_h2ex5"]
+[ext_resource type="Script" path="res://stats/status_effects.gd" id="5_cvpk3"]
+[ext_resource type="Script" path="res://inventory/inventory.gd" id="6_8t331"]
+[ext_resource type="Script" path="res://inventory/equipment.gd" id="7_d61f6"]
+[ext_resource type="Script" path="res://economy/wallet.gd" id="8_o1vbk"]
+[ext_resource type="Script" path="res://skills/skill_tree.gd" id="9_6vynn"]
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="10_1dpnf"]
+[ext_resource type="Resource" path="res://data/skills/forca_bruta.tres" id="11_i5j64"]
+[ext_resource type="Resource" path="res://data/skills/golpe_giratorio.tres" id="12_4pr0r"]
+[ext_resource type="Resource" path="res://data/skills/furia.tres" id="13_bfhwf"]
+[ext_resource type="Resource" path="res://data/skills/vigor.tres" id="14_jdeax"]
+[ext_resource type="Resource" path="res://data/skills/pele_pedra.tres" id="15_447c4"]
+[ext_resource type="Resource" path="res://data/skills/reflexos.tres" id="16_1iyk1"]
+[ext_resource type="Resource" path="res://data/skills/mente.tres" id="17_ycarv"]
+[ext_resource type="Resource" path="res://data/skills/cura.tres" id="18_d46o0"]
+[ext_resource type="Resource" path="res://data/skills/bola_fogo.tres" id="19_88vnq"]
+[ext_resource type="Script" path="res://skills/skill_bar.gd" id="20_wy34l"]
+[ext_resource type="Script" path="res://world/interactor.gd" id="21_tmph3"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1640298370 node_paths=PackedStringArray("stats", "status", "inventory", "equipment", "wallet", "skill_tree", "skill_bar", "interactor")]
+script = ExtResource("1_opbur")
+stats = NodePath("Stats")
+status = NodePath("Status")
+inventory = NodePath("Inventory")
+equipment = NodePath("Equipment")
+wallet = NodePath("Wallet")
+skill_tree = NodePath("SkillTree")
+skill_bar = NodePath("SkillBar")
+interactor = NodePath("Interactor")
+
+[node name="Stats" type="Node" parent="." unique_id=2138864217]
+script = ExtResource("2_fw65x")
+base = ExtResource("3_oxik7")
+curve = ExtResource("4_h2ex5")
+
+[node name="Status" type="Node" parent="." unique_id=1982887452 node_paths=PackedStringArray("stats")]
+script = ExtResource("5_cvpk3")
+stats = NodePath("../Stats")
+
+[node name="Inventory" type="Node" parent="." unique_id=584638555]
+script = ExtResource("6_8t331")
+
+[node name="Equipment" type="Node" parent="." unique_id=1247297446 node_paths=PackedStringArray("stats")]
+script = ExtResource("7_d61f6")
+stats = NodePath("../Stats")
+
+[node name="Wallet" type="Node" parent="." unique_id=1762179206]
+script = ExtResource("8_o1vbk")
+gold = 50
+
+[node name="SkillTree" type="Node" parent="." unique_id=277424059 node_paths=PackedStringArray("stats")]
+script = ExtResource("9_6vynn")
+skills = Array[ExtResource("10_1dpnf")]([ExtResource("11_i5j64"), ExtResource("12_4pr0r"), ExtResource("13_bfhwf"), ExtResource("14_jdeax"), ExtResource("15_447c4"), ExtResource("16_1iyk1"), ExtResource("17_ycarv"), ExtResource("18_d46o0"), ExtResource("19_88vnq")])
+stats = NodePath("../Stats")
+points = 1
+
+[node name="SkillBar" type="Node" parent="." unique_id=264208339 node_paths=PackedStringArray("tree", "stats")]
+script = ExtResource("20_wy34l")
+tree = NodePath("../SkillTree")
+stats = NodePath("../Stats")
+
+[node name="Interactor" type="Area2D" parent="." unique_id=234967139]
+script = ExtResource("21_tmph3")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1663240963]
+position_smoothing_enabled = true

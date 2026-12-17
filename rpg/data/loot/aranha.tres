@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://items/loot_entry.gd" id="1_bs85r"]
+[ext_resource type="Resource" path="res://data/items/seda.tres" id="2_ycnfm"]
+[ext_resource type="Resource" path="res://data/items/minerio.tres" id="3_m6efv"]
+[ext_resource type="Resource" path="res://data/items/antidoto.tres" id="4_ts10a"]
+[ext_resource type="Resource" path="res://data/items/cota_seda.tres" id="5_fikam"]
+[ext_resource type="Resource" path="res://data/items/anel_arcano.tres" id="6_ct8m0"]
+[ext_resource type="Resource" path="res://data/items/espada_flamejante.tres" id="7_qvchf"]
+[ext_resource type="Resource" path="res://data/items/couraca_guardiao.tres" id="8_qod6w"]
+[ext_resource type="Script" path="res://items/loot_table.gd" id="9_rl35d"]
+
+[sub_resource type="Resource" id="Resource_fchg3"]
+script = ExtResource("1_bs85r")
+item = ExtResource("2_ycnfm")
+chance = 0.7
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_pl15l"]
+script = ExtResource("1_bs85r")
+item = ExtResource("3_m6efv")
+chance = 0.3
+
+[sub_resource type="Resource" id="Resource_emouc"]
+script = ExtResource("1_bs85r")
+item = ExtResource("4_ts10a")
+chance = 0.15
+
+[sub_resource type="Resource" id="Resource_u1e3k"]
+script = ExtResource("1_bs85r")
+item = ExtResource("5_fikam")
+chance = 0.04
+
+[sub_resource type="Resource" id="Resource_cvx3a"]
+script = ExtResource("1_bs85r")
+item = ExtResource("6_ct8m0")
+chance = 0.015
+
+[sub_resource type="Resource" id="Resource_t2dwu"]
+script = ExtResource("1_bs85r")
+item = ExtResource("7_qvchf")
+chance = 0.01
+
+[sub_resource type="Resource" id="Resource_wf3j2"]
+script = ExtResource("1_bs85r")
+item = ExtResource("8_qod6w")
+chance = 0.01
+
+[resource]
+script = ExtResource("9_rl35d")
+entries = Array[ExtResource("1_bs85r")]([SubResource("Resource_fchg3"), SubResource("Resource_pl15l"), SubResource("Resource_emouc"), SubResource("Resource_u1e3k"), SubResource("Resource_cvx3a"), SubResource("Resource_t2dwu"), SubResource("Resource_wf3j2")])
+gold_min = 5
+gold_max = 12

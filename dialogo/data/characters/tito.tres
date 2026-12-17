@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://characters/character_data.gd" id="1_k1pqy"]
+
+[resource]
+script = ExtResource("1_k1pqy")
+id = &"tito"
+display_name = "Tito"
+name_color = Color(0.6, 1, 0.6, 1)
+voice_pitch = 160.0
+skin_color = Color(0.9, 0.7, 0.55, 1)
+hair_color = Color(0.4, 0.3, 0.2, 1)
+eye_color = Color(0.2, 0.2, 0.2, 1)
+shirt_color = Color(0.3, 0.5, 0.3, 1)

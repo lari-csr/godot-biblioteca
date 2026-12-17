@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatusEffectData" format=3]
+
+[ext_resource type="Script" path="res://status_effects/status_effect_data.gd" id="1_wlpbi"]
+
+[resource]
+script = ExtResource("1_wlpbi")
+id = &"freeze"
+display_name = "Congelado"
+duration = 1.4
+speed_mult = 0.0
+freezes = true
+color = Color(0.6, 0.95, 1, 1)
+tint = 0.7
+reapply_delay = 2.0

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyShipData" format=3]
+
+[ext_resource type="Script" path="res://patterns/bullet_pattern.gd" id="1_8pw2a"]
+[ext_resource type="Script" path="res://enemies/enemy_ship_data.gd" id="2_oku75"]
+
+[resource]
+script = ExtResource("2_oku75")
+name = "Passa reto"
+hp = 2
+speed = 115.0
+color = Color(0.55, 0.45, 0.75, 1)
+size = 9.0
+hit_radius = 8.0

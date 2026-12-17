@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1_vyi3v"]
+
+[resource]
+script = ExtResource("1_vyi3v")
+id = &"forca_bruta"
+display_name = "Força bruta"
+description = "Bate mais forte."
+color = Color(0.9, 0.35, 0.3, 1)
+letter = "F"
+kind = 1
+stat_mods = Dictionary[StringName, float]({
+&"forca": 3.0
+})

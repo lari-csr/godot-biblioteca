@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusEffectData" format=3]
+
+[ext_resource type="Script" path="res://status_effects/status_effect_data.gd" id="1_d8nxd"]
+
+[resource]
+script = ExtResource("1_d8nxd")
+id = &"burn"
+display_name = "Queimadura"
+duration = 2.5
+damage = 1
+color = Color(1, 0.5, 0.15, 1)
+tint = 0.55

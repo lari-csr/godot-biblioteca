@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SequenceLevel" format=3]
+
+[ext_resource type="Script" path="res://sequence/sequence_level.gd" id="1_36jed"]
+
+[resource]
+script = ExtResource("1_36jed")
+colors = PackedColorArray(0.9, 0.25, 0.25, 1, 0.25, 0.75, 0.3, 1, 0.25, 0.45, 0.95, 1, 0.95, 0.8, 0.2, 1)
+notes = PackedFloat32Array(262, 294, 330, 349)
+title = "Quatro cores"
+map = PackedStringArray()
+hint_text = "Diga as cores em voz baixa enquanto vê."

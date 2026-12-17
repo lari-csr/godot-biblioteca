@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://economy/recipe_data.gd" id="1_abpnv"]
+[ext_resource type="Resource" path="res://data/recipes/espada_ferro.tres" id="2_pdff3"]
+[ext_resource type="Resource" path="res://data/recipes/elmo_ferro.tres" id="3_mleku"]
+[ext_resource type="Resource" path="res://data/recipes/armadura_couro.tres" id="4_4adxp"]
+[ext_resource type="Resource" path="res://data/recipes/lamina_presa.tres" id="5_irqg5"]
+[ext_resource type="Resource" path="res://data/recipes/amuleto_presa.tres" id="6_okwlx"]
+[ext_resource type="Resource" path="res://data/recipes/pocao_vida.tres" id="7_vt3nu"]
+[ext_resource type="Script" path="res://world/routine_step.gd" id="8_cd061"]
+[ext_resource type="Script" path="res://world/npc_data.gd" id="9_gc37q"]
+
+[sub_resource type="Resource" id="Resource_0y67y"]
+script = ExtResource("8_cd061")
+hour = 6
+position = Vector2(3600, 2130)
+place = "forja"
+entrance = Vector2(990, 300)
+
+[sub_resource type="Resource" id="Resource_s358y"]
+script = ExtResource("8_cd061")
+hour = 17
+position = Vector2(5300, 2240)
+place = "taverna"
+entrance = Vector2(330, 1140)
+
+[sub_resource type="Resource" id="Resource_ir0w2"]
+script = ExtResource("8_cd061")
+hour = 22
+position = Vector2(3950, 2300)
+place = "casa"
+entrance = Vector2(990, 300)
+
+[resource]
+script = ExtResource("9_gc37q")
+id = &"bruno"
+display_name = "Bruno (ferreiro)"
+shirt = Color(0.35, 0.35, 0.4, 1)
+hair = Color(0.15, 0.1, 0.05, 1)
+role = 2
+recipes = Array[ExtResource("1_abpnv")]([ExtResource("2_pdff3"), ExtResource("3_mleku"), ExtResource("4_4adxp"), ExtResource("5_irqg5"), ExtResource("6_okwlx"), ExtResource("7_vt3nu")])
+routine = Array[ExtResource("8_cd061")]([SubResource("Resource_0y67y"), SubResource("Resource_s358y"), SubResource("Resource_ir0w2")])
+hostile_lines = Array[String](["Não tenho tempo para você."])
+neutral_lines = Array[String](["Traga material e eu forjo.", "O fogo está bom hoje."])
+friendly_lines = Array[String](["Ei, amigo! Bora forjar algo?"])
+hero_lines = Array[String](["Vou fazer minha melhor peça para você."])

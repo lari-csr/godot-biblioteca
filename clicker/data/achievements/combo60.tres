@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AchievementData" format=3]
+
+[ext_resource type="Script" path="res://achievements/achievement_data.gd" id="1_8uvi1"]
+
+[resource]
+script = ExtResource("1_8uvi1")
+id = &"combo60"
+display_name = "Imparável"
+description = "Faça um combo de 60"
+kind = 7
+value = 60.0

@@ -1,0 +1,301 @@
+[gd_resource type="Resource" script_class="StageScript" format=3]
+
+[ext_resource type="PackedScene" path="res://boss/boss.tscn" id="1_gmtd5"]
+[ext_resource type="Script" path="res://stage/stage_event.gd" id="2_f7bfx"]
+[ext_resource type="Resource" path="res://enemies/zako.tres" id="3_k2bes"]
+[ext_resource type="PackedScene" path="res://stage/paths/straight.tscn" id="4_p6nuu"]
+[ext_resource type="Script" path="res://stage/formation.gd" id="5_o2lal"]
+[ext_resource type="Resource" path="res://enemies/carrier.tres" id="6_wsk35"]
+[ext_resource type="Resource" path="res://enemies/aimer.tres" id="7_w5e40"]
+[ext_resource type="PackedScene" path="res://stage/paths/s_curve.tscn" id="8_eqoss"]
+[ext_resource type="Resource" path="res://enemies/stopper.tres" id="9_ffg2r"]
+[ext_resource type="PackedScene" path="res://stage/paths/dive.tscn" id="10_g3p8o"]
+[ext_resource type="Resource" path="res://enemies/turret.tres" id="11_3uhpm"]
+[ext_resource type="Resource" path="res://items/weapon.tres" id="12_75otk"]
+[ext_resource type="PackedScene" path="res://stage/paths/swoop.tscn" id="13_ktlhu"]
+[ext_resource type="Resource" path="res://enemies/stopper_circle.tres" id="14_b7dxd"]
+[ext_resource type="Resource" path="res://items/wingman.tres" id="15_v0cxm"]
+[ext_resource type="PackedScene" path="res://stage/paths/loop.tscn" id="16_wvqbr"]
+[ext_resource type="Resource" path="res://enemies/waver.tres" id="17_ao3a3"]
+[ext_resource type="Resource" path="res://enemies/stopper_spiral.tres" id="18_i1pwv"]
+[ext_resource type="PackedScene" path="res://stage/paths/diagonal.tscn" id="19_rhd31"]
+[ext_resource type="Resource" path="res://items/bomb.tres" id="20_j0sqb"]
+[ext_resource type="Script" path="res://stage/stage_script.gd" id="21_fkuu1"]
+
+[sub_resource type="Resource" id="Resource_xeajy"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("3_k2bes")
+path = ExtResource("4_p6nuu")
+delay = 0.3
+
+[sub_resource type="Resource" id="Resource_2v2en"]
+script = ExtResource("2_f7bfx")
+time = 1.5
+formation = SubResource("Resource_xeajy")
+across = 0.3
+
+[sub_resource type="Resource" id="Resource_cpu3w"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("3_k2bes")
+path = ExtResource("4_p6nuu")
+delay = 0.3
+
+[sub_resource type="Resource" id="Resource_55cnd"]
+script = ExtResource("2_f7bfx")
+time = 3.5
+formation = SubResource("Resource_cpu3w")
+across = 0.7
+
+[sub_resource type="Resource" id="Resource_mdi54"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("6_wsk35")
+path = ExtResource("4_p6nuu")
+count = 1
+
+[sub_resource type="Resource" id="Resource_7q6vg"]
+script = ExtResource("2_f7bfx")
+time = 5.5
+formation = SubResource("Resource_mdi54")
+
+[sub_resource type="Resource" id="Resource_himuq"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("7_w5e40")
+path = ExtResource("8_eqoss")
+count = 6
+delay = 0.4
+
+[sub_resource type="Resource" id="Resource_2xkya"]
+script = ExtResource("2_f7bfx")
+time = 8.0
+formation = SubResource("Resource_himuq")
+across = 0.25
+
+[sub_resource type="Resource" id="Resource_b4qee"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("7_w5e40")
+path = ExtResource("8_eqoss")
+count = 6
+delay = 0.4
+
+[sub_resource type="Resource" id="Resource_yb3pi"]
+script = ExtResource("2_f7bfx")
+time = 11.0
+formation = SubResource("Resource_b4qee")
+across = 0.75
+mirror = true
+
+[sub_resource type="Resource" id="Resource_hmg7o"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("9_ffg2r")
+path = ExtResource("10_g3p8o")
+count = 3
+delay = 0.0
+offset_step = Vector2(80, 0)
+
+[sub_resource type="Resource" id="Resource_0r4k6"]
+script = ExtResource("2_f7bfx")
+time = 14.0
+formation = SubResource("Resource_hmg7o")
+
+[sub_resource type="Resource" id="Resource_v5j71"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("11_3uhpm")
+count = 3
+delay = 0.0
+offset_step = Vector2(80, 0)
+
+[sub_resource type="Resource" id="Resource_hmwqr"]
+script = ExtResource("2_f7bfx")
+time = 17.0
+formation = SubResource("Resource_v5j71")
+
+[sub_resource type="Resource" id="Resource_sdujh"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("6_wsk35")
+path = ExtResource("4_p6nuu")
+count = 1
+delay = 0.0
+
+[sub_resource type="Resource" id="Resource_27ynq"]
+script = ExtResource("2_f7bfx")
+time = 19.0
+formation = SubResource("Resource_sdujh")
+across = 0.2
+drop = ExtResource("12_75otk")
+
+[sub_resource type="Resource" id="Resource_mxajc"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("3_k2bes")
+path = ExtResource("13_ktlhu")
+count = 7
+delay = 0.25
+
+[sub_resource type="Resource" id="Resource_owh43"]
+script = ExtResource("2_f7bfx")
+time = 21.0
+formation = SubResource("Resource_mxajc")
+across = 0.15
+
+[sub_resource type="Resource" id="Resource_dclic"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("3_k2bes")
+path = ExtResource("13_ktlhu")
+count = 7
+delay = 0.25
+
+[sub_resource type="Resource" id="Resource_5o8db"]
+script = ExtResource("2_f7bfx")
+time = 23.0
+formation = SubResource("Resource_dclic")
+across = 0.85
+mirror = true
+
+[sub_resource type="Resource" id="Resource_dffnq"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("14_b7dxd")
+path = ExtResource("10_g3p8o")
+count = 2
+delay = 0.0
+offset_step = Vector2(120, 0)
+
+[sub_resource type="Resource" id="Resource_fixb1"]
+script = ExtResource("2_f7bfx")
+time = 26.0
+formation = SubResource("Resource_dffnq")
+
+[sub_resource type="Resource" id="Resource_x4ule"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("11_3uhpm")
+count = 2
+delay = 0.0
+offset_step = Vector2(0, -50)
+
+[sub_resource type="Resource" id="Resource_w82h6"]
+script = ExtResource("2_f7bfx")
+time = 29.0
+formation = SubResource("Resource_x4ule")
+across = 0.25
+
+[sub_resource type="Resource" id="Resource_xu33t"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("11_3uhpm")
+count = 2
+delay = 0.0
+offset_step = Vector2(0, -50)
+
+[sub_resource type="Resource" id="Resource_r7pym"]
+script = ExtResource("2_f7bfx")
+time = 29.0
+formation = SubResource("Resource_xu33t")
+across = 0.75
+
+[sub_resource type="Resource" id="Resource_r1hsy"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("6_wsk35")
+path = ExtResource("4_p6nuu")
+count = 1
+delay = 0.0
+
+[sub_resource type="Resource" id="Resource_svvkb"]
+script = ExtResource("2_f7bfx")
+time = 31.0
+formation = SubResource("Resource_r1hsy")
+across = 0.8
+drop = ExtResource("15_v0cxm")
+
+[sub_resource type="Resource" id="Resource_jdtf6"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("7_w5e40")
+path = ExtResource("16_wvqbr")
+count = 8
+delay = 0.3
+
+[sub_resource type="Resource" id="Resource_xj41p"]
+script = ExtResource("2_f7bfx")
+time = 33.0
+formation = SubResource("Resource_jdtf6")
+
+[sub_resource type="Resource" id="Resource_buiea"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("17_ao3a3")
+path = ExtResource("4_p6nuu")
+delay = 0.0
+offset_step = Vector2(45, -10)
+
+[sub_resource type="Resource" id="Resource_l6c8l"]
+script = ExtResource("2_f7bfx")
+time = 37.0
+formation = SubResource("Resource_buiea")
+
+[sub_resource type="Resource" id="Resource_twh6y"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("18_i1pwv")
+path = ExtResource("10_g3p8o")
+count = 1
+
+[sub_resource type="Resource" id="Resource_vfbxm"]
+script = ExtResource("2_f7bfx")
+time = 40.0
+formation = SubResource("Resource_twh6y")
+
+[sub_resource type="Resource" id="Resource_nlg5x"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("6_wsk35")
+path = ExtResource("4_p6nuu")
+count = 1
+delay = 0.0
+
+[sub_resource type="Resource" id="Resource_hu13v"]
+script = ExtResource("2_f7bfx")
+time = 42.0
+formation = SubResource("Resource_nlg5x")
+across = 0.3
+drop = ExtResource("15_v0cxm")
+
+[sub_resource type="Resource" id="Resource_eerlf"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("3_k2bes")
+path = ExtResource("19_rhd31")
+count = 6
+delay = 0.2
+
+[sub_resource type="Resource" id="Resource_8cor5"]
+script = ExtResource("2_f7bfx")
+time = 44.0
+formation = SubResource("Resource_eerlf")
+across = 0.02
+
+[sub_resource type="Resource" id="Resource_2ksqv"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("3_k2bes")
+path = ExtResource("19_rhd31")
+count = 6
+delay = 0.2
+
+[sub_resource type="Resource" id="Resource_6pc82"]
+script = ExtResource("2_f7bfx")
+time = 44.5
+formation = SubResource("Resource_2ksqv")
+across = 0.98
+mirror = true
+
+[sub_resource type="Resource" id="Resource_as3nh"]
+script = ExtResource("5_o2lal")
+enemy = ExtResource("6_wsk35")
+path = ExtResource("4_p6nuu")
+count = 1
+delay = 0.0
+
+[sub_resource type="Resource" id="Resource_a3cc2"]
+script = ExtResource("2_f7bfx")
+time = 47.0
+formation = SubResource("Resource_as3nh")
+across = 0.6
+drop = ExtResource("20_j0sqb")
+
+[resource]
+script = ExtResource("21_fkuu1")
+title = "Fase de teste"
+events = Array[ExtResource("2_f7bfx")]([SubResource("Resource_2v2en"), SubResource("Resource_55cnd"), SubResource("Resource_7q6vg"), SubResource("Resource_2xkya"), SubResource("Resource_yb3pi"), SubResource("Resource_0r4k6"), SubResource("Resource_hmwqr"), SubResource("Resource_27ynq"), SubResource("Resource_owh43"), SubResource("Resource_5o8db"), SubResource("Resource_fixb1"), SubResource("Resource_w82h6"), SubResource("Resource_r7pym"), SubResource("Resource_svvkb"), SubResource("Resource_xj41p"), SubResource("Resource_l6c8l"), SubResource("Resource_vfbxm"), SubResource("Resource_hu13v"), SubResource("Resource_8cor5"), SubResource("Resource_6pc82"), SubResource("Resource_a3cc2")])
+boss_time = 52.0
+boss_scene = ExtResource("1_gmtd5")

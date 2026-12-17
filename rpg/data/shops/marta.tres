@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://economy/shop_data.gd" id="1_yn4d5"]
+[ext_resource type="Script" path="res://items/item_data.gd" id="2_1qmht"]
+[ext_resource type="Resource" path="res://data/items/pocao_vida.tres" id="3_ndghc"]
+[ext_resource type="Resource" path="res://data/items/pocao_mana.tres" id="4_bh0b2"]
+[ext_resource type="Resource" path="res://data/items/antidoto.tres" id="5_2j812"]
+[ext_resource type="Resource" path="res://data/items/tonico_forca.tres" id="6_xav82"]
+[ext_resource type="Resource" path="res://data/items/espada_ferro.tres" id="7_i10hj"]
+[ext_resource type="Resource" path="res://data/items/tunica.tres" id="8_a57ne"]
+[ext_resource type="Resource" path="res://data/items/capuz_couro.tres" id="9_vgbds"]
+[ext_resource type="Resource" path="res://data/items/anel_simples.tres" id="10_vu2li"]
+[ext_resource type="Resource" path="res://data/items/minerio.tres" id="11_aglxy"]
+[ext_resource type="Resource" path="res://data/items/erva.tres" id="12_ju0b5"]
+
+[resource]
+script = ExtResource("1_yn4d5")
+display_name = "Loja da Marta"
+stock = Array[ExtResource("2_1qmht")]([ExtResource("3_ndghc"), ExtResource("4_bh0b2"), ExtResource("5_2j812"), ExtResource("6_xav82"), ExtResource("7_i10hj"), ExtResource("8_a57ne"), ExtResource("9_vgbds"), ExtResource("10_vu2li"), ExtResource("11_aglxy"), ExtResource("12_ju0b5")])

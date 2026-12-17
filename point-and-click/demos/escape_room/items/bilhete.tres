@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://hotspot/action_data.gd" id="1_27ksd"]
+[ext_resource type="Script" path="res://inventory/item_data.gd" id="2_t4kpb"]
+
+[sub_resource type="Resource" id="Resource_h3cb8"]
+script = ExtResource("1_27ksd")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "\"A senha é a hora em que o relógio parou.\""
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+journal = "Bilhete: a senha é a hora em que o relógio parou."
+
+[resource]
+script = ExtResource("2_t4kpb")
+id = &"bilhete"
+display_name = "Bilhete"
+description = "O bilhete inteiro."
+on_look = SubResource("Resource_h3cb8")
+icon_polygons = Array[PackedVector2Array]([PackedVector2Array(-0.8, -0.6, 0.8, -0.6, 0.8, 0.6, -0.8, 0.6), PackedVector2Array(-0.6, -0.35, 0.6, -0.35, 0.6, -0.27, -0.6, -0.27), PackedVector2Array(-0.6, -0.05, 0.5, -0.05, 0.5, 0.03, -0.6, 0.03), PackedVector2Array(-0.6, 0.25, 0.3, 0.25, 0.3, 0.33, -0.6, 0.33)])
+icon_colors = PackedColorArray(0.95, 0.92, 0.8, 1, 0.3, 0.3, 0.4, 1)

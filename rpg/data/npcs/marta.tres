@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://economy/recipe_data.gd" id="1_0k80a"]
+[ext_resource type="Script" path="res://world/routine_step.gd" id="2_s1nal"]
+[ext_resource type="Script" path="res://world/npc_data.gd" id="3_7jvh2"]
+[ext_resource type="Resource" path="res://data/shops/marta.tres" id="4_of5v1"]
+
+[sub_resource type="Resource" id="Resource_rpkk0"]
+script = ExtResource("2_s1nal")
+hour = 6
+position = Vector2(2200, 2105)
+place = "loja"
+entrance = Vector2(590, 300)
+
+[sub_resource type="Resource" id="Resource_w82cu"]
+script = ExtResource("2_s1nal")
+hour = 18
+position = Vector2(700, 560)
+place = "praça"
+
+[sub_resource type="Resource" id="Resource_l63n8"]
+script = ExtResource("2_s1nal")
+hour = 21
+position = Vector2(5150, 2240)
+place = "taverna"
+entrance = Vector2(330, 1140)
+
+[sub_resource type="Resource" id="Resource_qs51x"]
+script = ExtResource("2_s1nal")
+hour = 23
+position = Vector2(2460, 2320)
+place = "casa"
+entrance = Vector2(590, 300)
+
+[resource]
+script = ExtResource("3_7jvh2")
+id = &"marta"
+display_name = "Marta (loja)"
+shirt = Color(0.85, 0.4, 0.5, 1)
+hair = Color(0.75, 0.35, 0.15, 1)
+role = 1
+shop = ExtResource("4_of5v1")
+routine = Array[ExtResource("2_s1nal")]([SubResource("Resource_rpkk0"), SubResource("Resource_w82cu"), SubResource("Resource_l63n8"), SubResource("Resource_qs51x")])
+hostile_lines = Array[String](["Hmpf. Compre e vá embora."])
+neutral_lines = Array[String](["Bem-vindo! Dê uma olhada.", "Tenho poções fresquinhas."])
+friendly_lines = Array[String](["Olha quem chegou! Separei umas coisas boas.", "Para você, preço de amigo."])
+hero_lines = Array[String](["O herói da vila! Leve o que quiser, com desconto."])

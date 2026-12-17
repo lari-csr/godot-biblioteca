@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="1_f1n8n"]
+
+[resource]
+script = ExtResource("1_f1n8n")
+damage = 12
+fire_interval = 0.28
+bullet_speed = 460.0
+random_spread_degrees = 3.0
+max_range = 420.0
+knockback = 90.0
+reload_time = 0.9
+color = Color(1, 0.9, 0.45, 1)
+shake = 0.8

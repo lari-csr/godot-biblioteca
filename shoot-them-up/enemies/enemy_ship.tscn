@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_ship.gd" id="1_x28uf"]
+[ext_resource type="Script" path="res://patterns/pattern_emitter.gd" id="2_d8ai6"]
+[ext_resource type="Script" path="res://fx/flash_on_hit.gd" id="3_3m4sa"]
+
+[node name="EnemyShip" type="Node2D" unique_id=1137397960 groups=["shmup_enemy"]]
+script = ExtResource("1_x28uf")
+
+[node name="Body" type="Polygon2D" parent="." unique_id=1733645387]
+color = Color(0.6, 0.4, 0.8, 1)
+polygon = PackedVector2Array(6.123234e-16, 10, -8.6602545, -5, 8.6602545, -5)
+
+[node name="Core" type="Polygon2D" parent="Body" unique_id=965992612]
+color = Color(1, 1, 1, 0.3)
+polygon = PackedVector2Array(2.4492937e-16, 4, -3.4641016, -2, 3.4641016, -2)
+
+[node name="Barrel" type="Polygon2D" parent="Body" unique_id=500952967]
+color = Color(0.15, 0.15, 0.2, 1)
+polygon = PackedVector2Array(-2, 0, 2, 0, 2, 13, -2, 13)
+
+[node name="Emitter" type="Node2D" parent="." unique_id=1887933297]
+script = ExtResource("2_d8ai6")
+
+[node name="Flash" type="Node" parent="." unique_id=1321942343 node_paths=PackedStringArray("target")]
+script = ExtResource("3_3m4sa")
+target = NodePath("../Body")

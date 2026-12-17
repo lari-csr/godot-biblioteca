@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Resource" path="res://data/generators/mineiro.tres" id="1_l4bnf"]
+[ext_resource type="Script" path="res://economy/upgrade_data.gd" id="2_0ovx8"]
+
+[resource]
+script = ExtResource("2_0ovx8")
+id = &"mineiro_v"
+display_name = "Mineiro V"
+color = Color(0.95, 0.65, 0.3, 1)
+cost = 60000000.0
+effect = 1
+value = 4.0
+generator = ExtResource("1_l4bnf")
+unlock = 1
+unlock_value = 100.0

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AchievementData" format=3]
+
+[ext_resource type="Script" path="res://achievements/achievement_data.gd" id="1_lkkir"]
+
+[resource]
+script = ExtResource("1_lkkir")
+id = &"clique1"
+display_name = "Primeira batida"
+description = "Clique 1 vez"

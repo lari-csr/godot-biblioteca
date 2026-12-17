@@ -1,0 +1,54 @@
+{
+	"start": "zilda",
+	"nodes": {
+		"zilda": [
+			{"if": "visits(\"zilda\") > 1", "goto": "zilda_de_novo"},
+			{"who": "zilda", "mood": "feliz", "text": {"pt": "Olá! [wait=0.3]Que bom ver alguém novo por aqui.", "en": "Hello! [wait=0.3]How nice to see someone new around here."}},
+			{"who": "zilda", "text": {"pt": "O Tito não deixa ninguém passar o portão sem a [color=#ffd36b]chave velha[/color].", "en": "Tito won't let anyone through the gate without the [color=#ffd36b]old key[/color]."}},
+			{"who": "voce", "text": {"pt": "Chave velha?", "en": "Old key?"}},
+			{"choice": [
+				{"text": {"pt": "A senhora tem essa chave?", "en": "Do you have that key?"}, "affinity": {"zilda": 1}, "goto": "zilda_chave"},
+				{"text": {"pt": "Não preciso de ajuda.", "en": "I don't need help."}, "affinity": {"zilda": -1}, "goto": "zilda_triste"}
+			]}
+		],
+		"zilda_chave": [
+			{"who": "zilda", "mood": "feliz", "text": {"pt": "Tenho sim! [wait=0.3]Pode ficar com ela.", "en": "I do! [wait=0.3]You can keep it."}},
+			{"event": "give_item", "args": ["chave"], "set": {"tem_chave": true}},
+			{"event": "play_sound", "args": ["item"], "end": true}
+		],
+		"zilda_triste": [
+			{"who": "zilda", "mood": "triste", "text": {"pt": "Tudo bem... [wait=0.4]se mudar de ideia, estou aqui.", "en": "That's fine... [wait=0.4]if you change your mind, I'm here."}, "end": true}
+		],
+		"zilda_de_novo": [
+			{"if": "tem_chave and portao_aberto", "who": "zilda", "mood": "feliz", "text": {"pt": "Viu? O Tito parece bravo, mas é um doce.", "en": "See? Tito looks grumpy, but he's a sweetheart."}, "end": true},
+			{"if": "tem_chave", "who": "zilda", "text": {"pt": "Já mostrou a chave para o Tito? [wait=0.3]Ele fica perto do portão.", "en": "Have you shown the key to Tito? [wait=0.3]He's by the gate."}, "end": true},
+			{"who": "zilda", "text": {"pt": "Mudou de ideia sobre a chave?", "en": "Changed your mind about the key?"}},
+			{"choice": [
+				{"text": {"pt": "Sim, por favor.", "en": "Yes, please."}, "affinity": {"zilda": 1}, "goto": "zilda_chave"},
+				{"text": {"pt": "Ainda não.", "en": "Not yet."}, "end": true}
+			]}
+		],
+		"tito": [
+			{"if": "portao_aberto", "who": "tito", "mood": "feliz", "text": {"pt": "Pode passar quando quiser!", "en": "Go through whenever you like!"}, "end": true},
+			{"if": "visits(\"tito\") > 1 and not tem_chave", "who": "tito", "mood": "bravo", "text": {"pt": "[shake rate=25 level=8]Já disse![/shake] [wait=0.3]Sem chave, sem passagem.", "en": "[shake rate=25 level=8]I told you![/shake] [wait=0.3]No key, no entry."}, "end": true},
+			{"who": "tito", "text": {"pt": "Alto lá! [wait=0.4]Ninguém passa sem a chave.", "en": "Halt! [wait=0.4]Nobody passes without the key."}},
+			{"if": "not tem_chave", "end": true},
+			{"choice": [
+				{"text": {"pt": "Mostrar a chave velha.", "en": "Show the old key."}, "goto": "tito_abre"},
+				{"text": {"pt": "Só estou olhando.", "en": "Just looking."}, "end": true}
+			], "timeout": 8, "timeout_option": 1}
+		],
+		"tito_abre": [
+			{"who": "tito", "mood": "feliz", "text": {"pt": "Ah, a chave da Dona Zilda! [wait=0.3]Pode passar.", "en": "Ah, Mrs. Zilda's key! [wait=0.3]Go ahead."}, "affinity": {"tito": 1}},
+			{"event": "open_gate", "set": {"portao_aberto": true}},
+			{"event": "play_sound", "args": ["door"], "end": true}
+		],
+		"placa": [
+			{"text": {"pt": "A placa diz: [color=#ffd36b]Saída do vilarejo[/color].", "en": "The sign says: [color=#ffd36b]Village exit[/color]."}},
+			{"choice": [
+				{"text": {"pt": "Voltar ao menu.", "en": "Back to the menu."}, "event": "change_scene", "args": ["res://menu/main_menu.tscn"], "end": true},
+				{"text": {"pt": "Ficar mais um pouco.", "en": "Stay a little longer."}, "end": true}
+			]}
+		]
+	}
+}

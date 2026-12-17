@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[sub_resource type="Curve2D" id="Curve2D_ms4dw"]
+bake_interval = 4.0
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 720)
+}
+point_count = 2
+
+[node name="Straight" type="Path2D" unique_id=788082516]
+curve = SubResource("Curve2D_ms4dw")

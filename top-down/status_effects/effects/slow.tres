@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusEffectData" format=3]
+
+[ext_resource type="Script" path="res://status_effects/status_effect_data.gd" id="1_udd34"]
+
+[resource]
+script = ExtResource("1_udd34")
+id = &"slow"
+display_name = "Lentidão"
+duration = 2.5
+speed_mult = 0.45
+color = Color(0.45, 0.55, 1, 1)
+tint = 0.35

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://upgrades/upgrade_data.gd" id="1_lfb74"]
+
+[resource]
+script = ExtResource("1_lfb74")
+kind = 2
+title = "Vida"
+description = "+1 coração e cura 1"
+amount = 1.0
+color = Color(0.4, 1, 0.5, 1)

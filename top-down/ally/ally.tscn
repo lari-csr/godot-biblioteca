@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ally/ally.gd" id="1_dia31"]
+[ext_resource type="Script" path="res://health/health.gd" id="2_o11ni"]
+[ext_resource type="Script" path="res://status_effects/status_effects.gd" id="3_7losv"]
+[ext_resource type="Script" path="res://hitbox/hitbox.gd" id="4_2lbst"]
+[ext_resource type="Script" path="res://hitbox/hurtbox.gd" id="5_47xdf"]
+[ext_resource type="Script" path="res://hit_flash/hit_flash.gd" id="6_1nec1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xkevw"]
+radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_037id"]
+size = Vector2(14, 18)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0gjgv"]
+radius = 6.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_uf1u7"]
+light_mode = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_g5kcq"]
+font_size = 8
+font_color = Color(0.75, 0.85, 1, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Ally" type="CharacterBody2D" unique_id=1298566434]
+collision_layer = 128
+collision_mask = 9
+motion_mode = 1
+script = ExtResource("1_dia31")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1027519896]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_xkevw")
+
+[node name="Shadow" type="Polygon2D" parent="." unique_id=533646780]
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(6, 0, 5.196152, 1.2, 3, 2.078461, 3.6739403e-16, 2.4, -3, 2.078461, -5.196152, 1.2, -6, 2.9391524e-16, -5.196152, -1.2, -3, -2.078461, -1.1021821e-15, -2.4, 3, -2.078461, 5.196152, -1.2)
+
+[node name="Body" type="Node2D" parent="." unique_id=1011252149]
+
+[node name="FootL" type="Polygon2D" parent="Body" unique_id=499931032]
+color = Color(0.25, 0.2, 0.3, 1)
+polygon = PackedVector2Array(-4, -2.5, -1, -2.5, -1, 0, -4, 0)
+
+[node name="FootR" type="Polygon2D" parent="Body" unique_id=119697460]
+color = Color(0.25, 0.2, 0.3, 1)
+polygon = PackedVector2Array(1, -2.5, 4, -2.5, 4, 0, 1, 0)
+
+[node name="Torso" type="Polygon2D" parent="Body" unique_id=1129743262]
+color = Color(0.3, 0.45, 0.85, 1)
+polygon = PackedVector2Array(-4, -11, 4, -11, 5.5, -8, 5, -2, -5, -2, -5.5, -8)
+
+[node name="Head" type="Polygon2D" parent="Body" unique_id=1095133009]
+color = Color(0.85, 0.65, 0.5, 1)
+polygon = PackedVector2Array(5, -14.5, 4.504844, -12.460747, 3.117449, -10.825392, 1.1126046, -9.917839, -1.1126046, -9.917839, -3.117449, -10.825392, -4.504844, -12.460747, -5, -14.5, -4.504844, -16.539253, -3.117449, -18.174608, -1.1126046, -19.08216, 1.1126046, -19.08216, 3.117449, -18.174608, 4.504844, -16.539253)
+
+[node name="Hood" type="Polygon2D" parent="Body" unique_id=2045440263]
+color = Color(0.2, 0.3, 0.6, 1)
+polygon = PackedVector2Array(-5.5, -13, -5, -18, 0, -20.5, 5, -18, 5.5, -13, 3, -17, -3, -17)
+
+[node name="EyeL" type="Polygon2D" parent="Body" unique_id=1653580369]
+color = Color(0.1, 0.1, 0.15, 1)
+polygon = PackedVector2Array(-2.5, -14.5, -1.5, -14.5, -1.5, -12.5, -2.5, -12.5)
+
+[node name="EyeR" type="Polygon2D" parent="Body" unique_id=259886691]
+color = Color(0.1, 0.1, 0.15, 1)
+polygon = PackedVector2Array(1.5, -14.5, 2.5, -14.5, 2.5, -12.5, 1.5, -12.5)
+
+[node name="Health" type="Node" parent="." unique_id=672459088]
+script = ExtResource("2_o11ni")
+max_health = 4
+
+[node name="StatusEffects" type="Node2D" parent="." unique_id=1947356178 node_paths=PackedStringArray("health", "tint_target")]
+position = Vector2(0, -42)
+script = ExtResource("3_7losv")
+health = NodePath("../Health")
+tint_target = NodePath("../Body")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1499367220]
+path_desired_distance = 4.0
+target_desired_distance = 4.0
+radius = 6.0
+
+[node name="Sword" type="Area2D" parent="." unique_id=1685449082 node_paths=PackedStringArray("origin", "attacker")]
+position = Vector2(0, -6)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("4_2lbst")
+knockback = 160.0
+origin = NodePath("..")
+once_per_attack = true
+attacker = NodePath("..")
+
+[node name="Shape" type="CollisionShape2D" parent="Sword" unique_id=1709085329]
+position = Vector2(10, 0)
+shape = SubResource("RectangleShape2D_037id")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1677531220]
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("5_47xdf")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox" unique_id=288837939]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_0gjgv")
+
+[node name="HitFlash" type="Node" parent="." unique_id=1843866719 node_paths=PackedStringArray("target")]
+script = ExtResource("6_1nec1")
+target = NodePath("../Body")
+
+[node name="StateLabel" type="Label" parent="." unique_id=1811776667]
+z_index = 40
+material = SubResource("CanvasItemMaterial_uf1u7")
+offset_left = -40.0
+offset_top = -36.0
+offset_right = 40.0
+offset_bottom = -24.0
+text = "esperando"
+label_settings = SubResource("LabelSettings_g5kcq")
+horizontal_alignment = 1

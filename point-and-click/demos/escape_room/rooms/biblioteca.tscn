@@ -1,0 +1,492 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://room/room.gd" id="1_tcg1w"]
+[ext_resource type="Script" path="res://walk/walk_area.gd" id="2_pel80"]
+[ext_resource type="Script" path="res://walk/walk_obstacle.gd" id="3_wpe04"]
+[ext_resource type="Script" path="res://hotspot/hotspot.gd" id="4_6tljs"]
+[ext_resource type="Script" path="res://hotspot/item_use_data.gd" id="5_ajj0w"]
+[ext_resource type="Script" path="res://hotspot/action_data.gd" id="6_atsgr"]
+[ext_resource type="Script" path="res://hotspot/object_data.gd" id="7_gw1pp"]
+[ext_resource type="Resource" path="res://demos/escape_room/items/chave.tres" id="8_ab8ao"]
+
+[sub_resource type="Resource" id="Resource_g41lt"]
+script = ExtResource("7_gw1pp")
+display_name = "Estante"
+description = "Livros velhos. Nenhum parece especial."
+
+[sub_resource type="Resource" id="Resource_3fcen"]
+script = ExtResource("6_atsgr")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+closeup = "res://demos/escape_room/closeups/relogio.tscn"
+
+[sub_resource type="Resource" id="Resource_6y286"]
+script = ExtResource("7_gw1pp")
+display_name = "Relógio"
+description = "Um relógio de parede. Não faz tique-taque."
+verb = 2
+on_interact = Array[ExtResource("6_atsgr")]([SubResource("Resource_3fcen")])
+
+[sub_resource type="Resource" id="Resource_xqpe6"]
+script = ExtResource("6_atsgr")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray("chave_pega")
+text = "Tinha uma chave pequena dentro do vaso!"
+set_flags = PackedStringArray("chave_pega")
+clear_flags = PackedStringArray()
+give_item = ExtResource("8_ab8ao")
+
+[sub_resource type="Resource" id="Resource_mgrgb"]
+script = ExtResource("6_atsgr")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "O vaso está vazio agora."
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_p0ofx"]
+script = ExtResource("6_atsgr")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray("chave_pega")
+text = "Um vaso azul. Algo faz barulho lá dentro."
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_a4k5r"]
+script = ExtResource("6_atsgr")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "Um vaso azul, vazio."
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_t1cpl"]
+script = ExtResource("7_gw1pp")
+display_name = "Vaso"
+verb = 1
+on_look = Array[ExtResource("6_atsgr")]([SubResource("Resource_p0ofx"), SubResource("Resource_a4k5r")])
+on_interact = Array[ExtResource("6_atsgr")]([SubResource("Resource_xqpe6"), SubResource("Resource_mgrgb")])
+
+[sub_resource type="Resource" id="Resource_1aqy0"]
+script = ExtResource("6_atsgr")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+go_to_room = "res://demos/escape_room/rooms/escritorio.tscn"
+entry = "esquerda"
+
+[sub_resource type="Resource" id="Resource_fdsuf"]
+script = ExtResource("7_gw1pp")
+display_name = "Escritório"
+description = "Passagem para: Escritório."
+verb = 4
+on_interact = Array[ExtResource("6_atsgr")]([SubResource("Resource_1aqy0")])
+
+[node name="Biblioteca" type="Node2D" unique_id=325924327 node_paths=PackedStringArray("walk_area")]
+script = ExtResource("1_tcg1w")
+room_name = "Biblioteca"
+walk_area = NodePath("WalkArea")
+far_y = 215.0
+near_y = 305.0
+far_scale = 0.72
+
+[node name="Fundo" type="Node2D" parent="." unique_id=492082347]
+
+[node name="Parede" type="Polygon2D" parent="Fundo" unique_id=340124800]
+color = Color(0.32, 0.22, 0.3, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 212, 0, 212)
+
+[node name="Chao" type="Polygon2D" parent="Fundo" unique_id=93691871]
+color = Color(0.35, 0.25, 0.22, 1)
+polygon = PackedVector2Array(0, 205, 640, 205, 640, 312, 0, 312)
+
+[node name="Rodape" type="Polygon2D" parent="Fundo" unique_id=1482534152]
+color = Color(0.192, 0.132, 0.18, 1)
+polygon = PackedVector2Array(0, 203, 640, 203, 640, 207, 0, 207)
+
+[node name="Mesinha" type="Polygon2D" parent="Fundo" unique_id=1851490019]
+color = Color(0.45, 0.28, 0.15, 1)
+polygon = PackedVector2Array(432, 205, 528, 205, 528, 213, 432, 213)
+
+[node name="Perna1" type="Polygon2D" parent="Fundo" unique_id=1308741194]
+color = Color(0.4, 0.25, 0.12, 1)
+polygon = PackedVector2Array(440, 213, 446, 213, 446, 247, 440, 247)
+
+[node name="Perna2" type="Polygon2D" parent="Fundo" unique_id=461285279]
+color = Color(0.4, 0.25, 0.12, 1)
+polygon = PackedVector2Array(514, 213, 520, 213, 520, 247, 514, 247)
+
+[node name="WalkArea" type="Polygon2D" parent="." unique_id=738985857]
+polygon = PackedVector2Array(14, 214, 626, 214, 636, 308, 4, 308)
+script = ExtResource("2_pel80")
+
+[node name="Obstaculo1" type="Polygon2D" parent="WalkArea" unique_id=180514268]
+polygon = PackedVector2Array(436, 222, 524, 222, 524, 248, 436, 248)
+script = ExtResource("3_wpe04")
+
+[node name="Entries" type="Node2D" parent="." unique_id=1794221744]
+
+[node name="direita" type="Marker2D" parent="Entries" unique_id=1162206398]
+position = Vector2(580, 272)
+
+[node name="Livros" type="Polygon2D" parent="." unique_id=1125461193]
+polygon = PackedVector2Array(40, 40, 250, 40, 250, 204, 40, 204)
+script = ExtResource("4_6tljs")
+data = SubResource("Resource_g41lt")
+
+[node name="@Polygon2D@18" type="Polygon2D" parent="Livros" unique_id=1174772954]
+color = Color(0.3, 0.18, 0.1, 1)
+polygon = PackedVector2Array(36, 36, 254, 36, 254, 206, 36, 206)
+
+[node name="@Polygon2D@19" type="Polygon2D" parent="Livros" unique_id=1558648514]
+color = Color(0.6, 0.3, 0.47927487, 1)
+polygon = PackedVector2Array(42, 44.9293, 52.02055, 44.9293, 52.02055, 78, 42, 78)
+
+[node name="@Polygon2D@20" type="Polygon2D" parent="Livros" unique_id=315088219]
+color = Color(0.46023002, 0.3, 0.6, 1)
+polygon = PackedVector2Array(53.02055, 43.996803, 64.71457, 43.996803, 64.71457, 78, 53.02055, 78)
+
+[node name="@Polygon2D@21" type="Polygon2D" parent="Livros" unique_id=1376465239]
+color = Color(0.6, 0.3, 0.54677, 1)
+polygon = PackedVector2Array(65.71457, 50.03531, 73.050804, 50.03531, 73.050804, 78, 65.71457, 78)
+
+[node name="@Polygon2D@22" type="Polygon2D" parent="Livros" unique_id=1296815796]
+color = Color(0.3, 0.6, 0.3629931, 1)
+polygon = PackedVector2Array(74.050804, 51.592354, 83.72501, 51.592354, 83.72501, 78, 74.050804, 78)
+
+[node name="@Polygon2D@23" type="Polygon2D" parent="Livros" unique_id=1757302551]
+color = Color(0.3, 0.5514004, 0.6, 1)
+polygon = PackedVector2Array(84.72501, 46.20789, 94.79038, 46.20789, 94.79038, 78, 84.72501, 78)
+
+[node name="@Polygon2D@24" type="Polygon2D" parent="Livros" unique_id=662130665]
+color = Color(0.6, 0.3, 0.37580696, 1)
+polygon = PackedVector2Array(95.79038, 46.9582, 108.61107, 46.9582, 108.61107, 78, 95.79038, 78)
+
+[node name="@Polygon2D@25" type="Polygon2D" parent="Livros" unique_id=1425225849]
+color = Color(0.3, 0.6, 0.4201832, 1)
+polygon = PackedVector2Array(109.61107, 46.577568, 120.9328, 46.577568, 120.9328, 78, 109.61107, 78)
+
+[node name="@Polygon2D@26" type="Polygon2D" parent="Livros" unique_id=735495647]
+color = Color(0.3160528, 0.6, 0.3, 1)
+polygon = PackedVector2Array(121.9328, 45.235428, 131.61157, 45.235428, 131.61157, 78, 121.9328, 78)
+
+[node name="@Polygon2D@27" type="Polygon2D" parent="Livros" unique_id=1387938319]
+color = Color(0.6, 0.34497908, 0.3, 1)
+polygon = PackedVector2Array(132.61157, 43.877113, 146.23886, 43.877113, 146.23886, 78, 132.61157, 78)
+
+[node name="@Polygon2D@28" type="Polygon2D" parent="Livros" unique_id=130174268]
+color = Color(0.6, 0.48360866, 0.3, 1)
+polygon = PackedVector2Array(147.23886, 42.776592, 158.54631, 42.776592, 158.54631, 78, 147.23886, 78)
+
+[node name="@Polygon2D@29" type="Polygon2D" parent="Livros" unique_id=685135229]
+color = Color(0.6, 0.45574358, 0.3, 1)
+polygon = PackedVector2Array(159.54631, 46.113358, 168.81183, 46.113358, 168.81183, 78, 159.54631, 78)
+
+[node name="@Polygon2D@30" type="Polygon2D" parent="Livros" unique_id=315572925]
+color = Color(0.3, 0.6, 0.32450697, 1)
+polygon = PackedVector2Array(169.81183, 47.227913, 176.92363, 47.227913, 176.92363, 78, 169.81183, 78)
+
+[node name="@Polygon2D@31" type="Polygon2D" parent="Livros" unique_id=181973225]
+color = Color(0.34692144, 0.6, 0.3, 1)
+polygon = PackedVector2Array(177.92363, 51.552803, 190.5876, 51.552803, 190.5876, 78, 177.92363, 78)
+
+[node name="@Polygon2D@32" type="Polygon2D" parent="Livros" unique_id=1739512119]
+color = Color(0.3, 0.6, 0.5452339, 1)
+polygon = PackedVector2Array(191.5876, 49.852062, 200.81438, 49.852062, 200.81438, 78, 191.5876, 78)
+
+[node name="@Polygon2D@33" type="Polygon2D" parent="Livros" unique_id=1739060616]
+color = Color(0.49970374, 0.6, 0.3, 1)
+polygon = PackedVector2Array(201.81438, 50.64668, 215.57216, 50.64668, 215.57216, 78, 201.81438, 78)
+
+[node name="@Polygon2D@34" type="Polygon2D" parent="Livros" unique_id=61600139]
+color = Color(0.30972463, 0.6, 0.3, 1)
+polygon = PackedVector2Array(216.57216, 42.423573, 224.6839, 42.423573, 224.6839, 78, 216.57216, 78)
+
+[node name="@Polygon2D@35" type="Polygon2D" parent="Livros" unique_id=1314335017]
+color = Color(0.6, 0.39533868, 0.3, 1)
+polygon = PackedVector2Array(225.6839, 48.843094, 233.36414, 48.843094, 233.36414, 78, 225.6839, 78)
+
+[node name="@Polygon2D@36" type="Polygon2D" parent="Livros" unique_id=1071057294]
+color = Color(0.6, 0.3, 0.30180675, 1)
+polygon = PackedVector2Array(234.36414, 50.747715, 247.50389, 50.747715, 247.50389, 78, 234.36414, 78)
+
+[node name="@Polygon2D@37" type="Polygon2D" parent="Livros" unique_id=223243723]
+color = Color(0.22, 0.13, 0.07, 1)
+polygon = PackedVector2Array(36, 78, 254, 78, 254, 82, 36, 82)
+
+[node name="@Polygon2D@38" type="Polygon2D" parent="Livros" unique_id=2057569523]
+color = Color(0.6, 0.3, 0.4868354, 1)
+polygon = PackedVector2Array(42, 85.83058, 49.847458, 85.83058, 49.847458, 119, 42, 119)
+
+[node name="@Polygon2D@39" type="Polygon2D" parent="Livros" unique_id=490960624]
+color = Color(0.38864866, 0.3, 0.6, 1)
+polygon = PackedVector2Array(50.847458, 92.285675, 62.759872, 92.285675, 62.759872, 119, 50.847458, 119)
+
+[node name="@Polygon2D@40" type="Polygon2D" parent="Livros" unique_id=1093278236]
+color = Color(0.3, 0.6, 0.3599476, 1)
+polygon = PackedVector2Array(63.759872, 89.22702, 73.554276, 89.22702, 73.554276, 119, 63.759872, 119)
+
+[node name="@Polygon2D@41" type="Polygon2D" parent="Livros" unique_id=1591145293]
+color = Color(0.5483088, 0.6, 0.3, 1)
+polygon = PackedVector2Array(74.554276, 84.77083, 87.10245, 84.77083, 87.10245, 119, 74.554276, 119)
+
+[node name="@Polygon2D@42" type="Polygon2D" parent="Livros" unique_id=1429407824]
+color = Color(0.3, 0.6, 0.3057456, 1)
+polygon = PackedVector2Array(88.10245, 88.04068, 96.35225, 88.04068, 96.35225, 119, 88.10245, 119)
+
+[node name="@Polygon2D@43" type="Polygon2D" parent="Livros" unique_id=676959515]
+color = Color(0.6, 0.3, 0.43784425, 1)
+polygon = PackedVector2Array(97.35225, 85.50422, 109.51394, 85.50422, 109.51394, 119, 97.35225, 119)
+
+[node name="@Polygon2D@44" type="Polygon2D" parent="Livros" unique_id=806023485]
+color = Color(0.52178335, 0.3, 0.6, 1)
+polygon = PackedVector2Array(110.51394, 88.02496, 120.51099, 88.02496, 120.51099, 119, 110.51394, 119)
+
+[node name="@Polygon2D@45" type="Polygon2D" parent="Livros" unique_id=546534467]
+color = Color(0.5220229, 0.6, 0.3, 1)
+polygon = PackedVector2Array(121.51099, 92.40408, 128.87823, 92.40408, 128.87823, 119, 121.51099, 119)
+
+[node name="@Polygon2D@46" type="Polygon2D" parent="Livros" unique_id=1607012020]
+color = Color(0.6, 0.3, 0.41185242, 1)
+polygon = PackedVector2Array(129.87823, 89.31472, 137.58276, 89.31472, 137.58276, 119, 129.87823, 119)
+
+[node name="@Polygon2D@47" type="Polygon2D" parent="Livros" unique_id=213294300]
+color = Color(0.6, 0.3, 0.3887375, 1)
+polygon = PackedVector2Array(138.58276, 85.029175, 149.7752, 85.029175, 149.7752, 119, 138.58276, 119)
+
+[node name="@Polygon2D@48" type="Polygon2D" parent="Livros" unique_id=130793342]
+color = Color(0.3, 0.6, 0.4714936, 1)
+polygon = PackedVector2Array(150.7752, 83.83095, 164.05614, 83.83095, 164.05614, 119, 150.7752, 119)
+
+[node name="@Polygon2D@49" type="Polygon2D" parent="Livros" unique_id=79120269]
+color = Color(0.45207682, 0.3, 0.6, 1)
+polygon = PackedVector2Array(165.05614, 88.53916, 174.18005, 88.53916, 174.18005, 119, 165.05614, 119)
+
+[node name="@Polygon2D@50" type="Polygon2D" parent="Livros" unique_id=1630345505]
+color = Color(0.3, 0.6, 0.3267656, 1)
+polygon = PackedVector2Array(175.18005, 83.704666, 188.59058, 83.704666, 188.59058, 119, 175.18005, 119)
+
+[node name="@Polygon2D@51" type="Polygon2D" parent="Livros" unique_id=491718360]
+color = Color(0.6, 0.582729, 0.3, 1)
+polygon = PackedVector2Array(189.59058, 89.60377, 199.46466, 89.60377, 199.46466, 119, 189.59058, 119)
+
+[node name="@Polygon2D@52" type="Polygon2D" parent="Livros" unique_id=1857225339]
+color = Color(0.3, 0.46466032, 0.6, 1)
+polygon = PackedVector2Array(200.46466, 85.74197, 207.72157, 85.74197, 207.72157, 119, 200.46466, 119)
+
+[node name="@Polygon2D@53" type="Polygon2D" parent="Livros" unique_id=2000398050]
+color = Color(0.3, 0.6, 0.42073742, 1)
+polygon = PackedVector2Array(208.72157, 86.95907, 219.15186, 86.95907, 219.15186, 119, 208.72157, 119)
+
+[node name="@Polygon2D@54" type="Polygon2D" parent="Livros" unique_id=958706729]
+color = Color(0.6, 0.42786765, 0.3, 1)
+polygon = PackedVector2Array(220.15186, 92.540726, 232.68753, 92.540726, 232.68753, 119, 220.15186, 119)
+
+[node name="@Polygon2D@55" type="Polygon2D" parent="Livros" unique_id=372526188]
+color = Color(0.6, 0.4597087, 0.3, 1)
+polygon = PackedVector2Array(233.68753, 87.133286, 245.06853, 87.133286, 245.06853, 119, 233.68753, 119)
+
+[node name="@Polygon2D@56" type="Polygon2D" parent="Livros" unique_id=1212614221]
+color = Color(0.22, 0.13, 0.07, 1)
+polygon = PackedVector2Array(36, 119, 254, 119, 254, 123, 36, 123)
+
+[node name="@Polygon2D@57" type="Polygon2D" parent="Livros" unique_id=442115293]
+color = Color(0.5433923, 0.6, 0.3, 1)
+polygon = PackedVector2Array(42, 128.35294, 51.704403, 128.35294, 51.704403, 160, 42, 160)
+
+[node name="@Polygon2D@58" type="Polygon2D" parent="Livros" unique_id=328737910]
+color = Color(0.56362295, 0.3, 0.6, 1)
+polygon = PackedVector2Array(52.704403, 131.75366, 60.813602, 131.75366, 60.813602, 160, 52.704403, 160)
+
+[node name="@Polygon2D@59" type="Polygon2D" parent="Livros" unique_id=1892152826]
+color = Color(0.59032637, 0.6, 0.3, 1)
+polygon = PackedVector2Array(61.813602, 127.90406, 71.56145, 127.90406, 71.56145, 160, 61.813602, 160)
+
+[node name="@Polygon2D@60" type="Polygon2D" parent="Livros" unique_id=1198495300]
+color = Color(0.3, 0.34036025, 0.6, 1)
+polygon = PackedVector2Array(72.56145, 129.37378, 84.90764, 129.37378, 84.90764, 160, 72.56145, 160)
+
+[node name="@Polygon2D@61" type="Polygon2D" parent="Livros" unique_id=1102404677]
+color = Color(0.6, 0.58178073, 0.3, 1)
+polygon = PackedVector2Array(85.90764, 126.292625, 96.57684, 126.292625, 96.57684, 160, 85.90764, 160)
+
+[node name="@Polygon2D@62" type="Polygon2D" parent="Livros" unique_id=1468676954]
+color = Color(0.3, 0.49205175, 0.6, 1)
+polygon = PackedVector2Array(97.57684, 130.05954, 108.96502, 130.05954, 108.96502, 160, 97.57684, 160)
+
+[node name="@Polygon2D@63" type="Polygon2D" parent="Livros" unique_id=2121621387]
+color = Color(0.5268034, 0.6, 0.3, 1)
+polygon = PackedVector2Array(109.96502, 128.99628, 122.12366, 128.99628, 122.12366, 160, 109.96502, 160)
+
+[node name="@Polygon2D@64" type="Polygon2D" parent="Livros" unique_id=1518340573]
+color = Color(0.6, 0.4542221, 0.3, 1)
+polygon = PackedVector2Array(123.12366, 133.94519, 130.36311, 133.94519, 130.36311, 160, 123.12366, 160)
+
+[node name="@Polygon2D@65" type="Polygon2D" parent="Livros" unique_id=1294056714]
+color = Color(0.47739604, 0.6, 0.3, 1)
+polygon = PackedVector2Array(131.36311, 124.1317, 138.52332, 124.1317, 138.52332, 160, 131.36311, 160)
+
+[node name="@Polygon2D@66" type="Polygon2D" parent="Livros" unique_id=672563362]
+color = Color(0.58928835, 0.3, 0.6, 1)
+polygon = PackedVector2Array(139.52332, 124.33899, 147.6083, 124.33899, 147.6083, 160, 139.52332, 160)
+
+[node name="@Polygon2D@67" type="Polygon2D" parent="Livros" unique_id=1749586286]
+color = Color(0.34419453, 0.3, 0.6, 1)
+polygon = PackedVector2Array(148.6083, 125.35949, 161.1862, 125.35949, 161.1862, 160, 148.6083, 160)
+
+[node name="@Polygon2D@68" type="Polygon2D" parent="Livros" unique_id=670868218]
+color = Color(0.3, 0.35088003, 0.6, 1)
+polygon = PackedVector2Array(162.1862, 129.78314, 175.59483, 129.78314, 175.59483, 160, 162.1862, 160)
+
+[node name="@Polygon2D@69" type="Polygon2D" parent="Livros" unique_id=1580830868]
+color = Color(0.52309704, 0.3, 0.6, 1)
+polygon = PackedVector2Array(176.59483, 128.25897, 186.21223, 128.25897, 186.21223, 160, 176.59483, 160)
+
+[node name="@Polygon2D@70" type="Polygon2D" parent="Livros" unique_id=180577614]
+color = Color(0.6, 0.3, 0.5968798, 1)
+polygon = PackedVector2Array(187.21223, 129.23357, 194.39742, 129.23357, 194.39742, 160, 187.21223, 160)
+
+[node name="@Polygon2D@71" type="Polygon2D" parent="Livros" unique_id=1016935959]
+color = Color(0.46793374, 0.6, 0.3, 1)
+polygon = PackedVector2Array(195.39742, 133.96786, 206.30594, 133.96786, 206.30594, 160, 195.39742, 160)
+
+[node name="@Polygon2D@72" type="Polygon2D" parent="Livros" unique_id=349573781]
+color = Color(0.5079792, 0.3, 0.6, 1)
+polygon = PackedVector2Array(207.30594, 125.22937, 215.05685, 125.22937, 215.05685, 160, 207.30594, 160)
+
+[node name="@Polygon2D@73" type="Polygon2D" parent="Livros" unique_id=1775469901]
+color = Color(0.3, 0.5991912, 0.6, 1)
+polygon = PackedVector2Array(216.05685, 125.716, 228.63295, 125.716, 228.63295, 160, 216.05685, 160)
+
+[node name="@Polygon2D@74" type="Polygon2D" parent="Livros" unique_id=1927415975]
+color = Color(0.41247255, 0.3, 0.6, 1)
+polygon = PackedVector2Array(229.63295, 132.99643, 241.33525, 132.99643, 241.33525, 160, 229.63295, 160)
+
+[node name="@Polygon2D@75" type="Polygon2D" parent="Livros" unique_id=1480250844]
+color = Color(0.22, 0.13, 0.07, 1)
+polygon = PackedVector2Array(36, 160, 254, 160, 254, 164, 36, 164)
+
+[node name="@Polygon2D@76" type="Polygon2D" parent="Livros" unique_id=2085338100]
+color = Color(0.3, 0.48899934, 0.6, 1)
+polygon = PackedVector2Array(42, 173.45918, 52.38899, 173.45918, 52.38899, 201, 42, 201)
+
+[node name="@Polygon2D@77" type="Polygon2D" parent="Livros" unique_id=922541453]
+color = Color(0.3216487, 0.6, 0.3, 1)
+polygon = PackedVector2Array(53.38899, 167.2637, 65.53853, 167.2637, 65.53853, 201, 53.38899, 201)
+
+[node name="@Polygon2D@78" type="Polygon2D" parent="Livros" unique_id=308503478]
+color = Color(0.6, 0.4203249, 0.3, 1)
+polygon = PackedVector2Array(66.53853, 172.85191, 78.481224, 172.85191, 78.481224, 201, 66.53853, 201)
+
+[node name="@Polygon2D@79" type="Polygon2D" parent="Livros" unique_id=202584477]
+color = Color(0.48588797, 0.6, 0.3, 1)
+polygon = PackedVector2Array(79.481224, 174.09807, 86.49593, 174.09807, 86.49593, 201, 79.481224, 201)
+
+[node name="@Polygon2D@80" type="Polygon2D" parent="Livros" unique_id=1018241080]
+color = Color(0.49070492, 0.3, 0.6, 1)
+polygon = PackedVector2Array(87.49593, 174.41986, 100.50169, 174.41986, 100.50169, 201, 87.49593, 201)
+
+[node name="@Polygon2D@81" type="Polygon2D" parent="Livros" unique_id=381129119]
+color = Color(0.6, 0.3, 0.33402887, 1)
+polygon = PackedVector2Array(101.50169, 170.52147, 112.68018, 170.52147, 112.68018, 201, 101.50169, 201)
+
+[node name="@Polygon2D@82" type="Polygon2D" parent="Livros" unique_id=1528750156]
+color = Color(0.6, 0.34491897, 0.3, 1)
+polygon = PackedVector2Array(113.68018, 174.30298, 121.20575, 174.30298, 121.20575, 201, 113.68018, 201)
+
+[node name="@Polygon2D@83" type="Polygon2D" parent="Livros" unique_id=1637035327]
+color = Color(0.58406097, 0.3, 0.6, 1)
+polygon = PackedVector2Array(122.20575, 166.05957, 134.18422, 166.05957, 134.18422, 201, 122.20575, 201)
+
+[node name="@Polygon2D@84" type="Polygon2D" parent="Livros" unique_id=183951693]
+color = Color(0.3, 0.6, 0.4928583, 1)
+polygon = PackedVector2Array(135.18422, 167.09991, 146.89378, 167.09991, 146.89378, 201, 135.18422, 201)
+
+[node name="@Polygon2D@85" type="Polygon2D" parent="Livros" unique_id=1763344468]
+color = Color(0.48037687, 0.6, 0.3, 1)
+polygon = PackedVector2Array(147.89378, 166.40372, 160.35802, 166.40372, 160.35802, 201, 147.89378, 201)
+
+[node name="@Polygon2D@86" type="Polygon2D" parent="Livros" unique_id=1498453815]
+color = Color(0.3, 0.4340391, 0.6, 1)
+polygon = PackedVector2Array(161.35802, 168.84781, 169.70624, 168.84781, 169.70624, 201, 161.35802, 201)
+
+[node name="@Polygon2D@87" type="Polygon2D" parent="Livros" unique_id=1145502393]
+color = Color(0.3, 0.6, 0.33185264, 1)
+polygon = PackedVector2Array(170.70624, 168.96762, 177.84181, 168.96762, 177.84181, 201, 170.70624, 201)
+
+[node name="@Polygon2D@88" type="Polygon2D" parent="Livros" unique_id=1886136744]
+color = Color(0.6, 0.3, 0.34364176, 1)
+polygon = PackedVector2Array(178.84181, 174.48653, 187.22343, 174.48653, 187.22343, 201, 178.84181, 201)
+
+[node name="@Polygon2D@89" type="Polygon2D" parent="Livros" unique_id=1061023521]
+color = Color(0.3, 0.3304157, 0.6, 1)
+polygon = PackedVector2Array(188.22343, 172.73354, 196.75073, 172.73354, 196.75073, 201, 188.22343, 201)
+
+[node name="@Polygon2D@90" type="Polygon2D" parent="Livros" unique_id=2115497968]
+color = Color(0.5391847, 0.3, 0.6, 1)
+polygon = PackedVector2Array(197.75073, 168.04901, 210.98369, 168.04901, 210.98369, 201, 197.75073, 201)
+
+[node name="@Polygon2D@91" type="Polygon2D" parent="Livros" unique_id=752943160]
+color = Color(0.3, 0.6, 0.33735368, 1)
+polygon = PackedVector2Array(211.98369, 173.83559, 225.83327, 173.83559, 225.83327, 201, 211.98369, 201)
+
+[node name="@Polygon2D@92" type="Polygon2D" parent="Livros" unique_id=1585374990]
+color = Color(0.3, 0.52329, 0.6, 1)
+polygon = PackedVector2Array(226.83327, 170.92384, 235.36859, 170.92384, 235.36859, 201, 226.83327, 201)
+
+[node name="@Polygon2D@93" type="Polygon2D" parent="Livros" unique_id=2060303059]
+color = Color(0.5003216, 0.6, 0.3, 1)
+polygon = PackedVector2Array(236.36859, 172.87775, 246.18887, 172.87775, 246.18887, 201, 236.36859, 201)
+
+[node name="@Polygon2D@94" type="Polygon2D" parent="Livros" unique_id=1260647636]
+color = Color(0.22, 0.13, 0.07, 1)
+polygon = PackedVector2Array(36, 201, 254, 201, 254, 205, 36, 205)
+
+[node name="Relogio" type="Polygon2D" parent="." unique_id=155040761]
+polygon = PackedVector2Array(386, 80, 382.51666, 93, 373, 102.51666, 360, 106, 347, 102.51666, 337.48334, 93, 334, 80, 337.48334, 67, 347, 57.483337, 360, 54, 373, 57.483337, 382.51666, 67)
+script = ExtResource("4_6tljs")
+data = SubResource("Resource_6y286")
+walk_point = Vector2(360, 228)
+
+[node name="@Polygon2D@95" type="Polygon2D" parent="Relogio" unique_id=552935678]
+color = Color(0.4, 0.25, 0.1, 1)
+polygon = PackedVector2Array(388, 80, 386.62958, 88.65247, 382.65247, 96.457985, 376.45798, 102.65247, 368.65247, 106.629585, 360, 108, 351.34753, 106.629585, 343.54202, 102.65247, 337.34753, 96.457985, 333.37042, 88.65247, 332, 80, 333.37042, 71.34753, 337.34753, 63.542015, 343.54202, 57.347527, 351.34753, 53.370415, 360, 52, 368.65247, 53.370415, 376.45798, 57.347527, 382.65247, 63.542015, 386.62958, 71.34753)
+
+[node name="@Polygon2D@96" type="Polygon2D" parent="Relogio" unique_id=1601549590]
+color = Color(0.95, 0.93, 0.85, 1)
+polygon = PackedVector2Array(383, 80, 381.8743, 87.10739, 378.6074, 93.51906, 373.51907, 98.60739, 367.1074, 101.8743, 360, 103, 352.8926, 101.8743, 346.48093, 98.60739, 341.3926, 93.51906, 338.1257, 87.10739, 337, 80, 338.1257, 72.89261, 341.3926, 66.48094, 346.48093, 61.39261, 352.8926, 58.1257, 360, 57, 367.1074, 58.1257, 373.51907, 61.39261, 378.6074, 66.48094, 381.8743, 72.89261)
+
+[node name="@Polygon2D@97" type="Polygon2D" parent="Relogio" unique_id=448494535]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(363.439, 77.605034, 348.40503, 83.13161, 348.70575, 84.08533, 364.19077, 79.98933)
+
+[node name="@Polygon2D@98" type="Polygon2D" parent="Relogio" unique_id=743359507]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(357.3505, 76.9109, 368.7402, 95.73846, 369.2598, 95.43845, 358.6495, 76.1609)
+
+[node name="Vaso" type="Polygon2D" parent="." unique_id=344167131]
+polygon = PackedVector2Array(470, 150, 486, 150, 484, 158, 496, 172, 498, 190, 490, 204, 466, 204, 458, 190, 460, 172, 472, 158)
+script = ExtResource("4_6tljs")
+data = SubResource("Resource_t1cpl")
+walk_point = Vector2(478, 262)
+
+[node name="@Polygon2D@99" type="Polygon2D" parent="Vaso" unique_id=1302334352]
+color = Color(0.25, 0.4, 0.75, 1)
+polygon = PackedVector2Array(470, 150, 486, 150, 484, 158, 496, 172, 498, 190, 490, 204, 466, 204, 458, 190, 460, 172, 472, 158)
+
+[node name="@Polygon2D@100" type="Polygon2D" parent="Vaso" unique_id=1360396822]
+color = Color(0.9, 0.8, 0.4, 1)
+polygon = PackedVector2Array(462, 176, 494, 176, 494, 181, 462, 181)
+
+[node name="SaidaEscritório" type="Polygon2D" parent="." unique_id=1075305691]
+polygon = PackedVector2Array(600, 228, 634, 228, 634, 272, 600, 272)
+script = ExtResource("4_6tljs")
+data = SubResource("Resource_fdsuf")
+walk_point = Vector2(603, 262)
+
+[node name="@Polygon2D@101" type="Polygon2D" parent="SaidaEscritório" unique_id=860798398]
+color = Color(1, 0.9, 0.5, 0.8)
+polygon = PackedVector2Array(607, 244, 619, 244, 619, 237, 631, 250, 619, 263, 619, 256, 607, 256)

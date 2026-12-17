@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Script" path="res://towers/tower_data.gd" id="1_etbgv"]
+
+[resource]
+script = ExtResource("1_etbgv")
+id = "laser"
+display_name = "Laser"
+description = "Raio contínuo que queima."
+kind = 3
+cost = 140
+upgrade_costs = Array[int]([110, 180])
+damage = 24.0
+attack_range = 140.0
+damage_type = 3
+turn_speed = 300.0
+burn_dps = 6.0
+burn_time = 2.5
+color = Color(1, 0.35, 0.85, 1)

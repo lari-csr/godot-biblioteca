@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PuzzleInfo" format=3]
+
+[ext_resource type="Script" path="res://common/level/puzzle_level.gd" id="1_lqxbn"]
+[ext_resource type="PackedScene" path="res://sliding/sliding.tscn" id="2_beoyr"]
+[ext_resource type="Script" path="res://common/level/puzzle_info.gd" id="3_wdt1n"]
+
+[resource]
+script = ExtResource("3_wdt1n")
+id = "sliding"
+title = "Deslizar"
+description = "Deslize as peças até ordenar a imagem ou os números."
+color = Color(0.45, 0.75, 0.95, 1)
+scene = ExtResource("2_beoyr")
+levels_file = "res://sliding/levels.txt"

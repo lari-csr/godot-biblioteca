@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_r8aqj"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="2_i4aq5"]
+
+[resource]
+script = ExtResource("2_i4aq5")
+id = &"raposa"
+display_name = "Raposa de fogo"
+cost = 0
+type = 3
+art_icon = 15
+art_color = Color(0.95, 0.5, 0.15, 1)
+stats = Dictionary[String, int]({
+"Defesa": 3,
+"Força": 4,
+"Magia": 6,
+"Velocidade": 9
+})

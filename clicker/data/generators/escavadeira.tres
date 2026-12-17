@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GeneratorData" format=3]
+
+[ext_resource type="Script" path="res://economy/generator_data.gd" id="1_654ja"]
+
+[resource]
+script = ExtResource("1_654ja")
+id = &"escavadeira"
+display_name = "Escavadeira"
+description = "Move montanhas inteiras."
+color = Color(1, 0.55, 0.2, 1)
+icon_sides = 6
+base_cost = 300000.0
+base_production = 700.0

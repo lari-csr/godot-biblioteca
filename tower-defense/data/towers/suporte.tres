@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Script" path="res://towers/tower_data.gd" id="1_ldd18"]
+
+[resource]
+script = ExtResource("1_ldd18")
+id = "suporte"
+display_name = "Suporte"
+description = "Não ataca. Dá dano e velocidade às torres no alcance."
+kind = 4
+cost = 120
+upgrade_costs = Array[int]([100, 160])
+damage = 0.0
+attack_range = 100.0
+support_damage = 0.25
+support_rate = 0.15
+color = Color(1, 0.85, 0.3, 1)

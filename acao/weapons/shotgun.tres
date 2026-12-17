@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="1_ekq0h"]
+
+[resource]
+script = ExtResource("1_ekq0h")
+display_name = "Espingarda"
+damage = 8
+fire_interval = 0.7
+bullet_speed = 420.0
+bullets_per_shot = 7
+spread_degrees = 34.0
+random_spread_degrees = 6.0
+max_range = 230.0
+knockback = 70.0
+magazine = 6
+reload_time = 1.4
+color = Color(1, 0.6, 0.3, 1)
+bullet_radius = 2.0
+shake = 2.5
+recoil = 90.0
+sound = &"shot_heavy"

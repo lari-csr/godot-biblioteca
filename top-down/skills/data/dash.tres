@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1_0gitj"]
+
+[resource]
+script = ExtResource("1_0gitj")
+id = &"dash"
+display_name = "Investida"
+kind = 1
+cooldown = 4.0
+color = Color(0.55, 0.85, 1, 1)

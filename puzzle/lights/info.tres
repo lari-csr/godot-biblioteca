@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PuzzleInfo" format=3]
+
+[ext_resource type="Script" path="res://common/level/puzzle_level.gd" id="1_acvtg"]
+[ext_resource type="PackedScene" path="res://lights/lights.tscn" id="2_j7wby"]
+[ext_resource type="Script" path="res://common/level/puzzle_info.gd" id="3_jomqa"]
+
+[resource]
+script = ExtResource("3_jomqa")
+id = "lights"
+title = "Luzes"
+description = "Clicar inverte a peça e as vizinhas. Apague todas."
+color = Color(1, 0.9, 0.4, 1)
+scene = ExtResource("2_j7wby")
+levels_file = "res://lights/levels.txt"

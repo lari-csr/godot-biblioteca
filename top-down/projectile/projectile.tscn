@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://projectile/projectile.gd" id="1_dr2av"]
+[ext_resource type="Script" path="res://hitbox/hitbox.gd" id="2_hrg8b"]
+[ext_resource type="Script" path="res://hitbox/hurtbox.gd" id="3_3dxjh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r8cug"]
+radius = 2.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8ybd4"]
+light_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t0ijw"]
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7tcwb"]
+radius = 5.0
+
+[node name="Projectile" type="Area2D" unique_id=698058549]
+collision_layer = 0
+script = ExtResource("1_dr2av")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1850696155]
+shape = SubResource("CircleShape2D_r8cug")
+
+[node name="Look" type="Node2D" parent="." unique_id=146909833]
+material = SubResource("CanvasItemMaterial_8ybd4")
+
+[node name="Glow" type="Polygon2D" parent="Look" unique_id=1683922742]
+use_parent_material = true
+color = Color(0.7, 0.4, 1, 0.5)
+polygon = PackedVector2Array(4.5, 0, 3.6405764, 2.6450336, 1.3905765, 4.279754, -1.3905765, 4.279754, -3.6405764, 2.6450336, -4.5, 5.5109107e-16, -3.6405764, -2.6450336, -1.3905765, -4.279754, 1.3905765, -4.279754, 3.6405764, -2.6450336)
+
+[node name="Core" type="Polygon2D" parent="Look" unique_id=334143480]
+use_parent_material = true
+color = Color(0.95, 0.85, 1, 1)
+polygon = PackedVector2Array(2.5, 0, 1.767767, 1.767767, 1.5308085e-16, 2.5, -1.767767, 1.767767, -2.5, 3.061617e-16, -1.767767, -1.767767, -4.592425e-16, -2.5, 1.767767, -1.767767)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1650514989 node_paths=PackedStringArray("origin")]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_hrg8b")
+knockback = 140.0
+origin = NodePath("..")
+
+[node name="Shape" type="CollisionShape2D" parent="Hitbox" unique_id=1314316680]
+shape = SubResource("CircleShape2D_t0ijw")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=23655486]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("3_3dxjh")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox" unique_id=1983570219]
+shape = SubResource("CircleShape2D_7tcwb")

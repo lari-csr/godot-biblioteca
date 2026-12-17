@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://crate/crate.gd" id="1_xwnab"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ncwnf"]
+size = Vector2(14, 14)
+
+[node name="Crate" type="CharacterBody2D" unique_id=1427107488]
+collision_layer = 8
+collision_mask = 13
+motion_mode = 1
+script = ExtResource("1_xwnab")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=96325477]
+shape = SubResource("RectangleShape2D_ncwnf")
+
+[node name="Side" type="Polygon2D" parent="." unique_id=1011581290]
+color = Color(0.525, 0.35999998, 0.21000001, 1)
+polygon = PackedVector2Array(-8, -4, 8, -4, 8, 8, -8, 8)
+
+[node name="Top" type="Polygon2D" parent="." unique_id=24377406]
+color = Color(0.7, 0.48, 0.28, 1)
+polygon = PackedVector2Array(-8, -10, 8, -10, 8, -2, -8, -2)
+
+[node name="Plank" type="Polygon2D" parent="." unique_id=1104488716]
+color = Color(0.45499998, 0.31199998, 0.182, 1)
+polygon = PackedVector2Array(-8, -6.5, 8, -6.5, 8, -5.5, -8, -5.5)
+
+[node name="Edge" type="Polygon2D" parent="." unique_id=1220139842]
+color = Color(0.35, 0.24, 0.14, 1)
+polygon = PackedVector2Array(-8, -2, 8, -2, 8, -1, -8, -1)
+
+[node name="BandL" type="Polygon2D" parent="." unique_id=1374626100]
+color = Color(0.385, 0.264, 0.154, 1)
+polygon = PackedVector2Array(-6, -2, -4.5, -2, -4.5, 8, -6, 8)
+
+[node name="BandR" type="Polygon2D" parent="." unique_id=296517764]
+color = Color(0.385, 0.264, 0.154, 1)
+polygon = PackedVector2Array(4.5, -2, 6, -2, 6, 8, 4.5, 8)

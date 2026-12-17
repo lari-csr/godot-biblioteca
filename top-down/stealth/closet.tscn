@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stealth/hiding_spot.gd" id="1_pp5yx"]
+[ext_resource type="Script" path="res://interactable/interactable.gd" id="2_pjhjt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lgga7"]
+size = Vector2(18, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6whcv"]
+size = Vector2(20, 14)
+
+[node name="Closet" type="Node2D" unique_id=704201632]
+script = ExtResource("1_pp5yx")
+kind = 1
+color = Color(0.55, 0.38, 0.25, 1)
+
+[node name="Wall" type="StaticBody2D" parent="." unique_id=1540712838]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Wall" unique_id=480398498]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_lgga7")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=1698804429]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_pjhjt")
+prompt_offset = Vector2(0, -38)
+
+[node name="Shape" type="CollisionShape2D" parent="Interactable" unique_id=680240886]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_6whcv")

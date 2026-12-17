@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1_ididv"]
+[ext_resource type="Resource" path="res://weapons/enemy_shot.tres" id="2_evk8e"]
+
+[resource]
+script = ExtResource("1_ididv")
+display_name = "Atirador"
+behavior = 1
+max_health = 30
+speed = 60.0
+radius = 7.5
+sides = 4
+color = Color(0.65, 0.4, 0.95, 1)
+preferred_distance = 150.0
+weapon = ExtResource("2_evk8e")
+coins_min = 2
+coins_max = 3
+powerup_chance = 0.08

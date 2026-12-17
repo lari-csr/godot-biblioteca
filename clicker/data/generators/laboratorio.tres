@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GeneratorData" format=3]
+
+[ext_resource type="Script" path="res://economy/generator_data.gd" id="1_ra8qx"]
+
+[resource]
+script = ExtResource("1_ra8qx")
+id = &"laboratorio"
+display_name = "Laboratório"
+description = "Cristais criados do nada."
+color = Color(0.7, 0.5, 1, 1)
+icon_sides = 8
+base_cost = 80000000.0
+base_production = 50000.0

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PuzzleInfo" format=3]
+
+[ext_resource type="Script" path="res://common/level/puzzle_level.gd" id="1_ihc4p"]
+[ext_resource type="PackedScene" path="res://sokoban/sokoban.tscn" id="2_wdseg"]
+[ext_resource type="Script" path="res://common/level/puzzle_info.gd" id="3_i2sbx"]
+
+[resource]
+script = ExtResource("3_i2sbx")
+id = "sokoban"
+title = "Caixas"
+description = "Empurre as caixas até os alvos. Não dá para puxar!"
+color = Color(0.8, 0.55, 0.3, 1)
+scene = ExtResource("2_wdseg")
+levels_file = "res://sokoban/levels.txt"

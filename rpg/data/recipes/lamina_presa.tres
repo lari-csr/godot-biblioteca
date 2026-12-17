@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://items/item_amount.gd" id="1_d4obw"]
+[ext_resource type="Resource" path="res://data/items/espada_ferro.tres" id="2_x5781"]
+[ext_resource type="Resource" path="res://data/items/presa.tres" id="3_6bltd"]
+[ext_resource type="Resource" path="res://data/items/lamina_presa.tres" id="4_spjcl"]
+[ext_resource type="Script" path="res://economy/recipe_data.gd" id="5_01ddr"]
+
+[sub_resource type="Resource" id="Resource_oojd4"]
+script = ExtResource("1_d4obw")
+item = ExtResource("2_x5781")
+
+[sub_resource type="Resource" id="Resource_i6vbp"]
+script = ExtResource("1_d4obw")
+item = ExtResource("3_6bltd")
+count = 3
+
+[resource]
+script = ExtResource("5_01ddr")
+result = ExtResource("4_spjcl")
+ingredients = Array[ExtResource("1_d4obw")]([SubResource("Resource_oojd4"), SubResource("Resource_i6vbp")])
+gold_cost = 30

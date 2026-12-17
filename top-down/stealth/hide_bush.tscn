@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stealth/hiding_spot.gd" id="1_yhf25"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mxtr2"]
+
+[node name="HideBush" type="Node2D" unique_id=986562577]
+script = ExtResource("1_yhf25")
+
+[node name="Cover" type="Area2D" parent="." unique_id=1245229787]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="Cover" unique_id=801177647]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_mxtr2")

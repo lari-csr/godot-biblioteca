@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_fua5s"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="2_ic0e2"]
+
+[resource]
+script = ExtResource("2_ic0e2")
+id = &"golem"
+display_name = "Golem de pedra"
+cost = 0
+type = 3
+art_icon = 1
+art_color = Color(0.55, 0.55, 0.5, 1)
+stats = Dictionary[String, int]({
+"Defesa": 10,
+"Força": 9,
+"Magia": 2,
+"Velocidade": 1
+})

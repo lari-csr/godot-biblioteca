@@ -1,0 +1,360 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://room/room.gd" id="1_nhswt"]
+[ext_resource type="Script" path="res://walk/walk_area.gd" id="2_scwmd"]
+[ext_resource type="Script" path="res://walk/walk_obstacle.gd" id="3_oppdn"]
+[ext_resource type="Script" path="res://hotspot/hotspot.gd" id="4_qekir"]
+[ext_resource type="Script" path="res://hotspot/item_use_data.gd" id="5_pbrq4"]
+[ext_resource type="Script" path="res://hotspot/action_data.gd" id="6_56mac"]
+[ext_resource type="Script" path="res://hotspot/object_data.gd" id="7_j0ss6"]
+[ext_resource type="Script" path="res://room/flag_toggle.gd" id="8_wc0vl"]
+[ext_resource type="Resource" path="res://demos/escape_room/items/chave.tres" id="9_rehed"]
+
+[sub_resource type="Resource" id="Resource_vcbj3"]
+script = ExtResource("7_j0ss6")
+display_name = "Pôster"
+description = "Um pôster de um farol à noite. Bonito, mas não ajuda."
+
+[sub_resource type="Resource" id="Resource_lijad"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray("porta_destrancada")
+unless_flags = PackedStringArray()
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+ending = "Você abriu a porta e escapou!
+
+Fim da demo."
+
+[sub_resource type="Resource" id="Resource_mdoq7"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+closeup = "res://demos/escape_room/closeups/cadeado.tscn"
+
+[sub_resource type="Resource" id="Resource_1nudi"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray("porta_destrancada")
+unless_flags = PackedStringArray()
+text = "A porta está destrancada!"
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_lxe48"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "A porta de saída. Um cadeado de 4 números trava a maçaneta."
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_vslw7"]
+script = ExtResource("7_j0ss6")
+display_name = "Porta de saída"
+verb = 2
+on_look = Array[ExtResource("6_56mac")]([SubResource("Resource_1nudi"), SubResource("Resource_lxe48")])
+on_interact = Array[ExtResource("6_56mac")]([SubResource("Resource_lijad"), SubResource("Resource_mdoq7")])
+
+[sub_resource type="Resource" id="Resource_yf6fx"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "A chave serviu! A gaveta abriu."
+set_flags = PackedStringArray("gaveta_aberta")
+clear_flags = PackedStringArray()
+consume_item = true
+closeup = "res://demos/escape_room/closeups/gaveta.tscn"
+
+[sub_resource type="Resource" id="Resource_qhswh"]
+script = ExtResource("5_pbrq4")
+item = ExtResource("9_rehed")
+action = SubResource("Resource_yf6fx")
+
+[sub_resource type="Resource" id="Resource_iu1hc"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray("gaveta_aberta")
+unless_flags = PackedStringArray()
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+closeup = "res://demos/escape_room/closeups/gaveta.tscn"
+
+[sub_resource type="Resource" id="Resource_3q2rb"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "Está trancada. Precisa de uma chave."
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_jl8k1"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray("gaveta_aberta")
+unless_flags = PackedStringArray()
+text = "A gaveta que abri com a chave."
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_pw4lk"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "Uma gaveta com fechadura pequena."
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_fryy5"]
+script = ExtResource("7_j0ss6")
+display_name = "Gaveta"
+verb = 2
+on_look = Array[ExtResource("6_56mac")]([SubResource("Resource_jl8k1"), SubResource("Resource_pw4lk")])
+on_interact = Array[ExtResource("6_56mac")]([SubResource("Resource_iu1hc"), SubResource("Resource_3q2rb")])
+item_uses = Array[ExtResource("5_pbrq4")]([SubResource("Resource_qhswh")])
+
+[sub_resource type="Resource" id="Resource_h7cgl"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray("porta_destrancada")
+unless_flags = PackedStringArray()
+text = "Miau! (A porta está aberta. Vamos!)"
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_yicnv"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray("chave_pega")
+text = "Miau. (O gato olha fixo para a biblioteca, à esquerda.)"
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_phxj5"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray("gaveta_aberta")
+text = "Miau! (O gato arranha a gaveta da mesa.)"
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_dgsxi"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray("bilhete_b_pego")
+text = "Miau... (O gato tem medo do canto escuro do depósito.)"
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_irayv"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray("relogio_visto")
+text = "Miau. (Ele mexe a orelha, como se ouvisse um tique-taque.)"
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_bcwn4"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "Miau! (O gato encara o cadeado da porta.)"
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+
+[sub_resource type="Resource" id="Resource_5p5ue"]
+script = ExtResource("7_j0ss6")
+display_name = "Gato"
+description = "Um gato cinza. Parece saber de tudo."
+verb = 3
+on_interact = Array[ExtResource("6_56mac")]([SubResource("Resource_h7cgl"), SubResource("Resource_yicnv"), SubResource("Resource_phxj5"), SubResource("Resource_dgsxi"), SubResource("Resource_irayv"), SubResource("Resource_bcwn4")])
+
+[sub_resource type="Resource" id="Resource_plo2a"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+go_to_room = "res://demos/escape_room/rooms/biblioteca.tscn"
+entry = "direita"
+
+[sub_resource type="Resource" id="Resource_qybar"]
+script = ExtResource("7_j0ss6")
+display_name = "Biblioteca"
+description = "Passagem para: Biblioteca."
+verb = 4
+on_interact = Array[ExtResource("6_56mac")]([SubResource("Resource_plo2a")])
+
+[sub_resource type="Resource" id="Resource_jfyb0"]
+script = ExtResource("6_56mac")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+set_flags = PackedStringArray()
+clear_flags = PackedStringArray()
+go_to_room = "res://demos/escape_room/rooms/deposito.tscn"
+entry = "esquerda"
+
+[sub_resource type="Resource" id="Resource_goppt"]
+script = ExtResource("7_j0ss6")
+display_name = "Depósito"
+description = "Passagem para: Depósito."
+verb = 4
+on_interact = Array[ExtResource("6_56mac")]([SubResource("Resource_jfyb0")])
+
+[node name="Escritório" type="Node2D" unique_id=768273430 node_paths=PackedStringArray("walk_area")]
+script = ExtResource("1_nhswt")
+room_name = "Escritório"
+walk_area = NodePath("WalkArea")
+far_y = 215.0
+near_y = 305.0
+far_scale = 0.72
+
+[node name="Fundo" type="Node2D" parent="." unique_id=1908388109]
+
+[node name="Parede" type="Polygon2D" parent="Fundo" unique_id=474803117]
+color = Color(0.22, 0.3, 0.32, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 212, 0, 212)
+
+[node name="Chao" type="Polygon2D" parent="Fundo" unique_id=980487199]
+color = Color(0.42, 0.3, 0.2, 1)
+polygon = PackedVector2Array(0, 205, 640, 205, 640, 312, 0, 312)
+
+[node name="Rodape" type="Polygon2D" parent="Fundo" unique_id=655129030]
+color = Color(0.132, 0.18, 0.192, 1)
+polygon = PackedVector2Array(0, 203, 640, 203, 640, 207, 0, 207)
+
+[node name="Tampo" type="Polygon2D" parent="Fundo" unique_id=1715479553]
+color = Color(0.5, 0.32, 0.18, 1)
+polygon = PackedVector2Array(80, 172, 244, 172, 244, 182, 80, 182)
+
+[node name="Mesa" type="Polygon2D" parent="Fundo" unique_id=934594754]
+color = Color(0.4, 0.25, 0.14, 1)
+polygon = PackedVector2Array(88, 182, 236, 182, 236, 240, 88, 240)
+
+[node name="Papel" type="Polygon2D" parent="Fundo" unique_id=397953569]
+color = Color(0.85, 0.85, 0.75, 1)
+polygon = PackedVector2Array(108, 150, 134, 150, 134, 172, 108, 172)
+
+[node name="WalkArea" type="Polygon2D" parent="." unique_id=1745101458]
+polygon = PackedVector2Array(14, 214, 626, 214, 636, 308, 4, 308)
+script = ExtResource("2_scwmd")
+
+[node name="Obstaculo1" type="Polygon2D" parent="WalkArea" unique_id=475116130]
+polygon = PackedVector2Array(84, 214, 240, 214, 240, 244, 84, 244)
+script = ExtResource("3_oppdn")
+
+[node name="Entries" type="Node2D" parent="." unique_id=177961752]
+
+[node name="inicio" type="Marker2D" parent="Entries" unique_id=226207125]
+position = Vector2(330, 280)
+
+[node name="esquerda" type="Marker2D" parent="Entries" unique_id=1564655927]
+position = Vector2(60, 272)
+
+[node name="direita" type="Marker2D" parent="Entries" unique_id=1239554048]
+position = Vector2(580, 272)
+
+[node name="Poster" type="Polygon2D" parent="." unique_id=1634509638]
+polygon = PackedVector2Array(420, 50, 484, 50, 484, 130, 420, 130)
+script = ExtResource("4_qekir")
+data = SubResource("Resource_vcbj3")
+
+[node name="@Polygon2D@2" type="Polygon2D" parent="Poster" unique_id=1812089474]
+color = Color(0.12, 0.15, 0.3, 1)
+polygon = PackedVector2Array(420, 50, 484, 50, 484, 130, 420, 130)
+
+[node name="@Polygon2D@3" type="Polygon2D" parent="Poster" unique_id=470644745]
+color = Color(0.9, 0.9, 0.9, 1)
+polygon = PackedVector2Array(448, 80, 456, 80, 456, 120, 448, 120)
+
+[node name="@Polygon2D@4" type="Polygon2D" parent="Poster" unique_id=465157701]
+color = Color(1, 0.95, 0.5, 0.6)
+polygon = PackedVector2Array(452, 82, 484, 70, 484, 94)
+
+[node name="Porta" type="Polygon2D" parent="." unique_id=869989498]
+polygon = PackedVector2Array(282, 92, 358, 92, 358, 208, 282, 208)
+script = ExtResource("4_qekir")
+data = SubResource("Resource_vslw7")
+walk_point = Vector2(320, 228)
+
+[node name="@Polygon2D@5" type="Polygon2D" parent="Porta" unique_id=1069579557]
+color = Color(0.25, 0.15, 0.08, 1)
+polygon = PackedVector2Array(278, 88, 362, 88, 362, 210, 278, 210)
+
+[node name="@Polygon2D@6" type="Polygon2D" parent="Porta" unique_id=2012851383]
+color = Color(0.55, 0.35, 0.2, 1)
+polygon = PackedVector2Array(282, 92, 358, 92, 358, 208, 282, 208)
+
+[node name="@Polygon2D@7" type="Polygon2D" parent="Porta" unique_id=1650552546]
+color = Color(0.95, 0.78, 0.25, 1)
+polygon = PackedVector2Array(350, 152, 348.82843, 154.82843, 346, 156, 343.17157, 154.82843, 342, 152, 343.17157, 149.17157, 346, 148, 348.82843, 149.17157)
+
+[node name="Cadeado" type="Node2D" parent="Porta" unique_id=1408413756]
+script = ExtResource("8_wc0vl")
+flag = "porta_destrancada"
+show_when_set = false
+
+[node name="@Polygon2D@8" type="Polygon2D" parent="Porta/Cadeado" unique_id=357878593]
+color = Color(0.76, 0.624, 0.2, 1)
+polygon = PackedVector2Array(338, 158, 354, 158, 354, 172, 338, 172)
+
+[node name="LuzVerde" type="Node2D" parent="Porta" unique_id=1684322130]
+script = ExtResource("8_wc0vl")
+flag = "porta_destrancada"
+
+[node name="@Polygon2D@9" type="Polygon2D" parent="Porta/LuzVerde" unique_id=381054676]
+color = Color(0.3, 1, 0.4, 1)
+polygon = PackedVector2Array(325, 80, 324.04507, 82.93893, 321.54507, 84.75528, 318.45493, 84.75528, 315.95493, 82.93893, 315, 80, 315.95493, 77.06107, 318.45493, 75.24472, 321.54507, 75.24472, 324.04507, 77.06107)
+
+[node name="Gaveta" type="Polygon2D" parent="." unique_id=14178393]
+polygon = PackedVector2Array(150, 196, 220, 196, 220, 218, 150, 218)
+script = ExtResource("4_qekir")
+data = SubResource("Resource_fryy5")
+walk_point = Vector2(185, 256)
+
+[node name="@Polygon2D@10" type="Polygon2D" parent="Gaveta" unique_id=2093934909]
+color = Color(0.5, 0.32, 0.18, 1)
+polygon = PackedVector2Array(150, 196, 220, 196, 220, 218, 150, 218)
+
+[node name="@Polygon2D@11" type="Polygon2D" parent="Gaveta" unique_id=1278086879]
+color = Color(0.95, 0.78, 0.25, 1)
+polygon = PackedVector2Array(180, 205, 190, 205, 190, 209, 180, 209)
+
+[node name="Gato" type="Polygon2D" parent="." unique_id=1825695931]
+polygon = PackedVector2Array(470, 270, 474, 240, 468, 222, 476, 228, 486, 228, 494, 222, 490, 240, 500, 270)
+script = ExtResource("4_qekir")
+data = SubResource("Resource_5p5ue")
+walk_point = Vector2(455, 280)
+
+[node name="@Polygon2D@12" type="Polygon2D" parent="Gato" unique_id=98953319]
+color = Color(0.5, 0.5, 0.55, 1)
+polygon = PackedVector2Array(470, 270, 474, 240, 468, 222, 476, 228, 486, 228, 494, 222, 490, 240, 500, 270)
+
+[node name="@Polygon2D@13" type="Polygon2D" parent="Gato" unique_id=1258729238]
+color = Color(0.45, 0.45, 0.5, 1)
+polygon = PackedVector2Array(498, 266, 520, 258, 522, 262, 500, 270)
+
+[node name="@Polygon2D@14" type="Polygon2D" parent="Gato" unique_id=1884920072]
+color = Color(0.9, 0.9, 0.3, 1)
+polygon = PackedVector2Array(480.6, 236, 479.8, 237.38564, 478.2, 237.38564, 477.4, 236, 478.2, 234.61436, 479.8, 234.61436)
+
+[node name="@Polygon2D@15" type="Polygon2D" parent="Gato" unique_id=1567605043]
+color = Color(0.9, 0.9, 0.3, 1)
+polygon = PackedVector2Array(487.6, 236, 486.8, 237.38564, 485.2, 237.38564, 484.4, 236, 485.2, 234.61436, 486.8, 234.61436)
+
+[node name="SaidaBiblioteca" type="Polygon2D" parent="." unique_id=1386127049]
+polygon = PackedVector2Array(6, 228, 40, 228, 40, 272, 6, 272)
+script = ExtResource("4_qekir")
+data = SubResource("Resource_qybar")
+walk_point = Vector2(37, 262)
+
+[node name="@Polygon2D@16" type="Polygon2D" parent="SaidaBiblioteca" unique_id=1533201302]
+color = Color(1, 0.9, 0.5, 0.8)
+polygon = PackedVector2Array(33, 244, 21, 244, 21, 237, 9, 250, 21, 263, 21, 256, 33, 256)
+
+[node name="SaidaDepósito" type="Polygon2D" parent="." unique_id=2037149049]
+polygon = PackedVector2Array(600, 228, 634, 228, 634, 272, 600, 272)
+script = ExtResource("4_qekir")
+data = SubResource("Resource_goppt")
+walk_point = Vector2(603, 262)
+
+[node name="@Polygon2D@17" type="Polygon2D" parent="SaidaDepósito" unique_id=1710146143]
+color = Color(1, 0.9, 0.5, 0.8)
+polygon = PackedVector2Array(607, 244, 619, 244, 619, 237, 631, 250, 619, 263, 619, 256, 607, 256)

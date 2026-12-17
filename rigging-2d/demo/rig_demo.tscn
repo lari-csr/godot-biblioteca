@@ -1,0 +1,331 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://characters/humanoid/humanoid.tscn" id="1_tlf8w"]
+[ext_resource type="Script" path="res://rig/rig_debug_view.gd" id="2_r3gvu"]
+[ext_resource type="Script" path="res://rig/rig_controller.gd" id="3_7muu6"]
+[ext_resource type="Script" path="res://demo/rig_demo_ui.gd" id="4_pqopw"]
+
+[node name="RigDemo" type="Node2D" unique_id=284859166]
+
+[node name="Scenery" type="Node2D" parent="." unique_id=1969349448]
+z_index = -10
+
+[node name="Background" type="ColorRect" parent="Scenery" unique_id=293287325]
+offset_left = -1000.0
+offset_top = -600.0
+offset_right = 2280.0
+offset_bottom = 1320.0
+color = Color(0.11, 0.12, 0.17, 1)
+
+[node name="Floor" type="ColorRect" parent="Scenery" unique_id=829471624]
+offset_left = -1000.0
+offset_top = 556.0
+offset_right = 2280.0
+offset_bottom = 1320.0
+color = Color(0.17, 0.19, 0.25, 1)
+
+[node name="FloorLine" type="ColorRect" parent="Scenery" unique_id=1309040472]
+offset_left = -1000.0
+offset_top = 556.0
+offset_right = 2280.0
+offset_bottom = 558.0
+color = Color(0.35, 0.38, 0.5, 1)
+
+[node name="Humanoid" parent="." unique_id=899224499 instance=ExtResource("1_tlf8w")]
+position = Vector2(450, 400)
+
+[node name="DebugView" type="Node2D" parent="." unique_id=791299126 node_paths=PackedStringArray("rig")]
+script = ExtResource("2_r3gvu")
+rig = NodePath("../Humanoid")
+
+[node name="Controller" type="Node" parent="." unique_id=243170331 node_paths=PackedStringArray("rig", "debug_view")]
+script = ExtResource("3_7muu6")
+rig = NodePath("../Humanoid")
+debug_view = NodePath("../DebugView")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=973924859]
+
+[node name="RigDemoUI" type="Control" parent="UI" unique_id=1666679552 node_paths=PackedStringArray("rig", "controller")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("4_pqopw")
+rig = NodePath("../../Humanoid")
+controller = NodePath("../../Controller")
+
+[node name="Panel" type="PanelContainer" parent="UI/RigDemoUI" unique_id=1151941125]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -380.0
+
+[node name="@ScrollContainer@4" type="ScrollContainer" parent="UI/RigDemoUI/Panel" unique_id=1148030492]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="@MarginContainer@5" type="MarginContainer" parent="UI/RigDemoUI/Panel/@ScrollContainer@4" unique_id=2113288656]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="@VBoxContainer@6" type="VBoxContainer" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5" unique_id=2128454713]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="@Label@7" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=1146910840]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Rig 2D"
+autowrap_mode = 3
+
+[node name="@Label@8" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=1024179871]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+text = "Skeleton2D + Bone2D + IK nativa"
+autowrap_mode = 3
+
+[node name="@HSeparator@9" type="HSeparator" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=1115491374]
+layout_mode = 2
+
+[node name="@Label@10" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=1496890103]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "Articulação"
+autowrap_mode = 3
+
+[node name="@VBoxContainer@11" type="VBoxContainer" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=144750833]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="JointSelect" type="OptionButton" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@11" unique_id=1064157055]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+
+[node name="@HBoxContainer@22" type="HBoxContainer" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@11" unique_id=1563336338]
+layout_mode = 2
+
+[node name="AngleSlider" type="HSlider" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@11/@HBoxContainer@22" unique_id=37617019]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+min_value = -180.0
+max_value = 180.0
+
+[node name="AngleValue" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@11/@HBoxContainer@22" unique_id=1568904762]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+text = "0°"
+horizontal_alignment = 2
+
+[node name="JointStatus" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@11" unique_id=796835966]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+autowrap_mode = 3
+
+[node name="ResetManual" type="Button" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@11" unique_id=2443251]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Zerar ajustes"
+
+[node name="@HSeparator@25" type="HSeparator" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=660205343]
+layout_mode = 2
+
+[node name="@Label@26" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=1879933362]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "Esqueleto"
+autowrap_mode = 3
+
+[node name="@VBoxContainer@27" type="VBoxContainer" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=2134297608]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ShowSkeleton" type="CheckButton" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@27" unique_id=1315688449]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Mostrar ossos (H)"
+
+[node name="@HSeparator@28" type="HSeparator" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=821990421]
+layout_mode = 2
+
+[node name="@Label@29" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=1028685167]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "IK"
+autowrap_mode = 3
+
+[node name="@VBoxContainer@30" type="VBoxContainer" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=1950122098]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="IKArms" type="CheckButton" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@30" unique_id=703764398]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "IK dos braços"
+
+[node name="IKLegs" type="CheckButton" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@30" unique_id=667552951]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "IK das pernas"
+
+[node name="IKStatus" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@30" unique_id=39266616]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+autowrap_mode = 3
+
+[node name="@HSeparator@32" type="HSeparator" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=800039468]
+layout_mode = 2
+
+[node name="@Label@33" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=2132339009]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "Poses"
+autowrap_mode = 3
+
+[node name="@VBoxContainer@34" type="VBoxContainer" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=1313660146]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PoseButtons" type="HFlowContainer" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@34" unique_id=1386274802]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="@HBoxContainer@35" type="HBoxContainer" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@34" unique_id=1563749999]
+layout_mode = 2
+
+[node name="@Label@36" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@34/@HBoxContainer@35" unique_id=1097295623]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+text = "Transição"
+
+[node name="TransitionSlider" type="HSlider" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@34/@HBoxContainer@35" unique_id=770631556]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+min_value = 0.05
+max_value = 1.5
+step = 0.05
+value = 0.05
+
+[node name="TransitionValue" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@34/@HBoxContainer@35" unique_id=1892347459]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+text = "0.4 s"
+horizontal_alignment = 2
+
+[node name="TransitionBar" type="ProgressBar" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@34" unique_id=1148017313]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+max_value = 1.0
+show_percentage = false
+
+[node name="PoseStatus" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@34" unique_id=1009900823]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+autowrap_mode = 3
+
+[node name="@HSeparator@39" type="HSeparator" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=419428114]
+layout_mode = 2
+
+[node name="@Label@40" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=523222138]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "Animações"
+autowrap_mode = 3
+
+[node name="@VBoxContainer@41" type="VBoxContainer" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=792939844]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MotionButtons" type="HFlowContainer" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@41" unique_id=1280386834]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="@HBoxContainer@42" type="HBoxContainer" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@41" unique_id=801039798]
+layout_mode = 2
+
+[node name="StopMotion" type="Button" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@41/@HBoxContainer@42" unique_id=1060930918]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Parar"
+
+[node name="RestartMotion" type="Button" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@41/@HBoxContainer@42" unique_id=1597225051]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Reiniciar"
+
+[node name="PauseMotion" type="Button" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@41/@HBoxContainer@42" unique_id=1894078198]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Pausar"
+
+[node name="MotionStatus" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@41" unique_id=1818519462]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+autowrap_mode = 3
+
+[node name="@HSeparator@44" type="HSeparator" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=608025329]
+layout_mode = 2
+
+[node name="@Label@45" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=1524633486]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "Teclas"
+autowrap_mode = 3
+
+[node name="@VBoxContainer@46" type="VBoxContainer" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6" unique_id=2118258728]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="@Label@47" type="Label" parent="UI/RigDemoUI/Panel/@ScrollContainer@4/@MarginContainer@5/@VBoxContainer@6/@VBoxContainer@46" unique_id=42477291]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+text = "Clique numa articulação: seleciona
+W/S ou ↑/↓: articulação anterior/próxima
+Q/E ou ←/→: girar a selecionada
+Arraste os alvos (cruz vermelha) com a IK ligada
+H: ossos   F11: tela cheia"
+autowrap_mode = 3

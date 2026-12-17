@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemy_shooter/enemy_shooter.gd" id="1_1nkjp"]
+[ext_resource type="PackedScene" path="res://projectile/projectile.tscn" id="2_gmno6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_weh7m"]
+size = Vector2(22, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gjr2q"]
+size = Vector2(24, 32)
+
+[node name="EnemyShooter" type="CharacterBody2D" unique_id=132671427]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_1nkjp")
+projectile_scene = ExtResource("2_gmno6")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1160424339]
+
+[node name="Base" type="Polygon2D" parent="Visual" unique_id=63312536]
+color = Color(0.35, 0.25, 0.45, 1)
+polygon = PackedVector2Array(-14, 0, -12, -6, 12, -6, 14, 0)
+
+[node name="Body" type="Polygon2D" parent="Visual" unique_id=1808968543]
+color = Color(0.6, 0.35, 0.8, 1)
+polygon = PackedVector2Array(-11, -6, -11, -22, -6, -28, 6, -28, 11, -22, 11, -6)
+
+[node name="Cannon" type="Polygon2D" parent="Visual" unique_id=1040766071]
+color = Color(0.3, 0.25, 0.35, 1)
+polygon = PackedVector2Array(-22, -20, -22, -14, -6, -14, -6, -20)
+
+[node name="Eye" type="Polygon2D" parent="Visual" unique_id=2144658044]
+color = Color(1, 0.9, 0.3, 1)
+polygon = PackedVector2Array(-4, -24, 2, -24, 2, -19, -4, -19)
+
+[node name="Muzzle" type="Marker2D" parent="Visual" unique_id=1102776820]
+position = Vector2(-24, -17)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1229763977]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_weh7m")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=561689516]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1448477495]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_gjr2q")

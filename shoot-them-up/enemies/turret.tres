@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyShipData" format=3]
+
+[ext_resource type="Script" path="res://patterns/bullet_pattern.gd" id="1_uqu6m"]
+[ext_resource type="Resource" path="res://patterns/aimed_triple.tres" id="2_mjfu2"]
+[ext_resource type="Script" path="res://enemies/enemy_ship_data.gd" id="3_2bcl4"]
+
+[resource]
+script = ExtResource("3_2bcl4")
+name = "Torreta"
+behavior = 2
+hp = 10
+score = 300
+color = Color(0.45, 0.45, 0.5, 1)
+sides = 8
+hit_radius = 10.0
+contact_kills = false
+patterns = Array[ExtResource("1_uqu6m")]([ExtResource("2_mjfu2")])
+fire_until = 0.8

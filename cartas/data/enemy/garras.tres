@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_7a54f"]
+[ext_resource type="Script" path="res://effects/damage_effect.gd" id="2_me0fy"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="3_ifrea"]
+
+[sub_resource type="Resource" id="Resource_xl8t4"]
+script = ExtResource("2_me0fy")
+amount = 4
+
+[sub_resource type="Resource" id="Resource_lk4bm"]
+script = ExtResource("2_me0fy")
+amount = 4
+
+[resource]
+script = ExtResource("3_ifrea")
+id = &"garras"
+display_name = "Garras"
+cost = 0
+target = 1
+art_icon = 8
+art_color = Color(0.5, 0.3, 0.6, 1)
+effects = Array[ExtResource("1_7a54f")]([SubResource("Resource_xl8t4"), SubResource("Resource_lk4bm")])

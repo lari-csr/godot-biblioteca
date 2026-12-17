@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://memory/card_data.gd" id="1_h44t7"]
+
+[resource]
+script = ExtResource("1_h44t7")
+display_name = "losango"
+color = Color(0.95, 0.8, 0.25, 1)
+sides = 4

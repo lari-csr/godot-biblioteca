@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_t44q3"]
+[ext_resource type="Script" path="res://effects/draw_effect.gd" id="2_dbbae"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="3_rrb5x"]
+
+[sub_resource type="Resource" id="Resource_7uiao"]
+script = ExtResource("2_dbbae")
+amount = 2
+
+[resource]
+script = ExtResource("3_rrb5x")
+id = &"pensar"
+display_name = "Pensar rápido"
+cost = 0
+type = 1
+art_icon = 3
+art_color = Color(0.6, 0.7, 0.95, 1)
+effects = Array[ExtResource("1_t44q3")]([SubResource("Resource_7uiao")])

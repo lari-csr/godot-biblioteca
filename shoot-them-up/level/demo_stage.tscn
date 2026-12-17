@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://level/demo_stage.gd" id="1_ob305"]
+[ext_resource type="Script" path="res://playfield/playfield.gd" id="2_b1u12"]
+[ext_resource type="Script" path="res://scroll/scroll_layer.gd" id="3_vpqqu"]
+[ext_resource type="Script" path="res://bullets/shot_pool.gd" id="4_3lbs1"]
+[ext_resource type="PackedScene" path="res://ship/ship.tscn" id="5_it72v"]
+[ext_resource type="Script" path="res://fx/explosions.gd" id="6_6w85d"]
+[ext_resource type="Script" path="res://level/hitbox_overlay.gd" id="7_fi0qo"]
+[ext_resource type="Script" path="res://stage/stage_director.gd" id="8_h1xa7"]
+[ext_resource type="Resource" path="res://stage/demo_stage_script.tres" id="9_ob4v2"]
+[ext_resource type="PackedScene" path="res://enemies/enemy_ship.tscn" id="10_73sia"]
+[ext_resource type="Script" path="res://score/score_board.gd" id="11_r3vhx"]
+[ext_resource type="Script" path="res://fx/screen_shaker.gd" id="12_l3k3o"]
+[ext_resource type="Script" path="res://fx/slow_motion.gd" id="13_vtumf"]
+[ext_resource type="Script" path="res://level/shmup_hud.gd" id="14_s1rxl"]
+[ext_resource type="Script" path="res://level/result_screen.gd" id="15_vgsr1"]
+
+[node name="DemoStage" type="Node2D" unique_id=1081647662]
+script = ExtResource("1_ob305")
+
+[node name="Playfield" type="Node2D" parent="." unique_id=1682816536]
+script = ExtResource("2_b1u12")
+
+[node name="FarStars" type="Node2D" parent="Playfield" unique_id=850440360]
+script = ExtResource("3_vpqqu")
+speed = 10.0
+color = Color(0.5, 0.55, 0.8, 1)
+density = 50
+
+[node name="Nebula" type="Node2D" parent="Playfield" unique_id=1322117202]
+script = ExtResource("3_vpqqu")
+kind = 1
+speed = 18.0
+color = Color(0.45, 0.25, 0.6, 1)
+density = 6
+seed_value = 2
+
+[node name="Stars" type="Node2D" parent="Playfield" unique_id=685575897]
+script = ExtResource("3_vpqqu")
+color = Color(0.8, 0.85, 1, 1)
+density = 30
+seed_value = 3
+
+[node name="Hull" type="Node2D" parent="Playfield" unique_id=2142541608]
+script = ExtResource("3_vpqqu")
+kind = 2
+speed = 45.0
+color = Color(0.13, 0.14, 0.2, 1)
+density = 7
+seed_value = 4
+
+[node name="Streaks" type="Node2D" parent="Playfield" unique_id=1036263461]
+script = ExtResource("3_vpqqu")
+kind = 3
+speed = 160.0
+color = Color(0.6, 0.7, 1, 1)
+density = 10
+seed_value = 5
+
+[node name="Paths" type="Node2D" parent="Playfield" unique_id=1681236495]
+
+[node name="Items" type="Node2D" parent="Playfield" unique_id=1244709448]
+
+[node name="Enemies" type="Node2D" parent="Playfield" unique_id=1321437589]
+
+[node name="Bosses" type="Node2D" parent="Playfield" unique_id=1293501648]
+
+[node name="PlayerShots" type="Node2D" parent="Playfield" unique_id=753606125]
+script = ExtResource("4_3lbs1")
+capacity = 400
+target_group = &"shmup_enemy"
+graze_enabled = false
+
+[node name="Ship" parent="Playfield" unique_id=2071040643 node_paths=PackedStringArray("pool") instance=ExtResource("5_it72v")]
+pool = NodePath("../PlayerShots")
+
+[node name="Explosions" type="Node2D" parent="Playfield" unique_id=645695253]
+script = ExtResource("6_6w85d")
+
+[node name="EnemyShots" type="Node2D" parent="Playfield" unique_id=519943478]
+script = ExtResource("4_3lbs1")
+
+[node name="HitboxOverlay" type="Node2D" parent="Playfield" unique_id=1683518372]
+script = ExtResource("7_fi0qo")
+
+[node name="Director" type="Node" parent="." unique_id=923912440 node_paths=PackedStringArray("playfield", "enemies_parent", "paths_parent", "pool", "target")]
+script = ExtResource("8_h1xa7")
+stage = ExtResource("9_ob4v2")
+playfield = NodePath("../Playfield")
+enemy_scene = ExtResource("10_73sia")
+enemies_parent = NodePath("../Playfield/Enemies")
+paths_parent = NodePath("../Playfield/Paths")
+pool = NodePath("../Playfield/EnemyShots")
+target = NodePath("../Playfield/Ship")
+
+[node name="Score" type="Node" parent="." unique_id=899265553]
+script = ExtResource("11_r3vhx")
+
+[node name="Shaker" type="Node" parent="." unique_id=1358969746 node_paths=PackedStringArray("target")]
+script = ExtResource("12_l3k3o")
+target = NodePath("../Playfield")
+
+[node name="SlowMotion" type="Node" parent="." unique_id=21993375]
+script = ExtResource("13_vtumf")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1092011933]
+
+[node name="Hud" type="Control" parent="UI" unique_id=67019917 node_paths=PackedStringArray("playfield", "ship", "score", "director")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("14_s1rxl")
+playfield = NodePath("../../Playfield")
+ship = NodePath("../../Playfield/Ship")
+score = NodePath("../../Score")
+director = NodePath("../../Director")
+
+[node name="Result" type="Control" parent="UI" unique_id=1351241078]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("15_vgsr1")

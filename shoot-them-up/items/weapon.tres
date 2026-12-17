@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PowerItemData" format=3]
+
+[ext_resource type="Script" path="res://items/power_item_data.gd" id="1_dmfmx"]
+[ext_resource type="Script" path="res://weapons/ship_weapon.gd" id="2_3t7xg"]
+[ext_resource type="Resource" path="res://weapons/spread.tres" id="3_eoqy7"]
+[ext_resource type="Resource" path="res://weapons/laser.tres" id="4_8emck"]
+[ext_resource type="Resource" path="res://weapons/missile.tres" id="5_jqx7q"]
+
+[resource]
+script = ExtResource("1_dmfmx")
+kind = 1
+letter = "W"
+color = Color(0.5, 0.6, 1, 1)
+weapons = Array[ExtResource("2_3t7xg")]([ExtResource("3_eoqy7"), ExtResource("4_8emck"), ExtResource("5_jqx7q")])

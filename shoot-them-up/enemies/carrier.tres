@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyShipData" format=3]
+
+[ext_resource type="Resource" path="res://items/power.tres" id="1_eixex"]
+[ext_resource type="Script" path="res://patterns/bullet_pattern.gd" id="2_ggxea"]
+[ext_resource type="Resource" path="res://patterns/straight_double.tres" id="3_33kxe"]
+[ext_resource type="Script" path="res://enemies/enemy_ship_data.gd" id="4_yb4tx"]
+
+[resource]
+script = ExtResource("4_yb4tx")
+name = "Solta item"
+hp = 12
+score = 400
+speed = 55.0
+color = Color(0.6, 0.55, 0.3, 1)
+sides = 4
+size = 14.0
+hit_radius = 13.0
+patterns = Array[ExtResource("2_ggxea")]([ExtResource("3_33kxe")])
+drop = ExtResource("1_eixex")

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MemoryLevel" format=3]
+
+[ext_resource type="Script" path="res://memory/card_data.gd" id="1_pvsg7"]
+[ext_resource type="Resource" path="res://memory/cards/circulo.tres" id="2_tyoa2"]
+[ext_resource type="Resource" path="res://memory/cards/triangulo.tres" id="3_u5tn1"]
+[ext_resource type="Resource" path="res://memory/cards/quadrado.tres" id="4_8ocd6"]
+[ext_resource type="Script" path="res://memory/memory_level.gd" id="5_iplyr"]
+
+[resource]
+script = ExtResource("5_iplyr")
+columns = 3
+rows = 2
+cards = Array[ExtResource("1_pvsg7")]([ExtResource("2_tyoa2"), ExtResource("3_u5tn1"), ExtResource("4_8ocd6")])
+peek_time = 1.0
+title = "Três pares"
+map = PackedStringArray()
+hint_text = "Lembre onde cada carta apareceu."
+three_star_moves = 4
+two_star_moves = 6

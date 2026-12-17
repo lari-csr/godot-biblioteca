@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="1_ejive"]
+
+[resource]
+script = ExtResource("1_ejive")
+display_name = "Metralhadora"
+damage = 6
+fire_interval = 0.07
+bullet_speed = 520.0
+random_spread_degrees = 9.0
+max_range = 380.0
+knockback = 35.0
+magazine = 40
+reload_time = 1.6
+color = Color(0.6, 1, 0.6, 1)
+bullet_radius = 2.0
+shake = 0.5
+recoil = 6.0
+sound_pitch = 1.3

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_ryj04"]
+
+[resource]
+script = ExtResource("1_ryj04")
+id = &"antidoto"
+display_name = "Antídoto"
+description = "Cura veneno, queimadura e lentidão."
+type = 1
+icon = 5
+color = Color(0.4, 0.85, 0.5, 1)
+price = 12
+cures_debuffs = true

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://inventory/item_data.gd" id="1_kpirh"]
+
+[resource]
+script = ExtResource("1_kpirh")
+id = &"chave"
+display_name = "Chave pequena"
+description = "Uma chave pequena e dourada."
+icon_polygons = Array[PackedVector2Array]([PackedVector2Array(-0.17000002, 0, -0.24257356, 0.2233584, -0.43257356, 0.36140147, -0.66742647, 0.36140147, -0.85742646, 0.2233584, -0.93, 4.653658e-17, -0.85742646, -0.2233584, -0.66742647, -0.36140147, -0.43257356, -0.36140147, -0.24257356, -0.2233584), PackedVector2Array(-0.25, -0.1, 0.85, -0.1, 0.85, 0.1, -0.25, 0.1), PackedVector2Array(0.5, 0.1, 0.62, 0.1, 0.62, 0.35, 0.5, 0.35), PackedVector2Array(0.7, 0.1, 0.82, 0.1, 0.82, 0.45, 0.7, 0.45)])
+icon_colors = PackedColorArray(0.95, 0.78, 0.25, 1)

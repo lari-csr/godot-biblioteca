@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BonusKind" format=3]
+
+[ext_resource type="Script" path="res://events/bonus_kind.gd" id="1_34df3"]
+
+[resource]
+script = ExtResource("1_34df3")
+id = &"sorte"
+title = "Sorte grande"
+color = Color(0.6, 1, 0.5, 1)
+weight = 2.0
+duration = 0.0
+instant_seconds = 600.0

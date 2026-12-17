@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://inventory/item_data.gd" id="1_co227"]
+
+[resource]
+script = ExtResource("1_co227")
+id = &"bilhete_b"
+display_name = "Outra metade"
+description = "A outra metade: \"...em que o relógio parou.\""
+icon_polygons = Array[PackedVector2Array]([PackedVector2Array(-0.1, -0.6, 0.8, -0.6, 0.8, 0.6, -0.1, 0.6, 0.05, 0.3, -0.15, 0, 0, -0.3), PackedVector2Array(0.1, -0.35, 0.65, -0.35, 0.65, -0.27, 0.1, -0.27), PackedVector2Array(0.1, -0.05, 0.7, -0.05, 0.7, 0.03, 0.1, 0.03), PackedVector2Array(0.1, 0.25, 0.5, 0.25, 0.5, 0.33, 0.1, 0.33)])
+icon_colors = PackedColorArray(0.95, 0.92, 0.8, 1, 0.3, 0.3, 0.4, 1)

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_x6dh0"]
+friction = 0.6
+bounce = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4n0i8"]
+albedo_color = Color(0.3, 0.6, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ly2ce"]
+material = SubResource("StandardMaterial3D_4n0i8")
+radius = 0.3
+height = 0.6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wftxs"]
+radius = 0.3
+
+[node name="Ball" type="RigidBody3D" unique_id=1534864784 groups=["carregavel"]]
+collision_layer = 8
+collision_mask = 15
+mass = 1.5
+physics_material_override = SubResource("PhysicsMaterial_x6dh0")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=259211935]
+mesh = SubResource("SphereMesh_ly2ce")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1551448460]
+shape = SubResource("SphereShape3D_wftxs")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AchievementData" format=3]
+
+[ext_resource type="Script" path="res://achievements/achievement_data.gd" id="1_1nso0"]
+
+[resource]
+script = ExtResource("1_1nso0")
+id = &"gens100"
+display_name = "Empresa de mineração"
+description = "Tenha 100 geradores"
+kind = 4
+value = 100.0

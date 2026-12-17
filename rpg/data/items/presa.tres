@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_5jt2n"]
+
+[resource]
+script = ExtResource("1_5jt2n")
+id = &"presa"
+display_name = "Presa"
+description = "Afiada."
+icon = 9
+color = Color(0.95, 0.92, 0.8, 1)
+price = 8

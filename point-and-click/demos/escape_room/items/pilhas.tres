@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://inventory/item_data.gd" id="1_fpngo"]
+
+[resource]
+script = ExtResource("1_fpngo")
+id = &"pilhas"
+display_name = "Pilhas"
+description = "Duas pilhas novas."
+icon_polygons = Array[PackedVector2Array]([PackedVector2Array(-0.7, -0.35, -0.15, -0.35, -0.15, 0.55, -0.7, 0.55), PackedVector2Array(-0.55, -0.48, -0.3, -0.48, -0.3, -0.35, -0.55, -0.35), PackedVector2Array(0.15, -0.35, 0.7, -0.35, 0.7, 0.55, 0.15, 0.55), PackedVector2Array(0.3, -0.48, 0.55, -0.48, 0.55, -0.35, 0.3, -0.35)])
+icon_colors = PackedColorArray(0.2, 0.6, 0.3, 1, 0.8, 0.8, 0.8, 1, 0.2, 0.6, 0.3, 1, 0.8, 0.8, 0.8, 1)

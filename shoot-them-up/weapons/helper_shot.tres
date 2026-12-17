@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ShipWeapon" format=3]
+
+[ext_resource type="Script" path="res://weapons/ship_weapon.gd" id="1_o5uof"]
+
+[resource]
+script = ExtResource("1_o5uof")
+name = "Ajudante"
+letter = "-"
+color = Color(0.6, 1, 0.8, 1)
+interval = 0.12
+shots_per_level = Array[int]([1])
+spread_per_level = Array[float]([0.0])
+spacing_per_level = Array[float]([0.0])
+speed = 480.0

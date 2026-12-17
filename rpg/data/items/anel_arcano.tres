@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_hrncq"]
+
+[resource]
+script = ExtResource("1_hrncq")
+id = &"anel_arcano"
+display_name = "Anel arcano"
+description = "Brilha no escuro."
+type = 2
+slot = 4
+rarity = 2
+icon = 3
+color = Color(0.7, 0.45, 1, 1)
+price = 550
+stackable = false
+stat_ranges = Dictionary[StringName, Vector2]({
+&"forca": Vector2(2, 4),
+&"mana": Vector2(15, 25)
+})

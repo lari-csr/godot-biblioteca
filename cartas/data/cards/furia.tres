@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_aleh1"]
+[ext_resource type="Script" path="res://effects/damage_effect.gd" id="2_oxeg3"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="3_2b6a5"]
+
+[sub_resource type="Resource" id="Resource_4vvm4"]
+script = ExtResource("2_oxeg3")
+amount = 20
+
+[resource]
+script = ExtResource("3_2b6a5")
+id = &"furia"
+display_name = "Fúria"
+cost = 3
+target = 1
+art_icon = 5
+art_color = Color(0.9, 0.15, 0.1, 1)
+effects = Array[ExtResource("1_aleh1")]([SubResource("Resource_4vvm4")])

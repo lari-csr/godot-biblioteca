@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://menu/main_menu.gd" id="1"]
+[ext_resource type="Script" path="res://common/level/puzzle_info.gd" id="2"]
+[ext_resource type="Resource" path="res://memory/info.tres" id="p0"]
+[ext_resource type="Resource" path="res://sequence/info.tres" id="p1"]
+[ext_resource type="Resource" path="res://lights/info.tres" id="p2"]
+[ext_resource type="Resource" path="res://sokoban/info.tres" id="p3"]
+[ext_resource type="Resource" path="res://sliding/info.tres" id="p4"]
+[ext_resource type="Resource" path="res://pipes/info.tres" id="p5"]
+[ext_resource type="Resource" path="res://match3/info.tres" id="p6"]
+[ext_resource type="Resource" path="res://jigsaw/info.tres" id="p7"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+puzzles = Array[ExtResource("2")]([ExtResource("p0"), ExtResource("p1"), ExtResource("p2"), ExtResource("p3"), ExtResource("p4"), ExtResource("p5"), ExtResource("p6"), ExtResource("p7")])

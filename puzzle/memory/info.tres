@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PuzzleInfo" format=3]
+
+[ext_resource type="Script" path="res://common/level/puzzle_level.gd" id="1_ud2ou"]
+[ext_resource type="Resource" path="res://memory/levels/1.tres" id="2_8f1qa"]
+[ext_resource type="Resource" path="res://memory/levels/2.tres" id="3_2vims"]
+[ext_resource type="Resource" path="res://memory/levels/3.tres" id="4_th20i"]
+[ext_resource type="Resource" path="res://memory/levels/4.tres" id="5_3qx26"]
+[ext_resource type="PackedScene" path="res://memory/memory.tscn" id="6_j48xp"]
+[ext_resource type="Script" path="res://common/level/puzzle_info.gd" id="7_llts5"]
+
+[resource]
+script = ExtResource("7_llts5")
+id = "memory"
+title = "Memória"
+description = "Vire duas cartas por vez e ache os pares."
+color = Color(0.95, 0.45, 0.55, 1)
+scene = ExtResource("6_j48xp")
+levels = Array[ExtResource("1_ud2ou")]([ExtResource("2_8f1qa"), ExtResource("3_2vims"), ExtResource("4_th20i"), ExtResource("5_3qx26")])

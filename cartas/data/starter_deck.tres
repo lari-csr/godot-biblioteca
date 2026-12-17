@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DeckData" format=3]
+
+[ext_resource type="Script" path="res://card/card_data.gd" id="1_bwqee"]
+[ext_resource type="Resource" path="res://data/cards/golpe.tres" id="2_cm65u"]
+[ext_resource type="Resource" path="res://data/cards/defender.tres" id="3_m4iwu"]
+[ext_resource type="Resource" path="res://data/cards/golpe_duplo.tres" id="4_klgos"]
+[ext_resource type="Resource" path="res://data/cards/bola_de_fogo.tres" id="5_yl3xx"]
+[ext_resource type="Resource" path="res://data/cards/pensar.tres" id="6_kor0l"]
+[ext_resource type="Resource" path="res://data/cards/curar.tres" id="7_r6e63"]
+[ext_resource type="Script" path="res://deck/deck_data.gd" id="8_omc0y"]
+
+[resource]
+script = ExtResource("8_omc0y")
+cards = Array[ExtResource("1_bwqee")]([ExtResource("2_cm65u"), ExtResource("2_cm65u"), ExtResource("2_cm65u"), ExtResource("2_cm65u"), ExtResource("3_m4iwu"), ExtResource("3_m4iwu"), ExtResource("3_m4iwu"), ExtResource("3_m4iwu"), ExtResource("4_klgos"), ExtResource("5_yl3xx"), ExtResource("6_kor0l"), ExtResource("7_r6e63")])

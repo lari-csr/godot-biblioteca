@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GeneratorData" format=3]
+
+[ext_resource type="Script" path="res://economy/generator_data.gd" id="1_voa6h"]
+
+[resource]
+script = ExtResource("1_voa6h")
+id = &"refinaria"
+display_name = "Refinaria"
+description = "Transforma pó em cristal."
+color = Color(0.5, 0.9, 0.6, 1)
+icon_sides = 7
+base_cost = 5000000.0
+base_production = 6000.0

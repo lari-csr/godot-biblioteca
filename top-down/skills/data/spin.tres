@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1_4ebh8"]
+
+[resource]
+script = ExtResource("1_4ebh8")
+id = &"spin"
+display_name = "Giro"
+stamina_cost = 25.0
+color = Color(0.95, 0.95, 0.6, 1)

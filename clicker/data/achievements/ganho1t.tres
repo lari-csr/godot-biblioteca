@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AchievementData" format=3]
+
+[ext_resource type="Script" path="res://achievements/achievement_data.gd" id="1_hq4fx"]
+
+[resource]
+script = ExtResource("1_hq4fx")
+id = &"ganho1t"
+display_name = "Trilionário"
+description = "Ganhe 1 trilhão no total"
+kind = 1
+value = 1000000000000.0

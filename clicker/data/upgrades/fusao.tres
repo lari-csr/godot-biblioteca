@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://economy/upgrade_data.gd" id="1_jx6fs"]
+
+[resource]
+script = ExtResource("1_jx6fs")
+id = &"fusao"
+display_name = "Fusão estelar"
+color = Color(1, 0.85, 0.35, 1)
+cost = 1000000000000.0
+effect = 2
+unlock = 2
+unlock_value = 500000000000.0

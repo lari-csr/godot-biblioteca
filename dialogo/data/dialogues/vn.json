@@ -1,0 +1,74 @@
+{
+	"start": "inicio",
+	"endings": {
+		"good": {"pt": "Final 1: Pipoca em casa", "en": "Ending 1: Pipoca is home"},
+		"bad": {"pt": "Final 2: Fica para amanhã", "en": "Ending 2: Maybe tomorrow"}
+	},
+	"nodes": {
+		"inicio": [
+			{"event": "background", "args": ["dusk"]},
+			{"text": {"pt": "Fim de tarde no parque. [wait=0.4]O vento balança as árvores.", "en": "Late afternoon at the park. [wait=0.4]The wind sways the trees."}},
+			{"who": "ana", "mood": "feliz", "text": {"pt": "Ei! Você é novo no bairro, né? Eu sou a [color=#ff9a8a]Ana[/color]!", "en": "Hey! You're new around here, right? I'm [color=#ff9a8a]Ana[/color]!"}},
+			{"who": "beto", "text": {"pt": "E eu sou o Beto. [wait=0.3]Desculpa a pressa, mas... [wait=0.5][shake rate=20 level=10]a Pipoca sumiu![/shake]", "en": "And I'm Beto. [wait=0.3]Sorry to rush, but... [wait=0.5][shake rate=20 level=10]Pipoca is missing![/shake]"}},
+			{"who": "ana", "mood": "triste", "text": {"pt": "A Pipoca é a gata da minha avó. [wait=0.3]Ela fugiu faz uma hora.", "en": "Pipoca is my grandma's cat. [wait=0.3]She ran off an hour ago."}},
+			{"choice": [
+				{"text": {"pt": "Eu ajudo a procurar!", "en": "I'll help you look!"}, "set": {"ajudou": true}, "affinity": {"ana": 1, "beto": 1}, "goto": "plano"},
+				{"text": {"pt": "Gatos sempre voltam sozinhos.", "en": "Cats always come back on their own."}, "affinity": {"ana": -1}, "goto": "frio"}
+			]}
+		],
+		"frio": [
+			{"who": "ana", "mood": "bravo", "text": {"pt": "Sempre? [wait=0.4]Ela [b]nunca[/b] saiu de casa antes!", "en": "Always? [wait=0.4]She has [b]never[/b] left the house before!"}},
+			{"who": "beto", "text": {"pt": "Calma, Ana. [wait=0.3]Mas uma ajuda viria bem...", "en": "Easy, Ana. [wait=0.3]But some help would be nice..."}},
+			{"choice": [
+				{"text": {"pt": "Desculpa, Ana. Eu ajudo.", "en": "Sorry, Ana. I'll help."}, "set": {"ajudou": true}, "affinity": {"ana": 1}, "goto": "plano"},
+				{"text": {"pt": "Tá bom, tá bom.", "en": "Fine, fine."}, "affinity": {"beto": 1}, "goto": "plano"}
+			]}
+		],
+		"plano": [
+			{"who": "ana", "text": {"pt": "Eu acho que ela subiu na [wave amp=30 freq=3]árvore grande[/wave].", "en": "I think she climbed the [wave amp=30 freq=3]big tree[/wave]."}},
+			{"who": "beto", "text": {"pt": "Eu vi algo mexendo na [wave amp=30 freq=3]cerca viva[/wave].", "en": "I saw something moving in the [wave amp=30 freq=3]hedge[/wave]."}},
+			{"choice": [
+				{"text": {"pt": "Vamos olhar a árvore.", "en": "Let's check the tree."}, "set": {"lugar": "arvore"}, "affinity": {"ana": 2}, "goto": "arvore"},
+				{"text": {"pt": "Vamos olhar a cerca viva.", "en": "Let's check the hedge."}, "set": {"lugar": "cerca"}, "affinity": {"beto": 2}, "goto": "cerca"},
+				{"if": "ajudou", "text": {"pt": "Primeiro, vamos ouvir com atenção.", "en": "First, let's listen carefully."}, "goto": "ouvir"}
+			]}
+		],
+		"ouvir": [
+			{"text": {"pt": "Vocês ficam em silêncio. [wait=0.8]Um miado fraco vem... [wait=0.6]de cima!", "en": "You all go quiet. [wait=0.8]A faint meow comes from... [wait=0.6]above!"}, "set": {"pista": "+1"}},
+			{"who": "ana", "mood": "feliz", "text": {"pt": "É ela! Na árvore!", "en": "It's her! In the tree!"}, "goto": "arvore"}
+		],
+		"cerca": [
+			{"text": {"pt": "Vocês afastam as folhas da cerca viva...", "en": "You push the hedge leaves aside..."}},
+			{"who": "beto", "mood": "triste", "text": {"pt": "Só um sapo. [wait=0.4]Desculpa, pessoal.", "en": "Just a frog. [wait=0.4]Sorry, guys."}},
+			{"who": "ana", "text": {"pt": "Vamos tentar a árvore, rápido!", "en": "Let's try the tree, quick!"}, "goto": "arvore"}
+		],
+		"arvore": [
+			{"event": "background", "args": ["night"]},
+			{"text": {"pt": "No galho mais alto, dois olhos brilham.", "en": "On the highest branch, two eyes glow."}},
+			{"who": "ana", "mood": "feliz", "text": {"pt": "Pipoca! Desce, querida!", "en": "Pipoca! Come down, sweetie!"}},
+			{"text": {"pt": "A gata se assusta e prepara um pulo! [color=#ffb070]Decida rápido![/color]", "en": "The cat gets scared and gets ready to jump! [color=#ffb070]Decide fast![/color]"}},
+			{"choice": [
+				{"text": {"pt": "Abrir os braços para pegar!", "en": "Open your arms to catch her!"}, "affinity": {"ana": 1}, "goto": "pegou"},
+				{"if": "pista >= 1", "text": {"pt": "Chamar baixinho, como ela miou.", "en": "Call softly, like her meow."}, "affinity": {"ana": 1, "beto": 1}, "goto": "pegou"},
+				{"text": {"pt": "Ficar parado.", "en": "Stay still."}, "goto": "fugiu"}
+			], "timeout": 6, "timeout_goto": "fugiu"}
+		],
+		"pegou": [
+			{"set": {"encontrada": true}, "event": "play_sound", "args": ["right"]},
+			{"text": {"pt": "A [color=#ffd36b]Pipoca[/color] cai direto nos seus braços. [wait=0.4]Ronronando.", "en": "[color=#ffd36b]Pipoca[/color] lands right in your arms. [wait=0.4]Purring."}, "goto": "final"}
+		],
+		"fugiu": [
+			{"set": {"encontrada": false}, "event": "play_sound", "args": ["wrong"]},
+			{"text": {"pt": "A gata pula para o muro e some no escuro.", "en": "The cat leaps onto the wall and vanishes into the dark."}},
+			{"who": "beto", "mood": "triste", "text": {"pt": "Ah, não...", "en": "Oh, no..."}, "goto": "final"}
+		],
+		"final": [
+			{"if": "encontrada", "who": "ana", "mood": "feliz", "text": {"pt": "Obrigada! [wait=0.3]Minha avó vai fazer bolo pra você!", "en": "Thank you! [wait=0.3]My grandma will bake you a cake!"}},
+			{"if": "encontrada and affinity(\"beto\") >= 2", "who": "beto", "mood": "feliz", "text": {"pt": "Você leva jeito com gatos. Volta amanhã?", "en": "You're good with cats. Come back tomorrow?"}},
+			{"if": "not encontrada", "who": "ana", "mood": "triste", "text": {"pt": "Amanhã a gente procura de novo. [wait=0.3]Você vem?", "en": "We'll look again tomorrow. [wait=0.3]Will you come?"}},
+			{"if": "not encontrada", "who": "beto", "text": {"pt": "Ela sempre volta pro jantar... [wait=0.4]eu espero.", "en": "She always comes back for dinner... [wait=0.4]I hope."}},
+			{"if": "encontrada", "event": "ending", "args": ["good"], "end": true},
+			{"event": "ending", "args": ["bad"], "end": true}
+		]
+	}
+}

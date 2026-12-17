@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://inventory/item_data.gd" id="1_py8d5"]
+
+[resource]
+script = ExtResource("1_py8d5")
+id = &"peixe"
+display_name = "Peixe"
+icon_polygons = Array[PackedVector2Array]([PackedVector2Array(0.49999997, 0, 0.43562976, 0.16487582, 0.25526837, 0.29709595, -0.005361393, 0.3704726, -0.29463863, 0.3704726, -0.5552684, 0.29709595, -0.7356298, 0.16487582, -0.79999995, 4.653658e-17, -0.7356298, -0.16487582, -0.5552684, -0.29709595, -0.29463863, -0.3704726, -0.005361393, -0.3704726, 0.25526837, -0.29709595, 0.43562976, -0.16487582), PackedVector2Array(0.4, 0, 0.95, -0.45, 0.95, 0.45)])
+icon_colors = PackedColorArray(1, 0.55, 0.15, 1, 0.9, 0.45, 0.1, 1)

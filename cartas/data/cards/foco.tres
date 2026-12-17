@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_qwfoy"]
+[ext_resource type="Script" path="res://effects/energy_effect.gd" id="2_6hcft"]
+[ext_resource type="Script" path="res://effects/block_effect.gd" id="3_bwoet"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="4_ijpbg"]
+
+[sub_resource type="Resource" id="Resource_0cbfe"]
+script = ExtResource("2_6hcft")
+amount = 2
+
+[sub_resource type="Resource" id="Resource_38ksr"]
+script = ExtResource("3_bwoet")
+amount = 3
+
+[resource]
+script = ExtResource("4_ijpbg")
+id = &"foco"
+display_name = "Foco"
+type = 2
+art_icon = 10
+art_color = Color(0.6, 0.4, 0.85, 1)
+effects = Array[ExtResource("1_qwfoy")]([SubResource("Resource_0cbfe"), SubResource("Resource_38ksr")])
+exhaust = true

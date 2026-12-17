@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_objective.gd" id="1_x24vx"]
+[ext_resource type="Script" path="res://items/item_amount.gd" id="2_xtipp"]
+[ext_resource type="Resource" path="res://data/items/pocao_vida.tres" id="3_e7chb"]
+[ext_resource type="Script" path="res://quests/quest_data.gd" id="4_y05dy"]
+
+[sub_resource type="Resource" id="Resource_b2vj3"]
+script = ExtResource("1_x24vx")
+target_id = &"slime"
+amount = 3
+text = "Derrotar slimes"
+
+[sub_resource type="Resource" id="Resource_r5qic"]
+script = ExtResource("2_xtipp")
+item = ExtResource("3_e7chb")
+count = 2
+
+[resource]
+script = ExtResource("4_y05dy")
+id = &"gosma"
+title = "Gosma demais"
+description = "Os slimes estão comendo a horta. Derrote 3."
+giver = &"lia"
+objectives = Array[ExtResource("1_x24vx")]([SubResource("Resource_b2vj3")])
+offer_text = "Os slimes estão comendo nossa horta! Pode derrotar 3 deles? Ficam logo depois do portão, a leste."
+progress_text = "Ainda tem slime na horta..."
+done_text = "Ufa! A horta agradece. Tome, umas poções."
+reward_xp = 40
+reward_gold = 25
+reward_items = Array[ExtResource("2_xtipp")]([SubResource("Resource_r5qic")])
+reward_reputation = 10

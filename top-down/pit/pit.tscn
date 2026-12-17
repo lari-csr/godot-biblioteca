@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://pit/pit.gd" id="1_swud8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3f024"]
+size = Vector2(22, 22)
+
+[node name="Pit" type="Area2D" unique_id=294864891]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_swud8")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=675416311]
+shape = SubResource("RectangleShape2D_3f024")
+
+[node name="NavObstacle" type="NavigationObstacle2D" parent="." unique_id=273635962]
+affect_navigation_mesh = true
+avoidance_enabled = false

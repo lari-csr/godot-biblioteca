@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Resource" path="res://data/generators/escavadeira.tres" id="1_v0vpb"]
+[ext_resource type="Script" path="res://economy/upgrade_data.gd" id="2_ci6mr"]
+
+[resource]
+script = ExtResource("2_ci6mr")
+id = &"escavadeira_iii"
+display_name = "Escavadeira III"
+color = Color(1, 0.55, 0.2, 1)
+cost = 75000000.0
+effect = 1
+generator = ExtResource("1_v0vpb")
+unlock = 1
+unlock_value = 25.0

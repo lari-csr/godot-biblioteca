@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_m4p1n"]
+[ext_resource type="Script" path="res://effects/block_effect.gd" id="2_35ino"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="3_ww86c"]
+
+[sub_resource type="Resource" id="Resource_w5jse"]
+script = ExtResource("2_35ino")
+amount = 12
+
+[resource]
+script = ExtResource("3_ww86c")
+id = &"muralha"
+display_name = "Muralha"
+cost = 2
+type = 1
+art_icon = 1
+art_color = Color(0.6, 0.6, 0.65, 1)
+effects = Array[ExtResource("1_m4p1n")]([SubResource("Resource_w5jse")])

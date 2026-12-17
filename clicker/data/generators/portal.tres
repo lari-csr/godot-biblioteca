@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GeneratorData" format=3]
+
+[ext_resource type="Script" path="res://economy/generator_data.gd" id="1_21vve"]
+
+[resource]
+script = ExtResource("1_21vve")
+id = &"portal"
+display_name = "Portal estelar"
+description = "Traz cristais de outros mundos."
+color = Color(1, 0.45, 0.75, 1)
+icon_sides = 0
+base_cost = 1200000000.0
+base_production = 450000.0

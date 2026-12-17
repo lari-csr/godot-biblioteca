@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://floor_button/floor_button.gd" id="1_66wmk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvj80"]
+size = Vector2(8, 8)
+
+[node name="FloorButton" type="Area2D" unique_id=820879200]
+collision_layer = 0
+collision_mask = 10
+script = ExtResource("1_66wmk")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=499051032]
+shape = SubResource("RectangleShape2D_hvj80")
+
+[node name="Base" type="Polygon2D" parent="." unique_id=1526101536]
+color = Color(0.25, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-7, -7, 7, -7, 7, 7, -7, 7)
+
+[node name="Ring" type="Polygon2D" parent="." unique_id=1327225809]
+color = Color(0.15, 0.15, 0.18, 1)
+polygon = PackedVector2Array(-6, -6, 6, -6, 6, 6, -6, 6)
+
+[node name="Up" type="Node2D" parent="." unique_id=1428252336]
+
+[node name="Side" type="Polygon2D" parent="Up" unique_id=1390594558]
+color = Color(0.55, 0.15, 0.15, 1)
+polygon = PackedVector2Array(-5, -4, 5, -4, 5, 4, -5, 4)
+
+[node name="Top" type="Polygon2D" parent="Up" unique_id=980058015]
+color = Color(0.9, 0.3, 0.3, 1)
+polygon = PackedVector2Array(-5, -6, 5, -6, 5, 1, -5, 1)
+
+[node name="Down" type="Node2D" parent="." unique_id=68493620]
+visible = false
+
+[node name="Top" type="Polygon2D" parent="Down" unique_id=556975584]
+color = Color(0.45, 0.75, 0.4, 1)
+polygon = PackedVector2Array(-5, -4, 5, -4, 5, 4, -5, 4)

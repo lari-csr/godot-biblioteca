@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1_73s7f"]
+
+[resource]
+script = ExtResource("1_73s7f")
+id = "rapido"
+display_name = "Rápido"
+max_hp = 26.0
+speed = 115.0
+color = Color(1, 0.85, 0.3, 1)
+shape = 1
+size = 10.0

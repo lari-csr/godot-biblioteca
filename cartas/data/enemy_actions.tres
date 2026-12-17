@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DeckData" format=3]
+
+[ext_resource type="Script" path="res://card/card_data.gd" id="1_7k53d"]
+[ext_resource type="Resource" path="res://data/enemy/mordida.tres" id="2_qkmnv"]
+[ext_resource type="Resource" path="res://data/enemy/garras.tres" id="3_id7lo"]
+[ext_resource type="Resource" path="res://data/enemy/casca.tres" id="4_abi77"]
+[ext_resource type="Resource" path="res://data/enemy/regenerar.tres" id="5_mv3jh"]
+[ext_resource type="Resource" path="res://data/enemy/pancada.tres" id="6_nx6sw"]
+[ext_resource type="Script" path="res://deck/deck_data.gd" id="7_r4264"]
+
+[resource]
+script = ExtResource("7_r4264")
+cards = Array[ExtResource("1_7k53d")]([ExtResource("2_qkmnv"), ExtResource("3_id7lo"), ExtResource("4_abi77"), ExtResource("5_mv3jh"), ExtResource("6_nx6sw")])

@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://sign/sign_post.gd" id="1_6s52q"]
+[ext_resource type="Script" path="res://interactable/interactable.gd" id="2_jr0gw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rd5gj"]
+size = Vector2(12, 6)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nfx1y"]
+radius = 12.0
+
+[node name="SignPost" type="StaticBody2D" unique_id=1305808224]
+collision_mask = 0
+script = ExtResource("1_6s52q")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1141469777]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_rd5gj")
+
+[node name="Post" type="Polygon2D" parent="." unique_id=1957007680]
+color = Color(0.43200004, 0.312, 0.192, 1)
+polygon = PackedVector2Array(-1.5, -8, 1.5, -8, 1.5, 4, -1.5, 4)
+
+[node name="Board" type="Polygon2D" parent="." unique_id=1308337861]
+color = Color(0.504, 0.364, 0.22399999, 1)
+polygon = PackedVector2Array(-8, -17, 8, -17, 8, -7, -8, -7)
+
+[node name="Face" type="Polygon2D" parent="." unique_id=1383167375]
+color = Color(0.72, 0.52, 0.32, 1)
+polygon = PackedVector2Array(-7, -16, 7, -16, 7, -8, -7, -8)
+
+[node name="Line0" type="Polygon2D" parent="." unique_id=1949209919]
+color = Color(0.36, 0.26, 0.16, 1)
+polygon = PackedVector2Array(-5, -14.5, 5, -14.5, 5, -13.5, -5, -13.5)
+
+[node name="Line1" type="Polygon2D" parent="." unique_id=1395620135]
+color = Color(0.36, 0.26, 0.16, 1)
+polygon = PackedVector2Array(-5, -12.3, 2, -12.3, 2, -11.3, -5, -11.3)
+
+[node name="Line2" type="Polygon2D" parent="." unique_id=1140489840]
+color = Color(0.36, 0.26, 0.16, 1)
+polygon = PackedVector2Array(-5, -10.1, -1, -10.1, -1, -9.1, -5, -9.1)
+
+[node name="Interactable" type="Area2D" parent="." unique_id=1065862682]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_jr0gw")
+prompt_offset = Vector2(0, -26)
+
+[node name="Shape" type="CollisionShape2D" parent="Interactable" unique_id=711265543]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_nfx1y")

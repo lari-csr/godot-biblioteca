@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://mechanisms/lever.gd" id="1_ykxm2"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="2_6bstw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_48cr5"]
+albedo_color = Color(0.3, 0.3, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5usg6"]
+material = SubResource("StandardMaterial3D_48cr5")
+size = Vector3(0.6, 0.2, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y3afx"]
+albedo_color = Color(0.7, 0.7, 0.75, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5h66c"]
+material = SubResource("StandardMaterial3D_y3afx")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qgpfg"]
+albedo_color = Color(0.9, 0.25, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5ivmw"]
+material = SubResource("StandardMaterial3D_qgpfg")
+size = Vector3(0.15, 0.15, 0.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gc30p"]
+size = Vector3(0.8, 1.1, 0.8)
+
+[node name="Lever" type="Node3D" unique_id=2032978623 node_paths=PackedStringArray("interactable", "handle")]
+script = ExtResource("1_ykxm2")
+interactable = NodePath("Interactable")
+handle = NodePath("Handle")
+
+[node name="Base" type="MeshInstance3D" parent="." unique_id=1895691023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_5usg6")
+
+[node name="Handle" type="Node3D" parent="." unique_id=1844369051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="Bar" type="MeshInstance3D" parent="Handle" unique_id=256139423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("CylinderMesh_5h66c")
+
+[node name="Knob" type="MeshInstance3D" parent="Handle" unique_id=152258925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("BoxMesh_5ivmw")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=2014411250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_6bstw")
+prompt = "Ligar alavanca"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=612651766]
+shape = SubResource("BoxShape3D_gc30p")

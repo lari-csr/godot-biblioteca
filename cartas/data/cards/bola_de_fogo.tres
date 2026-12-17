@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_j0o6d"]
+[ext_resource type="Script" path="res://effects/damage_effect.gd" id="2_jgkp0"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="3_eaoug"]
+
+[sub_resource type="Resource" id="Resource_2xsq1"]
+script = ExtResource("2_jgkp0")
+amount = 12
+
+[resource]
+script = ExtResource("3_eaoug")
+id = &"bola_de_fogo"
+display_name = "Bola de fogo"
+cost = 2
+target = 1
+art_icon = 5
+art_color = Color(1, 0.5, 0.2, 1)
+effects = Array[ExtResource("1_j0o6d")]([SubResource("Resource_2xsq1")])

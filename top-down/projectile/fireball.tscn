@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://projectile/projectile.gd" id="1_ed1ry"]
+[ext_resource type="Script" path="res://hitbox/hitbox.gd" id="2_f4heu"]
+[ext_resource type="Script" path="res://hitbox/hurtbox.gd" id="3_tiw11"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pi8k4"]
+radius = 2.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kvn20"]
+light_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_icmsj"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j7h7e"]
+radius = 5.0
+
+[sub_resource type="Gradient" id="Gradient_m6sp7"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.55)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_agvlb"]
+gradient = SubResource("Gradient_m6sp7")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Fireball" type="Area2D" unique_id=1854222564]
+collision_layer = 0
+script = ExtResource("1_ed1ry")
+puff_color = Color(1, 0.55, 0.2, 1)
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1785052645]
+shape = SubResource("CircleShape2D_pi8k4")
+
+[node name="Look" type="Node2D" parent="." unique_id=1583065242]
+material = SubResource("CanvasItemMaterial_kvn20")
+
+[node name="Glow" type="Polygon2D" parent="Look" unique_id=362956344]
+use_parent_material = true
+color = Color(1, 0.5, 0.15, 0.55)
+polygon = PackedVector2Array(6.75, 0, 5.4608645, 3.9675505, 2.0858648, 6.4196315, -2.0858648, 6.4196315, -5.4608645, 3.9675505, -6.75, 8.266366e-16, -5.4608645, -3.9675505, -2.0858648, -6.4196315, 2.0858648, -6.4196315, 5.4608645, -3.9675505)
+
+[node name="Core" type="Polygon2D" parent="Look" unique_id=2050092876]
+use_parent_material = true
+color = Color(1, 0.9, 0.5, 1)
+polygon = PackedVector2Array(3.75, 0, 2.6516504, 2.6516504, 2.2962126e-16, 3.75, -2.6516504, 2.6516504, -3.75, 4.592425e-16, -2.6516504, -2.6516504, -6.8886384e-16, -3.75, 2.6516504, -2.6516504)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1370561638 node_paths=PackedStringArray("origin")]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("2_f4heu")
+knockback = 140.0
+origin = NodePath("..")
+
+[node name="Shape" type="CollisionShape2D" parent="Hitbox" unique_id=281003895]
+shape = SubResource("CircleShape2D_icmsj")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=805480222]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("3_tiw11")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox" unique_id=1824994508]
+shape = SubResource("CircleShape2D_j7h7e")
+
+[node name="Light" type="PointLight2D" parent="." unique_id=1462439421]
+color = Color(1, 0.6, 0.3, 1)
+texture = SubResource("GradientTexture2D_agvlb")
+texture_scale = 0.5

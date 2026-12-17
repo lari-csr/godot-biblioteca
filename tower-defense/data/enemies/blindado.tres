@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1_pbxj8"]
+
+[resource]
+script = ExtResource("1_pbxj8")
+id = "blindado"
+display_name = "Blindado"
+max_hp = 120.0
+speed = 42.0
+reward = 11
+resist = 0.75
+slow_resist = 0.2
+color = Color(0.6, 0.62, 0.68, 1)
+shape = 2

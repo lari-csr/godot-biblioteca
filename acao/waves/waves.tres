@@ -1,0 +1,138 @@
+[gd_resource type="Resource" script_class="WaveSet" format=3]
+
+[ext_resource type="Script" path="res://waves/wave_set.gd" id="1_a2xoh"]
+[ext_resource type="Script" path="res://waves/wave_data.gd" id="2_k461w"]
+[ext_resource type="Script" path="res://waves/wave_group.gd" id="3_e5g8b"]
+[ext_resource type="Resource" path="res://enemies/runner.tres" id="4_dsmhk"]
+[ext_resource type="Resource" path="res://enemies/shooter.tres" id="5_f5w4d"]
+[ext_resource type="Resource" path="res://enemies/kamikaze.tres" id="6_ggb3m"]
+[ext_resource type="Resource" path="res://enemies/tank.tres" id="7_iehgb"]
+
+[sub_resource type="Resource" id="Resource_u80bg"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("4_dsmhk")
+count = 6
+interval = 0.9
+
+[sub_resource type="Resource" id="Resource_wqmne"]
+script = ExtResource("2_k461w")
+groups = Array[ExtResource("3_e5g8b")]([SubResource("Resource_u80bg")])
+
+[sub_resource type="Resource" id="Resource_eqeyo"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("4_dsmhk")
+count = 10
+interval = 0.7
+
+[sub_resource type="Resource" id="Resource_wrt4m"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("5_f5w4d")
+count = 2
+interval = 3.0
+start_delay = 2.0
+
+[sub_resource type="Resource" id="Resource_a24iu"]
+script = ExtResource("2_k461w")
+groups = Array[ExtResource("3_e5g8b")]([SubResource("Resource_eqeyo"), SubResource("Resource_wrt4m")])
+
+[sub_resource type="Resource" id="Resource_wxtbf"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("4_dsmhk")
+count = 8
+interval = 0.8
+
+[sub_resource type="Resource" id="Resource_hmj7l"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("6_ggb3m")
+interval = 1.5
+start_delay = 1.0
+
+[sub_resource type="Resource" id="Resource_b2oko"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("5_f5w4d")
+count = 2
+interval = 3.0
+start_delay = 3.0
+
+[sub_resource type="Resource" id="Resource_vwe8h"]
+script = ExtResource("2_k461w")
+groups = Array[ExtResource("3_e5g8b")]([SubResource("Resource_wxtbf"), SubResource("Resource_hmj7l"), SubResource("Resource_b2oko")])
+
+[sub_resource type="Resource" id="Resource_rmaaa"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("7_iehgb")
+count = 1
+
+[sub_resource type="Resource" id="Resource_8byqv"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("4_dsmhk")
+count = 12
+interval = 0.6
+start_delay = 1.0
+
+[sub_resource type="Resource" id="Resource_kqhhn"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("5_f5w4d")
+count = 3
+interval = 2.5
+start_delay = 2.0
+
+[sub_resource type="Resource" id="Resource_78efu"]
+script = ExtResource("2_k461w")
+groups = Array[ExtResource("3_e5g8b")]([SubResource("Resource_rmaaa"), SubResource("Resource_8byqv"), SubResource("Resource_kqhhn")])
+
+[sub_resource type="Resource" id="Resource_y2cta"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("7_iehgb")
+count = 2
+interval = 6.0
+
+[sub_resource type="Resource" id="Resource_o0qf4"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("6_ggb3m")
+count = 8
+interval = 0.9
+start_delay = 1.0
+
+[sub_resource type="Resource" id="Resource_nch0y"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("4_dsmhk")
+count = 14
+interval = 0.5
+
+[sub_resource type="Resource" id="Resource_2lycb"]
+script = ExtResource("2_k461w")
+groups = Array[ExtResource("3_e5g8b")]([SubResource("Resource_y2cta"), SubResource("Resource_o0qf4"), SubResource("Resource_nch0y")])
+
+[sub_resource type="Resource" id="Resource_sj7d7"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("7_iehgb")
+count = 3
+interval = 5.0
+
+[sub_resource type="Resource" id="Resource_oljem"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("5_f5w4d")
+count = 6
+interval = 1.5
+start_delay = 1.0
+
+[sub_resource type="Resource" id="Resource_q816l"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("6_ggb3m")
+count = 8
+start_delay = 2.0
+
+[sub_resource type="Resource" id="Resource_ln56a"]
+script = ExtResource("3_e5g8b")
+enemy = ExtResource("4_dsmhk")
+count = 18
+interval = 0.4
+
+[sub_resource type="Resource" id="Resource_1fsul"]
+script = ExtResource("2_k461w")
+groups = Array[ExtResource("3_e5g8b")]([SubResource("Resource_sj7d7"), SubResource("Resource_oljem"), SubResource("Resource_q816l"), SubResource("Resource_ln56a")])
+
+[resource]
+script = ExtResource("1_a2xoh")
+waves = Array[ExtResource("2_k461w")]([SubResource("Resource_wqmne"), SubResource("Resource_a24iu"), SubResource("Resource_vwe8h"), SubResource("Resource_78efu"), SubResource("Resource_2lycb"), SubResource("Resource_1fsul")])

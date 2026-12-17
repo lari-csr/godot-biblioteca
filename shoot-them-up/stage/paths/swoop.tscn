@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[sub_resource type="Curve2D" id="Curve2D_lxuid"]
+bake_interval = 4.0
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 120, 0, 0, 0, 0, 8, 160, 0, 0, 0, 0, 30, 185, 0, 0, 0, 0, 60, 190, 0, 0, 0, 0, 90, 175, 0, 0, 0, 0, 110, 140, 0, 0, 0, 0, 120, 90, 0, 0, 0, 0, 125, 20, 0, 0, 0, 0, 130, -80)
+}
+point_count = 10
+
+[node name="Swoop" type="Path2D" unique_id=1710184008]
+curve = SubResource("Curve2D_lxuid")

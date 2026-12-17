@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Script" path="res://towers/tower_data.gd" id="1_4p4xr"]
+
+[resource]
+script = ExtResource("1_4p4xr")
+id = "rapida"
+display_name = "Rápida"
+description = "Tiros rápidos e fracos. Acerta voadores."
+cost = 60
+upgrade_costs = Array[int]([50, 90])
+damage = 6.0
+fire_rate = 4.0
+projectile_speed = 750.0
+color = Color(0.45, 0.75, 1, 1)

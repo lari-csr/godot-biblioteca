@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://economy/upgrade_data.gd" id="1_rgo26"]
+
+[resource]
+script = ExtResource("1_rgo26")
+id = &"mapa"
+display_name = "Mapa geológico"
+color = Color(1, 0.85, 0.35, 1)
+cost = 1000000.0
+effect = 2
+value = 1.5
+unlock = 2
+unlock_value = 500000.0

@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://room/room.gd" id="1_o73em"]
+[ext_resource type="Script" path="res://hotspot/hotspot.gd" id="2_37f8m"]
+[ext_resource type="Script" path="res://hotspot/item_use_data.gd" id="3_1gmct"]
+[ext_resource type="Script" path="res://hotspot/action_data.gd" id="4_orwfc"]
+[ext_resource type="Script" path="res://hotspot/object_data.gd" id="5_rksnd"]
+[ext_resource type="Resource" path="res://demos/escape_room/items/pilhas.tres" id="6_hcmke"]
+
+[sub_resource type="Resource" id="Resource_a1tfp"]
+script = ExtResource("5_rksnd")
+display_name = "Chave inglesa"
+description = "Uma chave inglesa. Não ajuda agora."
+
+[sub_resource type="Resource" id="Resource_kmhbh"]
+script = ExtResource("4_orwfc")
+if_flags = PackedStringArray()
+unless_flags = PackedStringArray()
+text = "Peguei as pilhas."
+set_flags = PackedStringArray("pilhas_pegas")
+clear_flags = PackedStringArray()
+give_item = ExtResource("6_hcmke")
+
+[sub_resource type="Resource" id="Resource_08483"]
+script = ExtResource("5_rksnd")
+display_name = "Pilhas"
+description = "Duas pilhas."
+verb = 1
+on_interact = Array[ExtResource("4_orwfc")]([SubResource("Resource_kmhbh")])
+
+[node name="Caixadeferramentas" type="Node2D" unique_id=970766921]
+script = ExtResource("1_o73em")
+room_name = "Caixa de ferramentas"
+closeup = true
+
+[node name="Moldura" type="Polygon2D" parent="." unique_id=1958865490]
+color = Color(0.3, 0.075, 0.06, 1)
+polygon = PackedVector2Array(120, 30, 520, 30, 520, 270, 120, 270)
+
+[node name="Fundo" type="Polygon2D" parent="." unique_id=1852300201]
+color = Color(0.6, 0.15, 0.12, 1)
+polygon = PackedVector2Array(126, 36, 514, 36, 514, 264, 126, 264)
+
+[node name="@Polygon2D@117" type="Polygon2D" parent="." unique_id=1410546478]
+color = Color(0.2, 0.2, 0.22, 1)
+polygon = PackedVector2Array(146, 56, 494, 56, 494, 244, 146, 244)
+
+[node name="ChaveInglesa" type="Polygon2D" parent="." unique_id=1818456618]
+polygon = PackedVector2Array(170, 90, 340, 90, 340, 130, 170, 130)
+script = ExtResource("2_37f8m")
+data = SubResource("Resource_a1tfp")
+
+[node name="@Polygon2D@118" type="Polygon2D" parent="ChaveInglesa" unique_id=956409845]
+color = Color(0.6, 0.6, 0.65, 1)
+polygon = PackedVector2Array(190, 104, 320, 104, 320, 116, 190, 116)
+
+[node name="@Polygon2D@119" type="Polygon2D" parent="ChaveInglesa" unique_id=1370927025]
+color = Color(0.6, 0.6, 0.65, 1)
+polygon = PackedVector2Array(338, 110, 334.56232, 120.58013, 325.56232, 127.11902, 314.43768, 127.11902, 305.43768, 120.58013, 302, 110, 305.43768, 99.41987, 314.43768, 92.88098, 325.56232, 92.88098, 334.56232, 99.41987)
+
+[node name="@Polygon2D@120" type="Polygon2D" parent="ChaveInglesa" unique_id=1322704199]
+color = Color(0.2, 0.2, 0.22, 1)
+polygon = PackedVector2Array(322, 104, 342, 104, 342, 116, 322, 116)
+
+[node name="Pilhas" type="Polygon2D" parent="." unique_id=925032296]
+polygon = PackedVector2Array(350, 150, 440, 150, 440, 220, 350, 220)
+script = ExtResource("2_37f8m")
+data = SubResource("Resource_08483")
+hide_if = "pilhas_pegas"
+
+[node name="@Polygon2D@121" type="Polygon2D" parent="Pilhas" unique_id=255554796]
+color = Color(0.2, 0.6, 0.3, 1)
+polygon = PackedVector2Array(370.5, 172.75, 389.75, 172.75, 389.75, 204.25, 370.5, 204.25)
+
+[node name="@Polygon2D@122" type="Polygon2D" parent="Pilhas" unique_id=1424985941]
+color = Color(0.8, 0.8, 0.8, 1)
+polygon = PackedVector2Array(375.75, 168.2, 384.5, 168.2, 384.5, 172.75, 375.75, 172.75)
+
+[node name="@Polygon2D@123" type="Polygon2D" parent="Pilhas" unique_id=656329877]
+color = Color(0.2, 0.6, 0.3, 1)
+polygon = PackedVector2Array(400.25, 172.75, 419.5, 172.75, 419.5, 204.25, 400.25, 204.25)
+
+[node name="@Polygon2D@124" type="Polygon2D" parent="Pilhas" unique_id=1720434772]
+color = Color(0.8, 0.8, 0.8, 1)
+polygon = PackedVector2Array(405.5, 168.2, 414.25, 168.2, 414.25, 172.75, 405.5, 172.75)

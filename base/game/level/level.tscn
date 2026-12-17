@@ -1,0 +1,200 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/level/level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://game/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://game/objects/platform.tscn" id="3_platform"]
+[ext_resource type="PackedScene" path="res://game/objects/hazard.tscn" id="4_hazard"]
+[ext_resource type="PackedScene" path="res://game/objects/coin.tscn" id="5_coin"]
+[ext_resource type="PackedScene" path="res://components/inventory/item_pickup.tscn" id="6_pickup"]
+[ext_resource type="PackedScene" path="res://components/checkpoint/checkpoint.tscn" id="7_checkpoint"]
+[ext_resource type="PackedScene" path="res://game/objects/goal.tscn" id="8_goal"]
+[ext_resource type="Script" path="res://components/shake_camera/shake_camera.gd" id="9_camera"]
+[ext_resource type="Script" path="res://components/score/score.gd" id="10_score"]
+[ext_resource type="Script" path="res://components/stopwatch/stopwatch.gd" id="11_stopwatch"]
+[ext_resource type="Script" path="res://components/inventory/inventory.gd" id="12_inventory"]
+[ext_resource type="PackedScene" path="res://game/level/hud.tscn" id="13_hud"]
+[ext_resource type="PackedScene" path="res://ui/pause/pause_menu.tscn" id="14_pause"]
+[ext_resource type="PackedScene" path="res://ui/end_screen/end_screen.tscn" id="15_end"]
+[ext_resource type="Resource" path="res://game/items/key.tres" id="16_key"]
+[ext_resource type="Resource" path="res://game/items/gem.tres" id="17_gem"]
+[ext_resource type="AudioStream" path="res://sounds/music.wav" id="18_music"]
+[ext_resource type="AudioStream" path="res://sounds/jump.wav" id="19_jump"]
+[ext_resource type="AudioStream" path="res://sounds/coin.wav" id="20_coin"]
+[ext_resource type="AudioStream" path="res://sounds/item.wav" id="21_item"]
+[ext_resource type="AudioStream" path="res://sounds/hit.wav" id="22_hit"]
+[ext_resource type="AudioStream" path="res://sounds/checkpoint.wav" id="23_cp"]
+[ext_resource type="AudioStream" path="res://sounds/game_over.wav" id="24_go"]
+[ext_resource type="AudioStream" path="res://sounds/victory.wav" id="25_win"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_level")
+required_item = ExtResource("16_key")
+music = ExtResource("18_music")
+jump_sfx = ExtResource("19_jump")
+coin_sfx = ExtResource("20_coin")
+item_sfx = ExtResource("21_item")
+hit_sfx = ExtResource("22_hit")
+checkpoint_sfx = ExtResource("23_cp")
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Sky"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.16, 0.2, 0.32, 1)
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(80, 560)
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="Platform1" parent="Platforms" instance=ExtResource("3_platform")]
+position = Vector2(420, 632)
+size = Vector2(1040, 64)
+
+[node name="Platform2" parent="Platforms" instance=ExtResource("3_platform")]
+position = Vector2(1710, 632)
+size = Vector2(1180, 64)
+
+[node name="Platform3" parent="Platforms" instance=ExtResource("3_platform")]
+position = Vector2(2700, 632)
+size = Vector2(600, 64)
+
+[node name="Platform4" parent="Platforms" instance=ExtResource("3_platform")]
+position = Vector2(-130, 400)
+size = Vector2(60, 800)
+
+[node name="Platform5" parent="Platforms" instance=ExtResource("3_platform")]
+position = Vector2(3030, 400)
+size = Vector2(60, 800)
+
+[node name="Platform6" parent="Platforms" instance=ExtResource("3_platform")]
+position = Vector2(620, 500)
+size = Vector2(160, 24)
+
+[node name="Platform7" parent="Platforms" instance=ExtResource("3_platform")]
+position = Vector2(1800, 490)
+size = Vector2(180, 24)
+
+[node name="Platform8" parent="Platforms" instance=ExtResource("3_platform")]
+position = Vector2(2080, 400)
+size = Vector2(140, 24)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Spikes1" parent="Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(1500, 600)
+width = 96.0
+
+[node name="Spikes2" parent="Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(2180, 600)
+width = 96.0
+
+[node name="Spikes3" parent="Hazards" instance=ExtResource("4_hazard")]
+position = Vector2(2650, 600)
+width = 64.0
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin1" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(260, 560)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(320, 560)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(380, 560)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(580, 460)
+
+[node name="Coin5" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(620, 460)
+
+[node name="Coin6" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(660, 460)
+
+[node name="Coin7" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(1030, 520)
+
+[node name="Coin8" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(1500, 500)
+
+[node name="Coin9" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(1300, 560)
+
+[node name="Coin10" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(2080, 360)
+
+[node name="Coin11" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(2120, 360)
+
+[node name="Coin12" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(2500, 560)
+
+[node name="Coin13" parent="Coins" instance=ExtResource("5_coin")]
+position = Vector2(2560, 560)
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Key" parent="Items" instance=ExtResource("6_pickup")]
+position = Vector2(1800, 450)
+item = ExtResource("16_key")
+
+[node name="Gem1" parent="Items" instance=ExtResource("6_pickup")]
+position = Vector2(800, 560)
+item = ExtResource("17_gem")
+
+[node name="Gem2" parent="Items" instance=ExtResource("6_pickup")]
+position = Vector2(2010, 360)
+item = ExtResource("17_gem")
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="Checkpoint1" parent="Checkpoints" instance=ExtResource("7_checkpoint")]
+position = Vector2(1220, 600)
+
+[node name="Checkpoint2" parent="Checkpoints" instance=ExtResource("7_checkpoint")]
+position = Vector2(2460, 600)
+
+[node name="Goal" parent="." instance=ExtResource("8_goal")]
+position = Vector2(2920, 600)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(80, 560)
+
+[node name="Inventory" type="Node" parent="Player"]
+script = ExtResource("12_inventory")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(80, 560)
+limit_left = -100
+limit_right = 3000
+limit_bottom = 760
+script = ExtResource("9_camera")
+target = NodePath("../Player")
+
+[node name="Score" type="Node" parent="."]
+script = ExtResource("10_score")
+
+[node name="Stopwatch" type="Node" parent="."]
+script = ExtResource("11_stopwatch")
+
+[node name="HUD" parent="." instance=ExtResource("13_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("14_pause")]
+
+[node name="GameOverScreen" parent="." instance=ExtResource("15_end")]
+title = "Game Over"
+title_color = Color(1, 0.4, 0.4, 1)
+sound = ExtResource("24_go")
+
+[node name="VictoryScreen" parent="." instance=ExtResource("15_end")]
+title = "Vitória!"
+title_color = Color(0.5, 1, 0.55, 1)
+sound = ExtResource("25_win")

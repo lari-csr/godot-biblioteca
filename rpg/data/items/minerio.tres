@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_ta48e"]
+
+[resource]
+script = ExtResource("1_ta48e")
+id = &"minerio"
+display_name = "Minério de ferro"
+description = "Para o ferreiro."
+color = Color(0.85, 0.55, 0.35, 1)
+price = 8

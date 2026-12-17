@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GeneratorData" format=3]
+
+[ext_resource type="Script" path="res://economy/generator_data.gd" id="1_b020c"]
+
+[resource]
+script = ExtResource("1_b020c")
+id = &"mineiro"
+display_name = "Mineiro"
+description = "Alguém que gosta de cavar."
+color = Color(0.95, 0.65, 0.3, 1)
+icon_sides = 0
+base_cost = 120.0
+base_production = 1.5

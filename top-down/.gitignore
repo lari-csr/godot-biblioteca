@@ -1,0 +1,20 @@
+# Godot 4
+.godot/
+/android/
+*.tmp
+
+# Exportações (só na raiz do projeto)
+/export/
+/exports/
+*.pck
+*.exe
+*.x86_64
+*.apk
+*.aab
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/

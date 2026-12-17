@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://patterns/bullet_pattern.gd" id="1_vigvo"]
+
+[resource]
+script = ExtResource("1_vigvo")
+kind = 2
+count = 7
+spread_deg = 80.0
+interval = 1.1
+speed = 95.0
+color = Color(1, 0.9, 0.25, 1)

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_objective.gd" id="1_nitcv"]
+[ext_resource type="Script" path="res://items/item_amount.gd" id="2_odnn0"]
+[ext_resource type="Script" path="res://quests/quest_data.gd" id="3_npsfe"]
+
+[sub_resource type="Resource" id="Resource_luq8f"]
+script = ExtResource("1_nitcv")
+kind = 2
+target_id = &"bruno"
+text = "Falar com o Bruno"
+
+[resource]
+script = ExtResource("3_npsfe")
+id = &"recado"
+title = "Recado ao ferreiro"
+description = "O Tomé quer saber se o Bruno vai à festa."
+giver = &"tome"
+objectives = Array[ExtResource("1_nitcv")]([SubResource("Resource_luq8f")])
+offer_text = "Pode perguntar ao Bruno se ele vai à festa? Minhas pernas já não ajudam."
+progress_text = "Já falou com o Bruno? Ele fica na forja de dia."
+done_text = "Ele vai? Ótimo! Obrigado, jovem."
+reward_xp = 20
+reward_gold = 10
+reward_reputation = 5

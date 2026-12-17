@@ -1,0 +1,45 @@
+keys,pt,en
+MENU_TITLE,Diálogo,Dialogue
+MENU_VN,Visual novel,Visual novel
+MENU_NPC,NPC no mapa,NPC on a map
+MENU_QUIZ,Quiz,Quiz
+MENU_QUIT,Sair,Quit
+MENU_LANGUAGE,Idioma: Português,Language: English
+MENU_SPEED,Velocidade do texto,Text speed
+SPEED_SLOW,Lenta,Slow
+SPEED_NORMAL,Normal,Normal
+SPEED_FAST,Rápida,Fast
+MENU_RESET,Apagar progresso,Erase progress
+MENU_CONTROLS,"Clique/Enter: avançar   Q: automático   Tab: pular   H: histórico   F1: variáveis   Esc: voltar","Click/Enter: advance   Q: auto   Tab: skip   H: history   F1: variables   Esc: back"
+BTN_AUTO,Auto (Q),Auto (Q)
+BTN_SKIP,Pular (Tab),Skip (Tab)
+BTN_HISTORY,Histórico (H),History (H)
+BTN_MENU,Menu,Menu
+BTN_AGAIN,Jogar de novo,Play again
+BTN_NEXT,Próxima,Next
+BTN_CLOSE,Fechar,Close
+HISTORY_TITLE,Histórico,History
+HISTORY_EMPTY,Nada lido ainda.,Nothing read yet.
+DEBUG_TITLE,Variáveis do diálogo (F1),Dialogue variables (F1)
+DEBUG_AFFINITY,Afinidade,Affinity
+DEBUG_VISITS,Nós visitados,Visited nodes
+CHOICE_TIME,Tempo,Time
+NPC_HINT,WASD/setas: andar   E: conversar   H: histórico   F1: variáveis   Esc: menu,WASD/arrows: walk   E: talk   H: history   F1: variables   Esc: menu
+NPC_TALK,[E] Conversar,[E] Talk
+NPC_ITEMS,Itens,Items
+NPC_NONE,nenhum,none
+QUIZ_QUESTION,Pergunta %d de %d,Question %d of %d
+QUIZ_SCORE,Pontos: %d,Score: %d
+QUIZ_RIGHT,Certo!,Correct!
+QUIZ_WRONG,Errado.,Wrong.
+QUIZ_TIMEOUT,Acabou o tempo.,Time's up.
+QUIZ_ANSWER,Resposta: %s,Answer: %s
+QUIZ_END,Fim do quiz,Quiz over
+QUIZ_RESULT,Você acertou %d de %d.,You got %d of %d right.
+QUIZ_REVIEW,Revisão das erradas,Review of wrong answers
+QUIZ_PERFECT,Nenhum erro. Perfeito!,No mistakes. Perfect!
+QUIZ_YOUR,Sua resposta: %s,Your answer: %s
+QUIZ_NO_ANSWER,(sem resposta),(no answer)
+QUIZ_HINT,Clique ou 1-4 para responder   Enter: próxima   Esc: menu,Click or 1-4 to answer   Enter: next   Esc: menu
+END_TITLE,Fim,The end
+ITEM_CHAVE,chave velha,old key

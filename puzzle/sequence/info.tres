@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PuzzleInfo" format=3]
+
+[ext_resource type="Script" path="res://common/level/puzzle_level.gd" id="1_8ragd"]
+[ext_resource type="Resource" path="res://sequence/levels/1.tres" id="2_4lhub"]
+[ext_resource type="Resource" path="res://sequence/levels/2.tres" id="3_8hp61"]
+[ext_resource type="Resource" path="res://sequence/levels/3.tres" id="4_favik"]
+[ext_resource type="PackedScene" path="res://sequence/sequence.tscn" id="5_8plxt"]
+[ext_resource type="Script" path="res://common/level/puzzle_info.gd" id="6_bp1p8"]
+
+[resource]
+script = ExtResource("6_bp1p8")
+id = "sequence"
+title = "Sequência"
+description = "Repita a sequência de cores e sons. Ela cresce e acelera."
+color = Color(0.95, 0.75, 0.25, 1)
+scene = ExtResource("5_8plxt")
+levels = Array[ExtResource("1_8ragd")]([ExtResource("2_4lhub"), ExtResource("3_8hp61"), ExtResource("4_favik")])

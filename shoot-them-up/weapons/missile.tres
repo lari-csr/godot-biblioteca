@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShipWeapon" format=3]
+
+[ext_resource type="Script" path="res://weapons/ship_weapon.gd" id="1_atqxp"]
+
+[resource]
+script = ExtResource("1_atqxp")
+name = "Míssil"
+letter = "M"
+color = Color(1, 0.75, 0.4, 1)
+interval = 0.22
+shots_per_level = Array[int]([2, 3, 4])
+spread_per_level = Array[float]([50.0, 80.0, 110.0])
+spacing_per_level = Array[float]([0.0, 0.0, 0.0])
+focus_spread_scale = 0.5
+speed = 140.0
+accel = 700.0
+damage = 2
+shape = 3
+homing_deg = 260.0

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_tve2a"]
+
+[resource]
+script = ExtResource("1_tve2a")
+id = &"espada_madeira"
+display_name = "Espada de madeira"
+description = "De treino."
+type = 2
+slot = 3
+icon = 0
+color = Color(0.7, 0.5, 0.3, 1)
+price = 15
+stackable = false
+stat_ranges = Dictionary[StringName, Vector2]({
+&"forca": Vector2(2, 3)
+})

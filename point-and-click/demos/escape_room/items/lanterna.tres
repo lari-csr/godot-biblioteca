@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://inventory/item_data.gd" id="1_561s6"]
+
+[resource]
+script = ExtResource("1_561s6")
+id = &"lanterna"
+display_name = "Lanterna"
+description = "Uma lanterna. Está sem pilha."
+icon_polygons = Array[PackedVector2Array]([PackedVector2Array(-0.9, -0.22, 0.2, -0.22, 0.2, 0.22, -0.9, 0.22), PackedVector2Array(0.2, -0.22, 0.6, -0.45, 0.6, 0.45, 0.2, 0.22)])
+icon_colors = PackedColorArray(0.45, 0.45, 0.5, 1, 0.7, 0.7, 0.75, 1)

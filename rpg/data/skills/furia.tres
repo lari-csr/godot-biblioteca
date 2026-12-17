@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1_qra4g"]
+[ext_resource type="Resource" path="res://data/skills/golpe_giratorio.tres" id="2_trqtb"]
+[ext_resource type="Resource" path="res://data/status/forca_temp.tres" id="3_0ip8k"]
+
+[resource]
+script = ExtResource("1_qra4g")
+id = &"furia"
+display_name = "Fúria"
+description = "Força temporária por 15 s."
+color = Color(1, 0.25, 0.2, 1)
+letter = "R"
+required_level = 4
+requires = Array[ExtResource("1_qra4g")]([ExtResource("2_trqtb")])
+tree_pos = Vector2i(0, 2)
+effect = 3
+mana_cost = 12.0
+cooldown = 20.0
+status = ExtResource("3_0ip8k")

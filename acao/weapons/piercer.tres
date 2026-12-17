@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="1_56u70"]
+
+[resource]
+script = ExtResource("1_56u70")
+display_name = "Perfurante"
+damage = 26
+fire_interval = 0.6
+bullet_speed = 760.0
+random_spread_degrees = 0.0
+pierce = 6
+max_range = 600.0
+knockback = 60.0
+magazine = 5
+reload_time = 1.5
+color = Color(0.45, 0.9, 1, 1)
+bullet_radius = 3.0
+shake = 1.8
+recoil = 40.0
+sound = &"shot_pierce"

@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://pickup/pickup.gd" id="1_meels"]
+[ext_resource type="Resource" path="res://pickup/items/coin.tres" id="2_17ljw"]
+[ext_resource type="Script" path="res://pickup/item_icon.gd" id="3_n72cc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wuvkc"]
+radius = 6.0
+
+[node name="Pickup" type="Area2D" unique_id=1617003130]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_meels")
+item = ExtResource("2_17ljw")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1586150921]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_wuvkc")
+
+[node name="Shadow" type="Polygon2D" parent="." unique_id=1967076495]
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(4, 0, 3.4641016, 0.8, 2, 1.3856406, 2.4492937e-16, 1.6, -2, 1.3856406, -3.4641016, 0.8, -4, 1.9594348e-16, -3.4641016, -0.8, -2, -1.3856406, -7.3478806e-16, -1.6, 2, -1.3856406, 3.4641016, -0.8)
+
+[node name="Icon" type="Node2D" parent="." unique_id=1859111742]
+position = Vector2(0, -4)
+script = ExtResource("3_n72cc")

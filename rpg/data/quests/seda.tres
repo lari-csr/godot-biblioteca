@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_objective.gd" id="1_o8ty1"]
+[ext_resource type="Resource" path="res://data/items/seda.tres" id="2_o1hvo"]
+[ext_resource type="Resource" path="res://data/quests/carta.tres" id="3_yjbf0"]
+[ext_resource type="Script" path="res://items/item_amount.gd" id="4_lh1g2"]
+[ext_resource type="Resource" path="res://data/items/cota_seda.tres" id="5_xjebx"]
+[ext_resource type="Script" path="res://quests/quest_data.gd" id="6_v7bss"]
+
+[sub_resource type="Resource" id="Resource_ypvyk"]
+script = ExtResource("1_o8ty1")
+kind = 1
+item = ExtResource("2_o1hvo")
+amount = 3
+text = "Coletar seda"
+
+[sub_resource type="Resource" id="Resource_26ia6"]
+script = ExtResource("4_lh1g2")
+item = ExtResource("5_xjebx")
+
+[resource]
+script = ExtResource("6_v7bss")
+id = &"seda"
+title = "Seda para o inverno"
+description = "O Tomé precisa de 3 sedas de aranha para um cobertor."
+giver = &"tome"
+requires = ExtResource("3_yjbf0")
+objectives = Array[ExtResource("1_o8ty1")]([SubResource("Resource_ypvyk")])
+offer_text = "O inverno vem aí. Me traga 3 sedas das aranhas, lá no fundo dos campos."
+progress_text = "Nada de seda ainda?"
+done_text = "Que maciez! Tome, era minha quando jovem."
+reward_xp = 150
+reward_gold = 40
+reward_items = Array[ExtResource("4_lh1g2")]([SubResource("Resource_26ia6")])
+reward_reputation = 15

@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://dungeon/dungeon.gd" id="1_lurp6"]
+[ext_resource type="PackedScene" path="res://enemy/enemy.tscn" id="2_cn3bn"]
+[ext_resource type="PackedScene" path="res://enemy/shooter.tscn" id="3_5pect"]
+[ext_resource type="PackedScene" path="res://enemy/poison.tscn" id="4_vnykg"]
+[ext_resource type="PackedScene" path="res://enemy/coward.tscn" id="5_qta8d"]
+[ext_resource type="PackedScene" path="res://enemy/guard.tscn" id="6_23oy2"]
+[ext_resource type="PackedScene" path="res://boss/boss.tscn" id="7_p2vbk"]
+[ext_resource type="PackedScene" path="res://ally/ally.tscn" id="8_uypyu"]
+[ext_resource type="PackedScene" path="res://door/door.tscn" id="9_k6kcf"]
+[ext_resource type="PackedScene" path="res://chest/chest.tscn" id="10_p0m7h"]
+[ext_resource type="PackedScene" path="res://torch/torch.tscn" id="11_qa4bc"]
+[ext_resource type="PackedScene" path="res://room/room.tscn" id="12_ejqg6"]
+[ext_resource type="Resource" path="res://pickup/items/key.tres" id="13_hdogj"]
+[ext_resource type="Resource" path="res://pickup/items/coins_5.tres" id="14_vhhpi"]
+[ext_resource type="TileSet" path="res://tiles/tileset.tres" id="15_q2fa5"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="16_nyh03"]
+[ext_resource type="Script" path="res://player/player.gd" id="17_07f1t"]
+[ext_resource type="PackedScene" path="res://projectile/fireball.tscn" id="18_6ymkr"]
+[ext_resource type="PackedScene" path="res://room_camera/room_camera.tscn" id="19_0gnfk"]
+[ext_resource type="Script" path="res://room_camera/room_camera.gd" id="20_4gc1h"]
+[ext_resource type="Script" path="res://hit_stop/hit_stop.gd" id="21_xw27f"]
+[ext_resource type="Script" path="res://level/hud.gd" id="22_gnbxe"]
+
+[node name="Dungeon" type="Node2D" unique_id=1563604572]
+script = ExtResource("1_lurp6")
+enemy_scenes = Array[PackedScene]([ExtResource("2_cn3bn"), ExtResource("2_cn3bn"), ExtResource("3_5pect"), ExtResource("4_vnykg"), ExtResource("5_qta8d")])
+guard_scene = ExtResource("6_23oy2")
+boss_scene = ExtResource("7_p2vbk")
+ally_scene = ExtResource("8_uypyu")
+door_scene = ExtResource("9_k6kcf")
+chest_scene = ExtResource("10_p0m7h")
+torch_scene = ExtResource("11_qa4bc")
+room_scene = ExtResource("12_ejqg6")
+key_item = ExtResource("13_hdogj")
+treasure_item = ExtResource("14_vhhpi")
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=1280993753]
+tile_set = ExtResource("15_q2fa5")
+
+[node name="FloorObjects" type="Node2D" parent="." unique_id=1099705384]
+
+[node name="World" type="Node2D" parent="." unique_id=437437527]
+y_sort_enabled = true
+
+[node name="Walls" type="TileMapLayer" parent="World" unique_id=1024560804 groups=["nav_source"]]
+y_sort_enabled = true
+tile_set = ExtResource("15_q2fa5")
+
+[node name="Decor" type="TileMapLayer" parent="World" unique_id=1989085620 groups=["nav_source"]]
+y_sort_enabled = true
+tile_set = ExtResource("15_q2fa5")
+
+[node name="Player" type="CharacterBody2D" parent="World" unique_id=467381415 instance=ExtResource("16_nyh03")]
+collision_layer = 2
+collision_mask = 9
+motion_mode = 1
+script = ExtResource("17_07f1t")
+fireball_scene = ExtResource("18_6ymkr")
+
+[node name="Rooms" type="Node2D" parent="." unique_id=1541707904]
+
+[node name="Navigation" type="NavigationRegion2D" parent="." unique_id=1818570591]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1824509529]
+
+[node name="RoomCamera" type="Camera2D" parent="." unique_id=369054102 node_paths=PackedStringArray("target") instance=ExtResource("19_0gnfk")]
+script = ExtResource("20_4gc1h")
+target = NodePath("../World/Player")
+
+[node name="HitStop" type="Node" parent="." unique_id=181681172]
+script = ExtResource("21_xw27f")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1082557482]
+script = ExtResource("22_gnbxe")

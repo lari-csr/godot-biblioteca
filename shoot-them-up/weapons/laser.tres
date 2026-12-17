@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ShipWeapon" format=3]
+
+[ext_resource type="Script" path="res://weapons/ship_weapon.gd" id="1_u0r6q"]
+
+[resource]
+script = ExtResource("1_u0r6q")
+name = "Laser"
+letter = "L"
+color = Color(0.7, 0.55, 1, 1)
+kind = 1
+interval = 0.06

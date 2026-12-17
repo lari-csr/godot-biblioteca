@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_dxb2y"]
+[ext_resource type="Script" path="res://effects/heal_effect.gd" id="2_pwqay"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="3_1ey8d"]
+
+[sub_resource type="Resource" id="Resource_mge57"]
+script = ExtResource("2_pwqay")
+amount = 4
+
+[resource]
+script = ExtResource("3_1ey8d")
+id = &"pocao"
+display_name = "Poção"
+cost = 0
+type = 1
+art_icon = 9
+art_color = Color(0.4, 0.85, 0.5, 1)
+effects = Array[ExtResource("1_dxb2y")]([SubResource("Resource_mge57")])
+exhaust = true

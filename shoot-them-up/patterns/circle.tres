@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BulletPattern" format=3]
+
+[ext_resource type="Script" path="res://patterns/bullet_pattern.gd" id="1_qtjet"]
+
+[resource]
+script = ExtResource("1_qtjet")
+kind = 3
+count = 16
+interval = 1.6
+speed = 75.0

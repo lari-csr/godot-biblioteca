@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mhqva"]
+friction = 0.6
+bounce = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y67mv"]
+albedo_color = Color(0.45, 0.4, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yfdco"]
+material = SubResource("StandardMaterial3D_y67mv")
+size = Vector3(1.2, 1.2, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ertk7"]
+size = Vector3(1.2, 1.2, 1.2)
+
+[node name="HeavyBox" type="RigidBody3D" unique_id=1759604634 groups=["navigation_source"]]
+collision_layer = 8
+collision_mask = 15
+mass = 40.0
+physics_material_override = SubResource("PhysicsMaterial_mhqva")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1422774968]
+mesh = SubResource("BoxMesh_yfdco")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=54874704]
+shape = SubResource("BoxShape3D_ertk7")
+
+[node name="NavObstacle" type="NavigationObstacle3D" parent="." unique_id=806909522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+radius = 0.72
+height = 1.2
+vertices = PackedVector3Array(-0.6, 0, -0.6, 0.6, 0, -0.6, 0.6, 0, 0.6, -0.6, 0, 0.6)
+affect_navigation_mesh = true

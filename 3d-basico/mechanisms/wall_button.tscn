@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://mechanisms/wall_button.gd" id="1_d3cbi"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="2_l1qjv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_se11r"]
+albedo_color = Color(0.3, 0.3, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0wlu4"]
+material = SubResource("StandardMaterial3D_se11r")
+size = Vector3(0.45, 0.45, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d0gua"]
+albedo_color = Color(0.9, 0.2, 0.2, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4i2gf"]
+material = SubResource("StandardMaterial3D_d0gua")
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qlgjm"]
+size = Vector3(0.6, 0.6, 0.5)
+
+[node name="WallButton" type="Node3D" unique_id=647593438 node_paths=PackedStringArray("interactable", "cap")]
+script = ExtResource("1_d3cbi")
+interactable = NodePath("Interactable")
+cap = NodePath("Cap")
+
+[node name="Plate" type="MeshInstance3D" parent="." unique_id=1744865191]
+mesh = SubResource("BoxMesh_0wlu4")
+
+[node name="Cap" type="MeshInstance3D" parent="." unique_id=2095479660]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.08)
+mesh = SubResource("CylinderMesh_4i2gf")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1037053998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_l1qjv")
+prompt = "Apertar botão"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=1400093790]
+shape = SubResource("BoxShape3D_qlgjm")

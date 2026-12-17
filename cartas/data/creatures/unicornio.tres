@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_7hxjc"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="2_mtns5"]
+
+[resource]
+script = ExtResource("2_mtns5")
+id = &"unicornio"
+display_name = "Unicórnio"
+cost = 0
+type = 3
+art_icon = 7
+art_color = Color(0.85, 0.8, 0.95, 1)
+stats = Dictionary[String, int]({
+"Defesa": 5,
+"Força": 5,
+"Magia": 9,
+"Velocidade": 8
+})

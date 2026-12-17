@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="WaveData" format=3]
+
+[ext_resource type="Script" path="res://waves/wave_group.gd" id="1_33v28"]
+[ext_resource type="Resource" path="res://data/enemies/rapido.tres" id="2_pxtfw"]
+[ext_resource type="Resource" path="res://data/enemies/voador.tres" id="3_ij5p7"]
+[ext_resource type="Resource" path="res://data/enemies/blindado.tres" id="4_tt5yj"]
+[ext_resource type="Resource" path="res://data/enemies/divisor.tres" id="5_bortd"]
+[ext_resource type="Script" path="res://waves/wave_data.gd" id="6_enovl"]
+
+[sub_resource type="Resource" id="Resource_q4w1i"]
+script = ExtResource("1_33v28")
+enemy = ExtResource("2_pxtfw")
+count = 14
+interval = 0.4
+
+[sub_resource type="Resource" id="Resource_ob5u0"]
+script = ExtResource("1_33v28")
+enemy = ExtResource("3_ij5p7")
+count = 8
+interval = 0.9
+delay = 2.0
+path = 1
+
+[sub_resource type="Resource" id="Resource_xgdp4"]
+script = ExtResource("1_33v28")
+enemy = ExtResource("4_tt5yj")
+count = 8
+interval = 1.2
+delay = 6.0
+
+[sub_resource type="Resource" id="Resource_t3jli"]
+script = ExtResource("1_33v28")
+enemy = ExtResource("5_bortd")
+count = 4
+interval = 2.0
+delay = 8.0
+path = 1
+
+[resource]
+script = ExtResource("6_enovl")
+groups = Array[ExtResource("1_33v28")]([SubResource("Resource_q4w1i"), SubResource("Resource_ob5u0"), SubResource("Resource_xgdp4"), SubResource("Resource_t3jli")])
+hp_mult = 1.6
+clear_bonus = 50

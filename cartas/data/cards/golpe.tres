@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_ec807"]
+[ext_resource type="Script" path="res://effects/damage_effect.gd" id="2_w0aae"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="3_t5goq"]
+
+[sub_resource type="Resource" id="Resource_n5sk7"]
+script = ExtResource("2_w0aae")
+amount = 6
+
+[resource]
+script = ExtResource("3_t5goq")
+id = &"golpe"
+display_name = "Golpe"
+target = 1
+art_color = Color(0.75, 0.75, 0.8, 1)
+effects = Array[ExtResource("1_ec807")]([SubResource("Resource_n5sk7")])

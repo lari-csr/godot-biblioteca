@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Resource" path="res://data/generators/carrinho.tres" id="1_5o8il"]
+[ext_resource type="Script" path="res://economy/upgrade_data.gd" id="2_lkcxt"]
+
+[resource]
+script = ExtResource("2_lkcxt")
+id = &"carrinho_ii"
+display_name = "Carrinho II"
+color = Color(0.7, 0.45, 0.3, 1)
+cost = 30000.0
+effect = 1
+generator = ExtResource("1_5o8il")
+unlock = 1
+unlock_value = 10.0

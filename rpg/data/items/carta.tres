@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_idpx3"]
+
+[resource]
+script = ExtResource("1_idpx3")
+id = &"carta"
+display_name = "Carta do Tomé"
+description = "Para a Marta. Não abra!"
+type = 3
+icon = 12
+color = Color(0.95, 0.9, 0.75, 1)
+price = 0
+stackable = false

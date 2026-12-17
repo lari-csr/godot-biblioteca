@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://inventory/item_data.gd" id="1_dcwrj"]
+
+[resource]
+script = ExtResource("1_dcwrj")
+id = &"folha"
+display_name = "Folha"
+icon_polygons = Array[PackedVector2Array]([PackedVector2Array(0, -0.95, 0.45, -0.4, 0.5, 0.2, 0, 0.8, -0.5, 0.2, -0.45, -0.4), PackedVector2Array(-0.04, -0.6, 0.04, -0.6, 0.04, 0.9, -0.04, 0.9)])
+icon_colors = PackedColorArray(0.3, 0.75, 0.25, 1, 0.2, 0.45, 0.15, 1)

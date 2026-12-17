@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://torch/torch.gd" id="1_v8e7g"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="2_yek0y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qt1lw"]
+albedo_color = Color(0.4, 0.26, 0.15, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_asghy"]
+material = SubResource("StandardMaterial3D_qt1lw")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0sof"]
+albedo_color = Color(0.25, 0.25, 0.28, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_udpdd"]
+material = SubResource("StandardMaterial3D_i0sof")
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.15
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2vp8w"]
+height = 1.7
+radius = 0.12
+
+[sub_resource type="Gradient" id="Gradient_b70ri"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lslw3"]
+gradient = SubResource("Gradient_b70ri")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1yuqp"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_lslw3")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_rbcnc"]
+material = SubResource("StandardMaterial3D_1yuqp")
+size = Vector2(0.28, 0.28)
+
+[sub_resource type="Curve" id="Curve_oquur"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_1webx"]
+offsets = PackedFloat32Array(0, 1, 0.4)
+colors = PackedColorArray(1, 0.9, 0.45, 1, 0.5, 0.1, 0.05, 0, 1, 0.45, 0.1, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7d82x"]
+size = Vector3(0.5, 0.6, 0.5)
+
+[node name="Torch" type="Node3D" unique_id=894125133 node_paths=PackedStringArray("light", "fire", "interactable")]
+script = ExtResource("1_v8e7g")
+light = NodePath("Light")
+fire = NodePath("Fire")
+interactable = NodePath("Interactable")
+
+[node name="Pole" type="MeshInstance3D" parent="." unique_id=515870038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("CylinderMesh_asghy")
+
+[node name="Cup" type="MeshInstance3D" parent="." unique_id=1166147577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+mesh = SubResource("CylinderMesh_udpdd")
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1817381473]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1016527647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CylinderShape3D_2vp8w")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1668760595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+light_color = Color(1, 0.6, 0.28, 1)
+light_energy = 2.0
+omni_range = 7.0
+
+[node name="Fire" type="CPUParticles3D" parent="." unique_id=771834856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, 0)
+cast_shadow = 0
+amount = 28
+lifetime = 0.7
+mesh = SubResource("QuadMesh_rbcnc")
+emission_shape = 1
+emission_sphere_radius = 0.07
+direction = Vector3(0, 1, 0)
+spread = 12.0
+gravity = Vector3(0, 1.5, 0)
+initial_velocity_min = 0.2
+initial_velocity_max = 0.5
+scale_amount_min = 0.6
+scale_amount_curve = SubResource("Curve_oquur")
+color_ramp = SubResource("Gradient_1webx")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=1885156190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_yek0y")
+prompt = "Apagar tocha"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable" unique_id=1258216218]
+shape = SubResource("BoxShape3D_7d82x")

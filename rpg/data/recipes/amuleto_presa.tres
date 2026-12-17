@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://items/item_amount.gd" id="1_b1m2w"]
+[ext_resource type="Resource" path="res://data/items/presa.tres" id="2_gok68"]
+[ext_resource type="Resource" path="res://data/items/seda.tres" id="3_w4rvt"]
+[ext_resource type="Resource" path="res://data/items/amuleto_presa.tres" id="4_8b15y"]
+[ext_resource type="Script" path="res://economy/recipe_data.gd" id="5_0s5kr"]
+
+[sub_resource type="Resource" id="Resource_mkpcj"]
+script = ExtResource("1_b1m2w")
+item = ExtResource("2_gok68")
+count = 2
+
+[sub_resource type="Resource" id="Resource_q6aoq"]
+script = ExtResource("1_b1m2w")
+item = ExtResource("3_w4rvt")
+count = 2
+
+[resource]
+script = ExtResource("5_0s5kr")
+result = ExtResource("4_8b15y")
+ingredients = Array[ExtResource("1_b1m2w")]([SubResource("Resource_mkpcj"), SubResource("Resource_q6aoq")])

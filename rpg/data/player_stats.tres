@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatsData" format=3]
+
+[ext_resource type="Script" path="res://stats/stats_data.gd" id="1_pyv0k"]
+
+[resource]
+script = ExtResource("1_pyv0k")
+vida = 60.0
+mana = 30.0
+forca_growth = 0.5
+defesa_growth = 0.3
+agilidade_growth = 0.2
+vida_growth = 6.0

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://items/loot_entry.gd" id="1_xkvv4"]
+[ext_resource type="Resource" path="res://data/items/gosma.tres" id="2_t3dkp"]
+[ext_resource type="Resource" path="res://data/items/erva.tres" id="3_mq0y1"]
+[ext_resource type="Resource" path="res://data/items/pocao_vida.tres" id="4_jfgfa"]
+[ext_resource type="Resource" path="res://data/items/espada_madeira.tres" id="5_dtveh"]
+[ext_resource type="Script" path="res://items/loot_table.gd" id="6_iwch2"]
+
+[sub_resource type="Resource" id="Resource_yxsiy"]
+script = ExtResource("1_xkvv4")
+item = ExtResource("2_t3dkp")
+chance = 0.8
+max_count = 2
+
+[sub_resource type="Resource" id="Resource_xq4hv"]
+script = ExtResource("1_xkvv4")
+item = ExtResource("3_mq0y1")
+chance = 0.3
+
+[sub_resource type="Resource" id="Resource_f2hsn"]
+script = ExtResource("1_xkvv4")
+item = ExtResource("4_jfgfa")
+chance = 0.1
+
+[sub_resource type="Resource" id="Resource_bgncc"]
+script = ExtResource("1_xkvv4")
+item = ExtResource("5_dtveh")
+chance = 0.05
+
+[resource]
+script = ExtResource("6_iwch2")
+entries = Array[ExtResource("1_xkvv4")]([SubResource("Resource_yxsiy"), SubResource("Resource_xq4hv"), SubResource("Resource_f2hsn"), SubResource("Resource_bgncc")])
+gold_min = 1
+gold_max = 4

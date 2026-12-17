@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Resource" path="res://data/generators/refinaria.tres" id="1_65pde"]
+[ext_resource type="Script" path="res://economy/upgrade_data.gd" id="2_mngll"]
+
+[resource]
+script = ExtResource("2_mngll")
+id = &"refinaria_iii"
+display_name = "Refinaria III"
+color = Color(0.5, 0.9, 0.6, 1)
+cost = 1250000000.0
+effect = 1
+generator = ExtResource("1_65pde")
+unlock = 1
+unlock_value = 25.0

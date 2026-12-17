@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AchievementData" format=3]
+
+[ext_resource type="Script" path="res://achievements/achievement_data.gd" id="1_6mpkn"]
+
+[resource]
+script = ExtResource("1_6mpkn")
+id = &"bonus1"
+display_name = "Estrela da sorte"
+description = "Clique em 1 bônus"
+kind = 8

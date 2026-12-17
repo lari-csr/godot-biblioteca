@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://inventory/item_data.gd" id="1_357uv"]
+
+[resource]
+script = ExtResource("1_357uv")
+id = &"maca"
+display_name = "Maçã"
+icon_polygons = Array[PackedVector2Array]([PackedVector2Array(0.75, 0.1, 0.649519, 0.475, 0.375, 0.74951905, 4.5924254e-17, 0.85, -0.375, 0.74951905, -0.649519, 0.475, -0.75, 0.1, -0.649519, -0.275, -0.375, -0.549519, -1.3777277e-16, -0.65, 0.375, -0.549519, 0.649519, -0.275), PackedVector2Array(-0.06, -0.85, 0.06, -0.85, 0.06, -0.55, -0.06, -0.55), PackedVector2Array(0.05, -0.65, 0.55, -0.85, 0.3, -0.55)])
+icon_colors = PackedColorArray(0.85, 0.15, 0.15, 1, 0.4, 0.25, 0.1, 1, 0.3, 0.7, 0.2, 1)

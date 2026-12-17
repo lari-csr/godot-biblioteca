@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://chest/chest.gd" id="1_3eoae"]
+[ext_resource type="Script" path="res://interactable/interactable.gd" id="2_08cju"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_611wj"]
+size = Vector2(14, 9)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f8nml"]
+radius = 12.0
+
+[node name="Chest" type="StaticBody2D" unique_id=1877920427]
+collision_mask = 0
+script = ExtResource("1_3eoae")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=573469933]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_611wj")
+
+[node name="Base" type="Polygon2D" parent="." unique_id=988848184]
+color = Color(0.527, 0.323, 0.17, 1)
+polygon = PackedVector2Array(-7.5, -5, 7.5, -5, 7.5, 6, -7.5, 6)
+
+[node name="Trim" type="Polygon2D" parent="." unique_id=397519658]
+color = Color(0.34100002, 0.209, 0.11000001, 1)
+polygon = PackedVector2Array(-7.5, 4, 7.5, 4, 7.5, 6, -7.5, 6)
+
+[node name="Lid" type="Node2D" parent="." unique_id=1079632628]
+
+[node name="Top" type="Polygon2D" parent="Lid" unique_id=845261329]
+color = Color(0.62, 0.38, 0.2, 1)
+polygon = PackedVector2Array(-8, -11, 8, -11, 8, -4, -8, -4)
+
+[node name="Band" type="Polygon2D" parent="Lid" unique_id=7652564]
+color = Color(0.85, 0.7, 0.3, 1)
+polygon = PackedVector2Array(-8, -5.5, 8, -5.5, 8, -4, -8, -4)
+
+[node name="Lock" type="Polygon2D" parent="Lid" unique_id=2117471335]
+color = Color(0.95, 0.8, 0.35, 1)
+polygon = PackedVector2Array(-1.5, -6.5, 1.5, -6.5, 1.5, -2.5, -1.5, -2.5)
+
+[node name="Open" type="Node2D" parent="." unique_id=286545235]
+
+[node name="Inside" type="Polygon2D" parent="Open" unique_id=23532947]
+color = Color(0.15, 0.08, 0.05, 1)
+polygon = PackedVector2Array(-7, -6, 7, -6, 7, -2, -7, -2)
+
+[node name="LidUp" type="Polygon2D" parent="Open" unique_id=1873101535]
+color = Color(0.434, 0.266, 0.14, 1)
+polygon = PackedVector2Array(-8, -15, 8, -15, 8, -6, -8, -6)
+
+[node name="Band" type="Polygon2D" parent="Open" unique_id=393492125]
+color = Color(0.85, 0.7, 0.3, 1)
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, -6.5, -8, -6.5)
+
+[node name="Interactable" type="Area2D" parent="." unique_id=951993402]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_08cju")
+
+[node name="Shape" type="CollisionShape2D" parent="Interactable" unique_id=1192844001]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_f8nml")

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_ptcs1"]
+[ext_resource type="Script" path="res://effects/block_effect.gd" id="2_e80kc"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="3_dulec"]
+
+[sub_resource type="Resource" id="Resource_kqnp5"]
+script = ExtResource("2_e80kc")
+amount = 9
+
+[resource]
+script = ExtResource("3_dulec")
+id = &"casca"
+display_name = "Casca dura"
+cost = 0
+target = 1
+art_icon = 8
+art_color = Color(0.5, 0.3, 0.6, 1)
+effects = Array[ExtResource("1_ptcs1")]([SubResource("Resource_kqnp5")])

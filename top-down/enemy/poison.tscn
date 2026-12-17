@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemy/enemy.gd" id="1_ngbwy"]
+[ext_resource type="Script" path="res://hitbox/hurtbox.gd" id="2_lqm5h"]
+[ext_resource type="Script" path="res://hitbox/hitbox.gd" id="3_35xt2"]
+[ext_resource type="Resource" path="res://status_effects/effects/poison.tres" id="4_w750o"]
+[ext_resource type="Script" path="res://health/health.gd" id="5_4j7bx"]
+[ext_resource type="Script" path="res://status_effects/status_effects.gd" id="6_hh4a1"]
+[ext_resource type="Script" path="res://hit_flash/hit_flash.gd" id="7_4jj6g"]
+[ext_resource type="Script" path="res://loot/loot_drop.gd" id="8_2eorv"]
+[ext_resource type="PackedScene" path="res://pickup/pickup.tscn" id="9_vrril"]
+[ext_resource type="Script" path="res://pickup/item_data.gd" id="10_6hx5i"]
+[ext_resource type="Resource" path="res://pickup/items/coin.tres" id="11_e4cxt"]
+[ext_resource type="Resource" path="res://pickup/items/heart.tres" id="12_36gcc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ffwi4"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_227si"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_provb"]
+radius = 6.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4kesp"]
+light_mode = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_qt34q"]
+font_size = 12
+font_color = Color(1, 0.9, 0.3, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_p627h"]
+light_mode = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_jw2k5"]
+font_size = 8
+font_color = Color(1, 0.8, 0.8, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Poison" type="CharacterBody2D" unique_id=1066964624]
+collision_layer = 4
+collision_mask = 9
+motion_mode = 1
+script = ExtResource("1_ngbwy")
+patrol_points = PackedVector2Array()
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=460059457]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_ffwi4")
+
+[node name="Shadow" type="Polygon2D" parent="." unique_id=2043484612]
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(7, 0, 6.0621777, 1.4, 3.5, 2.4248712, 4.2862639e-16, 2.8, -3.5, 2.4248712, -6.0621777, 1.4, -7, 3.429011e-16, -6.0621777, -1.4, -3.5, -2.4248712, -1.2858791e-15, -2.8, 3.5, -2.4248712, 6.0621777, -1.4)
+
+[node name="Body" type="Node2D" parent="." unique_id=472918544]
+
+[node name="Blob" type="Polygon2D" parent="Body" unique_id=2054882694]
+color = Color(0.4, 0.75, 0.3, 1)
+polygon = PackedVector2Array(-7, -5, -6.761481, -7.0705523, -6.0621777, -9, -4.9497476, -10.656855, -3.5, -11.928204, -1.8117334, -12.7274065, -1.2858791e-15, -13, 1.8117334, -12.7274065, 3.5, -11.928204, 4.9497476, -10.656855, 6.0621777, -9, 6.761481, -7.0705523, 7, -5, 7, 0, -7, 0)
+
+[node name="Shine" type="Polygon2D" parent="Body" unique_id=1580736596]
+color = Color(0.67, 0.8625, 0.615, 1)
+polygon = PackedVector2Array(-1.5, -9, -1.9393399, -8.151472, -3, -7.8, -4.0606604, -8.151472, -4.5, -9, -4.0606604, -9.848528, -3, -10.2, -1.9393399, -9.848528)
+
+[node name="Eyes" type="Node2D" parent="Body" unique_id=38954323]
+
+[node name="EyeL" type="Polygon2D" parent="Body/Eyes" unique_id=963661225]
+polygon = PackedVector2Array(-0.70000005, -6, -1.2272078, -4.444365, -2.5, -3.8, -3.7727923, -4.444365, -4.3, -6, -3.7727923, -7.555635, -2.5, -8.2, -1.2272078, -7.555635)
+
+[node name="EyeR" type="Polygon2D" parent="Body/Eyes" unique_id=1322026359]
+polygon = PackedVector2Array(4.3, -6, 3.7727923, -4.444365, 2.5, -3.8, 1.2272078, -4.444365, 0.70000005, -6, 1.2272078, -7.555635, 2.5, -8.2, 3.7727923, -7.555635)
+
+[node name="PupilL" type="Polygon2D" parent="Body/Eyes" unique_id=1834181836]
+color = Color(0.1, 0.05, 0.1, 1)
+polygon = PackedVector2Array(-3, -6.5, -1.8, -6.5, -1.8, -4.7, -3, -4.7)
+
+[node name="PupilR" type="Polygon2D" parent="Body/Eyes" unique_id=1396885915]
+color = Color(0.1, 0.05, 0.1, 1)
+polygon = PackedVector2Array(2, -6.5, 3.2, -6.5, 3.2, -4.7, 2, -4.7)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1596722867]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("2_lqm5h")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox" unique_id=335151710]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_227si")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1708282415 node_paths=PackedStringArray("origin", "attacker")]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_35xt2")
+knockback = 180.0
+origin = NodePath("..")
+effect = ExtResource("4_w750o")
+attacker = NodePath("..")
+
+[node name="Shape" type="CollisionShape2D" parent="Hitbox" unique_id=900183643]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_provb")
+
+[node name="Health" type="Node" parent="." unique_id=626188727]
+script = ExtResource("5_4j7bx")
+
+[node name="StatusEffects" type="Node2D" parent="." unique_id=1866908216 node_paths=PackedStringArray("health", "tint_target")]
+position = Vector2(0, -35)
+script = ExtResource("6_hh4a1")
+health = NodePath("../Health")
+tint_target = NodePath("../Body")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1176609361]
+path_desired_distance = 4.0
+target_desired_distance = 4.0
+radius = 6.0
+
+[node name="HitFlash" type="Node" parent="." unique_id=1296050727 node_paths=PackedStringArray("target")]
+script = ExtResource("7_4jj6g")
+target = NodePath("../Body")
+
+[node name="LootDrop" type="Node" parent="." unique_id=284680509]
+script = ExtResource("8_2eorv")
+pickup_scene = ExtResource("9_vrril")
+items = Array[ExtResource("10_6hx5i")]([ExtResource("11_e4cxt"), ExtResource("11_e4cxt"), ExtResource("12_36gcc")])
+chance = 0.9
+
+[node name="Mark" type="Label" parent="." unique_id=240602828]
+z_index = 40
+material = SubResource("CanvasItemMaterial_4kesp")
+offset_left = -10.0
+offset_top = -38.0
+offset_right = 10.0
+offset_bottom = -21.0
+text = "!"
+label_settings = SubResource("LabelSettings_qt34q")
+horizontal_alignment = 1
+
+[node name="StateLabel" type="Label" parent="." unique_id=1982818085]
+z_index = 40
+material = SubResource("CanvasItemMaterial_p627h")
+offset_left = -40.0
+offset_top = -27.0
+offset_right = 40.0
+offset_bottom = -15.0
+text = "patrulha"
+label_settings = SubResource("LabelSettings_jw2k5")
+horizontal_alignment = 1

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://economy/recipe_data.gd" id="1_ugf87"]
+[ext_resource type="Script" path="res://world/routine_step.gd" id="2_ndksg"]
+[ext_resource type="Script" path="res://world/npc_data.gd" id="3_ve68i"]
+
+[sub_resource type="Resource" id="Resource_pe7bo"]
+script = ExtResource("2_ndksg")
+hour = 7
+position = Vector2(6600, 2200)
+place = "casa"
+entrance = Vector2(790, 1150)
+
+[sub_resource type="Resource" id="Resource_q8wl5"]
+script = ExtResource("2_ndksg")
+hour = 9
+position = Vector2(760, 650)
+place = "praça"
+
+[sub_resource type="Resource" id="Resource_dts85"]
+script = ExtResource("2_ndksg")
+hour = 16
+position = Vector2(1380, 620)
+place = "portão"
+
+[sub_resource type="Resource" id="Resource_om2ml"]
+script = ExtResource("2_ndksg")
+hour = 20
+position = Vector2(6600, 2200)
+place = "casa"
+entrance = Vector2(790, 1150)
+
+[resource]
+script = ExtResource("3_ve68i")
+id = &"lia"
+display_name = "Lia"
+shirt = Color(0.35, 0.7, 0.45, 1)
+hair = Color(0.9, 0.8, 0.4, 1)
+routine = Array[ExtResource("2_ndksg")]([SubResource("Resource_pe7bo"), SubResource("Resource_q8wl5"), SubResource("Resource_dts85"), SubResource("Resource_om2ml")])
+hostile_lines = Array[String](["Você de novo?"])
+neutral_lines = Array[String](["Os campos a leste estão perigosos.", "Cuidado lá fora."])
+friendly_lines = Array[String](["Obrigada por ajudar a vila!"])
+hero_lines = Array[String](["Todo mundo fala de você!"])

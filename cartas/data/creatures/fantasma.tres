@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_ihom8"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="2_d18e2"]
+
+[resource]
+script = ExtResource("2_d18e2")
+id = &"fantasma"
+display_name = "Fantasma"
+cost = 0
+type = 3
+art_icon = 13
+art_color = Color(0.55, 0.45, 0.8, 1)
+stats = Dictionary[String, int]({
+"Defesa": 6,
+"Força": 1,
+"Magia": 9,
+"Velocidade": 6
+})

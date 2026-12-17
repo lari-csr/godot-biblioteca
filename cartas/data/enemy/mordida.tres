@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_p8p1s"]
+[ext_resource type="Script" path="res://effects/damage_effect.gd" id="2_wd7qj"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="3_8ktjd"]
+
+[sub_resource type="Resource" id="Resource_01mmh"]
+script = ExtResource("2_wd7qj")
+amount = 8
+
+[resource]
+script = ExtResource("3_8ktjd")
+id = &"mordida"
+display_name = "Mordida"
+cost = 0
+target = 1
+art_icon = 8
+art_color = Color(0.5, 0.3, 0.6, 1)
+effects = Array[ExtResource("1_p8p1s")]([SubResource("Resource_01mmh")])

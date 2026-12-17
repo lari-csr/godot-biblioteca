@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://boss/boss.gd" id="1_nnfxe"]
+[ext_resource type="PackedScene" path="res://projectile/projectile.tscn" id="2_yy71b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_270ai"]
+size = Vector2(56, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hcu6l"]
+size = Vector2(60, 70)
+
+[node name="Boss" type="CharacterBody2D" unique_id=778409890]
+collision_layer = 8
+script = ExtResource("1_nnfxe")
+projectile_scene = ExtResource("2_yy71b")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1966314161]
+
+[node name="Body" type="Polygon2D" parent="Visual" unique_id=449572953]
+color = Color(0.75, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-30, 0, -32, -40, -22, -64, 22, -64, 32, -40, 30, 0)
+
+[node name="Belly" type="Polygon2D" parent="Visual" unique_id=1137482352]
+color = Color(0.95, 0.6, 0.5, 1)
+polygon = PackedVector2Array(-16, 0, -18, -26, 18, -26, 16, 0)
+
+[node name="Crown" type="Polygon2D" parent="Visual" unique_id=1834138701]
+color = Color(1, 0.85, 0.25, 1)
+polygon = PackedVector2Array(-18, -64, -20, -78, -10, -70, 0, -82, 10, -70, 20, -78, 18, -64)
+
+[node name="EyeL" type="Polygon2D" parent="Visual" unique_id=55251548]
+polygon = PackedVector2Array(-20, -50, -8, -50, -8, -40, -20, -40)
+
+[node name="EyeR" type="Polygon2D" parent="Visual" unique_id=1417138362]
+polygon = PackedVector2Array(2, -50, 14, -50, 14, -40, 2, -40)
+
+[node name="PupilL" type="Polygon2D" parent="Visual" unique_id=665318142]
+color = Color(0.1, 0.05, 0.1, 1)
+polygon = PackedVector2Array(-20, -48, -14, -48, -14, -42, -20, -42)
+
+[node name="PupilR" type="Polygon2D" parent="Visual" unique_id=875879010]
+color = Color(0.1, 0.05, 0.1, 1)
+polygon = PackedVector2Array(2, -48, 8, -48, 8, -42, 2, -42)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1011682127]
+position = Vector2(0, -31)
+shape = SubResource("RectangleShape2D_270ai")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=914536580]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2033365223]
+position = Vector2(0, -35)
+shape = SubResource("RectangleShape2D_hcu6l")

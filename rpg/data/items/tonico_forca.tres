@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Resource" path="res://data/status/forca_temp.tres" id="1_8biri"]
+[ext_resource type="Script" path="res://items/item_data.gd" id="2_044et"]
+
+[resource]
+script = ExtResource("2_044et")
+id = &"tonico_forca"
+display_name = "Tônico de força"
+description = "+6 de força por 15 segundos."
+type = 1
+icon = 5
+color = Color(1, 0.55, 0.2, 1)
+price = 30
+apply_status = ExtResource("1_8biri")

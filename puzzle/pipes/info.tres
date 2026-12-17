@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PuzzleInfo" format=3]
+
+[ext_resource type="Script" path="res://common/level/puzzle_level.gd" id="1_lk6o6"]
+[ext_resource type="PackedScene" path="res://pipes/pipes.tscn" id="2_n56sj"]
+[ext_resource type="Script" path="res://common/level/puzzle_info.gd" id="3_vtrj4"]
+
+[resource]
+script = ExtResource("3_vtrj4")
+id = "pipes"
+title = "Canos"
+description = "Gire as peças até a água chegar em todos os canos."
+color = Color(0.35, 0.85, 0.7, 1)
+scene = ExtResource("2_n56sj")
+levels_file = "res://pipes/levels.txt"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://effects/effect_data.gd" id="1_0bobb"]
+[ext_resource type="Script" path="res://card/card_data.gd" id="2_1668o"]
+
+[resource]
+script = ExtResource("2_1668o")
+id = &"urso"
+display_name = "Urso pardo"
+cost = 0
+type = 3
+art_icon = 15
+art_color = Color(0.5, 0.33, 0.2, 1)
+stats = Dictionary[String, int]({
+"Defesa": 7,
+"Força": 9,
+"Magia": 1,
+"Velocidade": 4
+})

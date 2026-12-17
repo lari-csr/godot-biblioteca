@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://characters/character_data.gd" id="1_nyntw"]
+
+[resource]
+script = ExtResource("1_nyntw")
+id = &"beto"
+display_name = "Beto"
+name_color = Color(0.55, 0.75, 1, 1)
+voice_pitch = 210.0
+skin_color = Color(0.75, 0.55, 0.4, 1)
+hair_color = Color(0.12, 0.1, 0.1, 1)
+eye_color = Color(0.3, 0.2, 0.1, 1)
+shirt_color = Color(0.3, 0.45, 0.8, 1)
+hair_style = 2
